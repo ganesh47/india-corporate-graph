@@ -1,0 +1,187 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useDuckDB } from '../db/useDuckDB'
+import { StatsCard } from '../components/StatsCard'
+
+interface NetStats {
+  node_count: number
+  edge_count: number
+  community_count: number
+  director_count: number
+  company_count: number
+}
+
+const TOOLS = [
+  {
+    to: '/network',
+    title: 'Network Explorer',
+    desc: 'Force-directed graph of all entities. Filter by edge type, sector, and business group. Click any node to inspect its connections.',
+    color: 'indigo',
+    icon: '⬡',
+  },
+  {
+    to: '/board-interlocks',
+    title: 'Board Interlocks',
+    desc: 'Which directors sit on multiple boards? Visualise the bipartite director-company graph and rank connectors by betweenness centrality.',
+    color: 'violet',
+    icon: '⛏',
+  },
+  {
+    to: '/financial-flows',
+    title: 'Financial Flows',
+    desc: 'Lending relationships and equity cross-holdings between banks and corporates. Sankey view of who funds whom.',
+    color: 'rose',
+    icon: '⟶',
+  },
+  {
+    to: '/groups',
+    title: 'Group Lens',
+    desc: 'Zoom into a single conglomerate — Tata, Reliance, Adani, Birla, Bajaj. See internal subsidiaries, shared directors, and lending relationships.',
+    color: 'amber',
+    icon: '◎',
+  },
+  {
+    to: '/centrality',
+    title: 'Centrality Rankings',
+    desc: 'Rank all entities by degree, betweenness, and PageRank. Identify the most influential nodes in the Indian corporate network.',
+    color: 'emerald',
+    icon: '↑',
+  },
+  {
+    to: '/communities',
+    title: 'Community Report',
+    desc: 'Louvain-detected business communities. See how algorithmic clustering compares to the known group structures.',
+    color: 'teal',
+    icon: '◫',
+  },
+  {
+    to: '/path-finder',
+    title: 'Path Finder',
+    desc: 'Find the shortest connection between any two entities — Kevin Bacon style. Powered by a DuckDB recursive CTE.',
+    color: 'sky',
+    icon: '⤳',
+  },
+]
+
+const COLOR_MAP: Record<string, string> = {
+  indigo: 'border-indigo-200 hover:border-indigo-400 bg-indigo-50',
+  violet: 'border-violet-200 hover:border-violet-400 bg-violet-50',
+  rose: 'border-rose-200 hover:border-rose-400 bg-rose-50',
+  amber: 'border-amber-200 hover:border-amber-400 bg-amber-50',
+  emerald: 'border-emerald-200 hover:border-emerald-400 bg-emerald-50',
+  teal: 'border-teal-200 hover:border-teal-400 bg-teal-50',
+  sky: 'border-sky-200 hover:border-sky-400 bg-sky-50',
+}
+
+export function Home() {
+  const { query, ready } = useDuckDB()
+  const [stats, setStats] = useState<NetStats | null>(null)
+
+  useEffect(() => {
+    if (!ready) return
+    async function load() {
+      try {
+        const [nc, ec, cc] = await Promise.all([
+          query<{ node_count: number; director_count: number; company_count: number }>(
+            `SELECT COUNT(*) AS node_count,
+                    COUNT(*) FILTER (WHERE node_type = 'director') AS director_count,
+                    COUNT(*) FILTER (WHERE node_type = 'company' OR node_type = 'bank') AS company_count
+             FROM parquet_scan('nodes.parquet')`,
+            ['nodes.parquet'],
+          ),
+          query<{ edge_count: number }>(
+            `SELECT COUNT(*) AS edge_count FROM parquet_scan('edges.parquet')`,
+            ['edges.parquet'],
+          ),
+          query<{ community_count: number }>(
+            `SELECT COUNT(DISTINCT community_id) AS community_count FROM parquet_scan('communities.parquet')`,
+            ['communities.parquet'],
+          ),
+        ])
+        setStats({
+          node_count: Number(nc[0]?.node_count ?? 0),
+          director_count: Number(nc[0]?.director_count ?? 0),
+          company_count: Number(nc[0]?.company_count ?? 0),
+          edge_count: Number(ec[0]?.edge_count ?? 0),
+          community_count: Number(cc[0]?.community_count ?? 0),
+        })
+      } catch {
+        // stats are non-critical; page still loads
+      }
+    }
+    load()
+  }, [ready, query])
+
+  return (
+    <div className="space-y-8">
+      {/* Hero */}
+      <div className="bg-gradient-to-br from-slate-900 to-indigo-900 rounded-xl p-8 text-white">
+        <h1 className="text-3xl font-bold mb-2">India Corporate Graph</h1>
+        <p className="text-slate-300 max-w-2xl">
+          The 100 largest Indian listed companies are connected by shared board members, holding structures,
+          lending relationships, and equity cross-holdings. This explorer makes those connections visible — and
+          quantifies which nodes are most central to the network.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a
+            href="https://ganesh47.github.io/blog/connected-machine-board-interlocks-india-corporate/"
+            target="_blank" rel="noopener noreferrer"
+            className="text-sm bg-indigo-500 hover:bg-indigo-400 text-white px-4 py-2 rounded transition-colors"
+          >
+            Read: Board Interlocks (Part 1) →
+          </a>
+          <a
+            href="https://ganesh47.github.io/blog/follow-the-money-lending-networks-india/"
+            target="_blank" rel="noopener noreferrer"
+            className="text-sm bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded transition-colors"
+          >
+            Read: Lending Networks (Part 2) →
+          </a>
+          <a
+            href="https://ganesh47.github.io/india-dcf-explorer/"
+            target="_blank" rel="noopener noreferrer"
+            className="text-sm bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded transition-colors"
+          >
+            DCF Explorer →
+          </a>
+        </div>
+      </div>
+
+      {/* Stats */}
+      {stats && (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <StatsCard label="Total Entities" value={stats.node_count} color="indigo" />
+          <StatsCard label="Companies & Banks" value={stats.company_count} color="emerald" />
+          <StatsCard label="Directors" value={stats.director_count} color="violet" />
+          <StatsCard label="Relationships" value={stats.edge_count} color="amber" />
+          <StatsCard label="Communities" value={stats.community_count} sub="Louvain-detected" color="rose" />
+        </div>
+      )}
+
+      {/* Tool cards */}
+      <div>
+        <h2 className="text-base font-semibold text-slate-700 mb-3">Explore the network</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {TOOLS.map(({ to, title, desc, color, icon }) => (
+            <Link
+              key={to}
+              to={to}
+              className={`border rounded-lg p-4 transition-colors group ${COLOR_MAP[color] ?? 'border-slate-200 bg-slate-50 hover:border-slate-400'}`}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xl">{icon}</span>
+                <h3 className="font-semibold text-slate-800 group-hover:text-indigo-700">{title}</h3>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Data note */}
+      <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-xs text-amber-800">
+        <strong>Synthetic data:</strong> Network topology is generated deterministically from known Indian business group structures (Tata, Reliance, Adani, Aditya Birla, Bajaj) with realistic board compositions. Financial weights are illustrative. Phase 2 will incorporate real BSE corporate governance filings and MCA director data.
+      </div>
+    </div>
+  )
+}
