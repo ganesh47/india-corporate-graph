@@ -6,9 +6,11 @@ const EDGE_TYPES = [
   { value: 'lending', label: 'Lending', color: 'bg-rose-400' },
   { value: 'equity_investment', label: 'Equity', color: 'bg-emerald-400' },
   { value: 'promoter_holding', label: 'Promoter', color: 'bg-violet-400' },
+  { value: 'same_auditor', label: 'Auditor', color: 'bg-teal-400' },
+  { value: 'insider_trade', label: 'Insider Trade', color: 'bg-orange-400' },
 ]
 
-const NODE_TYPES = ['company', 'director', 'bank', 'promoter_group', 'fund']
+const NODE_TYPES = ['company', 'director', 'bank', 'promoter_group', 'fund', 'audit_firm']
 
 interface EdgeFilterBarProps {
   filters: FilterState
@@ -120,7 +122,7 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
             edgeTypes: EDGE_TYPES.map(e => e.value),
             yearMin: 2021, yearMax: 2025,
             sectors: [], groupNames: [],
-            nodeTypes: NODE_TYPES,
+            nodeTypes: NODE_TYPES.filter(n => n !== 'audit_firm'),
           })}
           className="text-xs text-slate-400 hover:text-slate-600 underline self-end"
         >

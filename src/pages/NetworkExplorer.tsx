@@ -14,6 +14,15 @@ const DEFAULT_FILTERS: FilterState = {
   nodeTypes: ['company', 'director', 'bank', 'promoter_group', 'fund'],
 }
 
+const AUDIT_FILTERS: FilterState = {
+  edgeTypes: ['same_auditor'],
+  yearMin: 2021,
+  yearMax: 2025,
+  sectors: [],
+  groupNames: [],
+  nodeTypes: ['company', 'audit_firm'],
+}
+
 export function NetworkExplorer() {
   const { query, ready, loading } = useDuckDB()
   const [nodes, setNodes] = useState<GraphNode[]>([])
@@ -21,7 +30,7 @@ export function NetworkExplorer() {
   const [metricsArr, setMetricsArr] = useState<GraphMetric[]>([])
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS)
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
-  const [colorBy, setColorBy] = useState<'group' | 'sector' | 'node_type'>('group')
+  const [colorBy, setColorBy] = useState<'group' | 'sector' | 'node_type' | 'auditor'>('group')
 
   const metricsMap = useMemo(
     () => Object.fromEntries(metricsArr.map(m => [m.node_id, m])),
@@ -103,10 +112,13 @@ export function NetworkExplorer() {
         <h1 className="text-xl font-bold text-slate-800">Network Explorer</h1>
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <span>Color by:</span>
-          {(['group', 'sector', 'node_type'] as const).map(c => (
+          {(['group', 'sector', 'node_type', 'auditor'] as const).map(c => (
             <button
               key={c}
-              onClick={() => setColorBy(c)}
+              onClick={() => {
+                setColorBy(c)
+                if (c === 'auditor') setFilters(AUDIT_FILTERS)
+              }}
               className={`px-2 py-1 rounded border transition-colors ${
                 colorBy === c ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-200 text-slate-500 hover:bg-slate-50'
               }`}

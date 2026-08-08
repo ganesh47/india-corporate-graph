@@ -1,6 +1,6 @@
 export interface GraphNode {
   node_id: string
-  node_type: 'company' | 'director' | 'bank' | 'promoter_group' | 'fund'
+  node_type: 'company' | 'director' | 'bank' | 'promoter_group' | 'fund' | 'audit_firm'
   name: string
   sector: string
   market_cap_cr: number
@@ -14,7 +14,7 @@ export interface GraphEdge {
   edge_id: string
   source_id: string
   target_id: string
-  edge_type: 'board_member' | 'subsidiary' | 'lending' | 'equity_investment' | 'promoter_holding'
+  edge_type: 'board_member' | 'subsidiary' | 'lending' | 'equity_investment' | 'promoter_holding' | 'same_auditor' | 'insider_trade'
   weight: number
   year: number
   metadata_json: string

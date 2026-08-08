@@ -1,7 +1,7 @@
 import ReactECharts from 'echarts-for-react'
 import type { GraphNode, GraphEdge, GraphMetric } from '../types'
 
-type ColorBy = 'sector' | 'community' | 'node_type' | 'group'
+type ColorBy = 'sector' | 'community' | 'node_type' | 'group' | 'auditor'
 
 interface GraphCanvasProps {
   nodes: GraphNode[]
@@ -19,6 +19,8 @@ const EDGE_COLORS: Record<string, string> = {
   lending: '#ef4444',
   equity_investment: '#10b981',
   promoter_holding: '#8b5cf6',
+  same_auditor: '#14b8a6',
+  insider_trade: '#f97316',
 }
 
 const PALETTE = [
@@ -27,24 +29,27 @@ const PALETTE = [
   '#a78bfa', '#34d399', '#fbbf24', '#f87171', '#60a5fa',
 ]
 
+function getColorByKey(node: GraphNode, colorBy: ColorBy): string {
+  if (colorBy === 'sector') return node.sector || 'Other'
+  if (colorBy === 'community') return String((node as unknown as Record<string, unknown>).community_id ?? 'unknown')
+  if (colorBy === 'group') return node.group_name || 'Other'
+  if (colorBy === 'auditor') {
+    // Audit firm nodes: use their own name. Company nodes: look for auditor in metadata (set externally)
+    if (node.node_type === 'audit_firm') return node.name
+    return (node as unknown as Record<string, unknown>).auditor as string || 'Unknown'
+  }
+  return node.node_type || 'Other'
+}
+
 function buildCategories(nodes: GraphNode[], colorBy: ColorBy): { name: string }[] {
   const keys = new Set<string>()
-  for (const n of nodes) {
-    const k = colorBy === 'sector' ? n.sector
-      : colorBy === 'community' ? String((n as unknown as Record<string, unknown>).community_id ?? 'unknown')
-      : colorBy === 'group' ? n.group_name
-      : n.node_type
-    keys.add(k || 'Other')
-  }
+  for (const n of nodes) keys.add(getColorByKey(n, colorBy))
   return Array.from(keys).sort().map(name => ({ name }))
 }
 
 function getCategoryIndex(node: GraphNode, colorBy: ColorBy, cats: { name: string }[]): number {
-  const key = colorBy === 'sector' ? node.sector
-    : colorBy === 'community' ? String((node as unknown as Record<string, unknown>).community_id ?? 'unknown')
-    : colorBy === 'group' ? node.group_name
-    : node.node_type
-  return Math.max(0, cats.findIndex(c => c.name === (key || 'Other')))
+  const key = getColorByKey(node, colorBy)
+  return Math.max(0, cats.findIndex(c => c.name === key))
 }
 
 function nodeTooltip(node: GraphNode, metric?: GraphMetric): string {
@@ -78,6 +83,8 @@ export function GraphCanvas({
     category: getCategoryIndex(n, colorBy, categories),
     symbolSize: n.node_type === 'director' || n.node_type === 'promoter_group'
       ? 12
+      : n.node_type === 'audit_firm'
+      ? 22
       : Math.min(60, Math.max(16, Math.sqrt(n.market_cap_cr / 4000))),
     value: metrics[n.node_id]?.pagerank ?? 0,
     itemStyle: selectedNodeId === n.node_id

@@ -33,6 +33,7 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
             node.node_type === 'company' ? 'bg-indigo-100 text-indigo-700'
             : node.node_type === 'director' ? 'bg-violet-100 text-violet-700'
             : node.node_type === 'bank' ? 'bg-rose-100 text-rose-700'
+            : node.node_type === 'audit_firm' ? 'bg-teal-100 text-teal-700'
             : 'bg-amber-100 text-amber-700'
           }`}>
             {node.node_type}
@@ -78,6 +79,8 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
                     : e.edge_type === 'subsidiary' ? 'bg-amber-400'
                     : e.edge_type === 'lending' ? 'bg-rose-400'
                     : e.edge_type === 'equity_investment' ? 'bg-emerald-400'
+                    : e.edge_type === 'same_auditor' ? 'bg-teal-400'
+                    : e.edge_type === 'insider_trade' ? 'bg-orange-400'
                     : 'bg-violet-400'
                   }`} />
                   <span className="text-slate-600 truncate">{other?.name ?? otherId}</span>
