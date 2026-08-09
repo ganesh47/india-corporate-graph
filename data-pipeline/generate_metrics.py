@@ -1,4 +1,5 @@
 """Generate graph_metrics.parquet — NetworkX centrality + community IDs."""
+import json
 import pandas as pd
 import networkx as nx
 
@@ -13,7 +14,14 @@ def generate_metrics(
     G = nx.Graph()
     for _, n in nodes_df.iterrows():
         G.add_node(n["node_id"])
-    unique_edges = edges_df[["source_id", "target_id", "weight"]].drop_duplicates(
+    active_edges = edges_df[
+        edges_df.apply(
+            lambda row: row["edge_type"] != "board_member"
+            or (json.loads(row["metadata_json"]).get("appointment_status") or "current") == "current",
+            axis=1,
+        )
+    ]
+    unique_edges = active_edges[["source_id", "target_id", "weight"]].drop_duplicates(
         subset=["source_id", "target_id"]
     )
     for _, e in unique_edges.iterrows():

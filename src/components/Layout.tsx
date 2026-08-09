@@ -70,8 +70,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         ; bank advances/NPA figures from each bank's own FY2025 results; company logos from
         each company's own site; subsidiary structure and disclosed audit firm assignments
         from public filings. The directors database pins the official 9 Aug 2026 NIFTY 100
-        universe and publishes only evidence-backed appointments; stale sources and missing
-        current rosters remain explicit coverage exceptions (see{' '}
+        universe and publishes only evidence-backed appointments. All 100 boards have reviewed
+        rosters; 60 older sources remain explicitly labeled fallback rather than current (see{' '}
         <a href="https://github.com/ganesh47/india-corporate-graph" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-300 underline">
           GitHub
         </a>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDuckDB } from '../db/useDuckDB'
 import ReactECharts from 'echarts-for-react'
@@ -7,16 +7,24 @@ interface CommunityRow {
   community_id: number
   community_name: string
   member_count: number
+  company_count: number
+  director_count: number
+  connector_count: number
   total_market_cap_cr: number
   dominant_sector: string
   algorithm: string
 }
 
 interface MemberRow {
+  node_id: string
   name: string
   node_type: string
   market_cap_cr: number
   sector: string
+  group_name: string
+  in_nifty100: boolean
+  degree: number
+  board_degree: number
 }
 
 export function CommunityReport() {
@@ -24,22 +32,21 @@ export function CommunityReport() {
   const [communities, setCommunities] = useState<CommunityRow[]>([])
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [members, setMembers] = useState<MemberRow[]>([])
+  const [search, setSearch] = useState('')
+  const [substantiveOnly, setSubstantiveOnly] = useState(true)
   const navigate = useNavigate()
 
   useEffect(() => {
     if (!ready) return
     async function load() {
-      const data = await query<CommunityRow>(
-        `SELECT * FROM parquet_scan('communities.parquet') ORDER BY total_market_cap_cr DESC`,
-        ['communities.parquet'],
-      )
-      setCommunities(data.map(c => ({
-        ...c,
-        community_id: Number(c.community_id),
-        member_count: Number(c.member_count),
-        total_market_cap_cr: Number(c.total_market_cap_cr),
-      })))
-      if (data.length > 0) setSelectedId(Number(data[0].community_id))
+      const data = await query<CommunityRow>(`SELECT * FROM parquet_scan('communities.parquet') ORDER BY total_market_cap_cr DESC`, ['communities.parquet'])
+      const normalized = data.map(row => ({
+        ...row, community_id: Number(row.community_id), member_count: Number(row.member_count),
+        company_count: Number(row.company_count), director_count: Number(row.director_count),
+        connector_count: Number(row.connector_count), total_market_cap_cr: Number(row.total_market_cap_cr),
+      }))
+      setCommunities(normalized)
+      if (normalized.length) setSelectedId(normalized[0].community_id)
     }
     load()
   }, [ready, query])
@@ -48,123 +55,80 @@ export function CommunityReport() {
     if (!ready || selectedId === null) return
     async function loadMembers() {
       const data = await query<MemberRow>(
-        `SELECT n.name, n.node_type, n.market_cap_cr, n.sector
+        `SELECT n.node_id, n.name, n.node_type, n.market_cap_cr, n.sector, n.group_name, n.in_nifty100,
+                m.degree, COALESCE(b.board_degree, 0) AS board_degree
          FROM parquet_scan('nodes.parquet') n
          JOIN parquet_scan('graph_metrics.parquet') m ON n.node_id = m.node_id
-         WHERE m.community_id = ${selectedId}
-         ORDER BY n.market_cap_cr DESC`,
-        ['nodes.parquet', 'graph_metrics.parquet'],
+         LEFT JOIN parquet_scan('board_metrics.parquet') b ON n.node_id = b.node_id
+         WHERE m.community_id = ${selectedId}`,
+        ['nodes.parquet', 'graph_metrics.parquet', 'board_metrics.parquet'],
       )
-      setMembers(data.map(r => ({ ...r, market_cap_cr: Number(r.market_cap_cr) })))
+      setMembers(data.map(row => ({ ...row, market_cap_cr: Number(row.market_cap_cr), degree: Number(row.degree), board_degree: Number(row.board_degree) })))
     }
     loadMembers()
   }, [ready, query, selectedId])
 
-  const selected = communities.find(c => c.community_id === selectedId)
+  const visibleCommunities = useMemo(() => {
+    const needle = search.trim().toLocaleLowerCase()
+    return communities.filter(row => (!substantiveOnly || row.company_count > 1 || row.director_count > 1) && (!needle || `${row.community_name} ${row.dominant_sector}`.toLocaleLowerCase().includes(needle)))
+  }, [communities, search, substantiveOnly])
+  const selected = communities.find(row => row.community_id === selectedId)
 
-  // Sector pie for selected community
-  const sectorCounts: Record<string, number> = {}
-  members.forEach(m => { if (m.sector) sectorCounts[m.sector] = (sectorCounts[m.sector] ?? 0) + 1 })
-  const pieOption = {
-    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-    series: [{
-      type: 'pie',
-      radius: ['40%', '70%'],
-      data: Object.entries(sectorCounts).map(([name, value]) => ({ name, value })),
-      label: { fontSize: 10 },
-    }],
-  }
-
-  const maxMcap = Math.max(...communities.map(c => c.total_market_cap_cr), 1)
+  const sectorCounts = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const member of members) if (member.sector) counts.set(member.sector, (counts.get(member.sector) ?? 0) + 1)
+    return [...counts].map(([name, value]) => ({ name, value }))
+  }, [members])
+  const groupCounts = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const member of members) if (member.group_name && ['company', 'bank'].includes(member.node_type)) counts.set(member.group_name, (counts.get(member.group_name) ?? 0) + 1)
+    return [...counts].sort((a, b) => b[1] - a[1])
+  }, [members])
+  const sortedMembers = useMemo(() => [...members].sort((a, b) => b.board_degree - a.board_degree || b.degree - a.degree || b.market_cap_cr - a.market_cap_cr), [members])
+  const maxMarketCap = Math.max(...visibleCommunities.map(row => row.total_market_cap_cr), 1)
+  const pieOption = { tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' }, series: [{ type: 'pie', radius: ['42%', '72%'], data: sectorCounts, label: { fontSize: 10 } }] }
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-slate-800">Community Report</h1>
-      <p className="text-sm text-slate-600">
-        Louvain community detection runs on the undirected corporate graph and finds clusters of densely
-        connected entities. Compare algorithmic communities to the known group structures.
-      </p>
+      <div>
+        <h1 className="text-xl font-bold text-slate-800">Communities</h1>
+        <p className="mt-1 text-sm text-slate-600">Louvain clusters recomputed from all 100 published board rosters plus the latest available ownership, promoter and auditor relationships.</p>
+      </div>
 
-      {loading && <p className="text-sm text-slate-400">Loading…</p>}
+      <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search community or dominant sector…" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" />
+        <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600"><input type="checkbox" checked={substantiveOnly} onChange={event => setSubstantiveOnly(event.target.checked)} className="accent-indigo-600" />Hide singleton clusters</label>
+      </div>
+      <div className="rounded-lg border border-amber-100 bg-amber-50 p-3 text-xs text-amber-900">Community membership is descriptive, not evidence of control or coordination. A shared director, auditor, or ownership edge can place otherwise unrelated companies in the same algorithmic cluster. Board coverage is 100/100, with 40 current and 60 explicitly labeled fallback sources.</div>
+      {loading && <p className="py-6 text-center text-sm text-slate-400">Loading communities…</p>}
 
-      <div className="flex gap-4">
-        {/* Community list */}
-        <div className="w-72 shrink-0 space-y-2">
-          {communities.map(c => (
-            <div
-              key={c.community_id}
-              onClick={() => setSelectedId(c.community_id)}
-              className={`border rounded-lg p-3 cursor-pointer transition-colors ${
-                selectedId === c.community_id
-                  ? 'border-indigo-400 bg-indigo-50'
-                  : 'border-slate-200 bg-white hover:bg-slate-50'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-1">
-                <span className="font-semibold text-sm text-slate-800">{c.community_name}</span>
-                <span className="text-xs text-slate-400">{c.member_count} members</span>
-              </div>
-              <div className="text-xs text-slate-500 mb-1.5">{c.dominant_sector}</div>
-              <div className="bg-slate-200 rounded-full h-1.5">
-                <div
-                  className="bg-indigo-500 h-1.5 rounded-full"
-                  style={{ width: `${(c.total_market_cap_cr / maxMcap) * 100}%` }}
-                />
-              </div>
-              <div className="text-xs text-slate-400 mt-1">
-                ₹{(c.total_market_cap_cr / 100000).toFixed(1)}L cr market cap
-              </div>
-            </div>
+      <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
+        <div className="max-h-[720px] space-y-2 overflow-y-auto pr-1">
+          {visibleCommunities.map(row => (
+            <button key={row.community_id} onClick={() => setSelectedId(row.community_id)} className={`block w-full rounded-lg border p-3 text-left ${selectedId === row.community_id ? 'border-indigo-400 bg-indigo-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+              <div className="flex items-start justify-between gap-2"><span className="font-semibold text-sm text-slate-800">{row.community_name}</span><span className="shrink-0 text-[10px] text-slate-400">#{row.community_id}</span></div>
+              <div className="mt-1 text-xs text-slate-500">{row.company_count} companies · {row.director_count} directors · {row.connector_count} connectors</div>
+              <div className="mt-2 h-1.5 rounded-full bg-slate-200"><div className="h-1.5 rounded-full bg-indigo-500" style={{ width: `${row.total_market_cap_cr / maxMarketCap * 100}%` }} /></div>
+              <div className="mt-1 flex justify-between text-[10px] text-slate-400"><span>{row.dominant_sector}</span><span>₹{(row.total_market_cap_cr / 100000).toFixed(1)}L cr</span></div>
+            </button>
           ))}
         </div>
 
-        {/* Detail panel */}
-        {selected && (
-          <div className="flex-1 space-y-4">
-            <div className="bg-white border border-slate-200 rounded-lg p-4">
-              <h2 className="font-bold text-slate-800 text-lg">{selected.community_name}</h2>
-              <p className="text-sm text-slate-500 mt-1">
-                {selected.member_count} members · {selected.dominant_sector} dominant ·
-                ₹{(selected.total_market_cap_cr / 100000).toFixed(1)}L cr combined market cap ·
-                Algorithm: {selected.algorithm}
-              </p>
-              <button
-                onClick={() => navigate(`/groups`)}
-                className="mt-2 text-xs text-indigo-600 hover:underline"
-              >
-                View in Group Lens →
-              </button>
-            </div>
+        {selected && <div className="min-w-0 space-y-4">
+          <div className="rounded-lg border border-slate-200 bg-white p-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div><h2 className="text-lg font-bold text-slate-800">{selected.community_name}</h2><p className="mt-1 text-sm text-slate-500">{selected.member_count} entities · {selected.company_count} companies · {selected.director_count} directors · {selected.dominant_sector} dominant</p></div><button onClick={() => navigate('/network')} className="text-xs text-indigo-600 hover:underline">Explore full graph →</button></div>
+            {groupCounts.length > 0 && <div className="mt-3 flex flex-wrap gap-1">{groupCounts.slice(0, 8).map(([group, count]) => <span key={group} className="rounded-full bg-slate-100 px-2 py-1 text-[11px] text-slate-600">{group} · {count}</span>)}</div>}
+          </div>
 
-            <div className="flex gap-4">
-              <div className="flex-1 border border-slate-200 rounded-lg bg-white">
-                <ReactECharts option={pieOption} style={{ height: 220 }} notMerge />
-              </div>
-              <div className="flex-1 border border-slate-200 rounded-lg overflow-hidden">
-                <table className="w-full text-xs">
-                  <thead className="bg-slate-50 text-slate-500">
-                    <tr>
-                      <th className="text-left px-3 py-2 font-semibold">Name</th>
-                      <th className="text-left px-3 py-2 font-semibold">Type</th>
-                      <th className="text-right px-3 py-2 font-semibold">Mcap (cr)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {members.slice(0, 12).map((m, i) => (
-                      <tr key={i} className="hover:bg-slate-50">
-                        <td className="px-3 py-1.5 font-medium text-slate-800 truncate max-w-36">{m.name}</td>
-                        <td className="px-3 py-1.5 text-slate-500">{m.node_type}</td>
-                        <td className="px-3 py-1.5 text-right text-slate-600">
-                          {m.market_cap_cr > 0 ? m.market_cap_cr.toLocaleString('en-IN') : '—'}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+          <div className="grid gap-4 xl:grid-cols-[17rem_minmax(0,1fr)]">
+            <div className="rounded-lg border border-slate-200 bg-white p-2"><div className="px-2 pt-1 text-xs font-semibold text-slate-500">Company sectors</div>{sectorCounts.length ? <ReactECharts option={pieOption} style={{ height: 250 }} notMerge /> : <p className="p-6 text-center text-xs text-slate-400">No classified companies</p>}</div>
+            <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+              <table className="min-w-[520px] w-full text-xs"><thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2 text-left">Member</th><th className="px-3 py-2 text-left">Type</th><th className="px-3 py-2 text-left">Group</th><th className="px-3 py-2 text-right">Board links</th><th className="px-3 py-2 text-right">All links</th></tr></thead>
+                <tbody className="divide-y divide-slate-100">{sortedMembers.slice(0, 50).map(member => <tr key={member.node_id} className="hover:bg-slate-50"><td className="px-3 py-2 font-medium text-slate-800">{member.name}{member.in_nifty100 && <span className="ml-1 rounded bg-indigo-50 px-1 text-[9px] text-indigo-600">N100</span>}</td><td className="px-3 py-2 text-slate-500">{member.node_type.replace('_', ' ')}</td><td className="px-3 py-2 text-slate-500">{member.group_name || '—'}</td><td className="px-3 py-2 text-right">{member.board_degree}</td><td className="px-3 py-2 text-right">{member.degree}</td></tr>)}</tbody>
+              </table>
             </div>
           </div>
-        )}
+        </div>}
       </div>
     </div>
   )

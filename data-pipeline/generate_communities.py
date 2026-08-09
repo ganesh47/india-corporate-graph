@@ -1,4 +1,5 @@
 """Generate communities.parquet — Louvain community detection."""
+import json
 import pandas as pd
 import networkx as nx
 
@@ -18,7 +19,14 @@ def generate_communities(
     G = nx.Graph()
     for _, n in nodes_df.iterrows():
         G.add_node(n["node_id"])
-    unique_edges = edges_df[["source_id", "target_id", "weight"]].drop_duplicates(
+    active_edges = edges_df[
+        edges_df.apply(
+            lambda row: row["edge_type"] != "board_member"
+            or (json.loads(row["metadata_json"]).get("appointment_status") or "current") == "current",
+            axis=1,
+        )
+    ]
+    unique_edges = active_edges[["source_id", "target_id", "weight"]].drop_duplicates(
         subset=["source_id", "target_id"]
     )
     for _, e in unique_edges.iterrows():
@@ -45,12 +53,21 @@ def generate_communities(
     merged = nodes_df.merge(node_comm, on="node_id", how="left")
     merged["community_id"] = merged["community_id"].fillna(-1).astype(int)
 
+    def dominant_non_empty(values: pd.Series) -> str:
+        populated = values.fillna("").astype(str).str.strip()
+        populated = populated[populated.ne("")]
+        mode = populated.mode()
+        return mode.iloc[0] if not mode.empty else "Not classified"
+
     agg = (
         merged.groupby("community_id")
         .agg(
             member_count=("node_id", "count"),
+            company_count=("node_type", lambda x: int(x.isin(["company", "bank", "external_company"]).sum())),
+            director_count=("node_type", lambda x: int(x.eq("director").sum())),
+            connector_count=("node_type", lambda x: int(x.isin(["promoter_group", "audit_firm"]).sum())),
             total_market_cap_cr=("market_cap_cr", "sum"),
-            dominant_sector=("sector", lambda x: x.mode()[0] if len(x.mode()) > 0 else "Unknown"),
+            dominant_sector=("sector", dominant_non_empty),
         )
         .reset_index()
     )
@@ -61,16 +78,20 @@ def generate_communities(
         .sort_values("market_cap_cr", ascending=False)
         .groupby("community_id")
         .first()
-        .reset_index()[["community_id", "group_name"]]
+        .reset_index()[["community_id", "name"]]
     )
     agg = agg.merge(top_per_comm, on="community_id", how="left")
-    agg = agg.rename(columns={"group_name": "community_name"})
-    agg["community_name"] = agg["community_name"].fillna("Mixed")
+    agg = agg.rename(columns={"name": "community_name"})
+    agg["community_name"] = agg["community_name"].fillna("Connector cluster")
     agg["algorithm"] = "louvain" if HAS_LOUVAIN else "group_name"
 
     # Save node→community mapping separately for metrics join
     comm_out = f"{output_dir}/communities.parquet"
-    agg[["community_id", "community_name", "member_count", "total_market_cap_cr", "dominant_sector", "algorithm"]].to_parquet(
+    agg[[
+        "community_id", "community_name", "member_count", "company_count",
+        "director_count", "connector_count", "total_market_cap_cr",
+        "dominant_sector", "algorithm",
+    ]].to_parquet(
         comm_out, index=False
     )
     print(f"communities.parquet: {len(agg)} communities → {comm_out}")

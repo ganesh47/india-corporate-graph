@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from publish_directors import canonicalize, normalize_role, publish, validation_errors
+from publish_directors import _write_board_metrics, canonicalize, normalize_role, publish, validation_errors
 
 
 def fixture_bundle() -> dict:
@@ -111,3 +111,17 @@ def test_complete_mode_accepts_documented_research_pending_status():
     bundle["board_appointments"][0]["company_key"] = "C000"
     bundle["director_sources"][0]["company_key"] = "C000"
     assert validation_errors(canonicalize(bundle), require_complete=True) == []
+
+
+def test_board_metrics_exclude_ceased_appointments(tmp_path: Path):
+    nodes = pd.DataFrame({"node_id": ["COMPANY", "CURRENT", "FORMER"]})
+    edges = pd.DataFrame([
+        {"edge_type": "board_member", "source_id": "CURRENT", "target_id": "COMPANY", "metadata_json": json.dumps({"appointment_status": "current"})},
+        {"edge_type": "board_member", "source_id": "FORMER", "target_id": "COMPANY", "metadata_json": json.dumps({"appointment_status": "former"})},
+    ])
+    output = tmp_path / "board_metrics.parquet"
+    _write_board_metrics(nodes, edges, output)
+    metrics = pd.read_parquet(output).set_index("node_id")
+    assert metrics.at["COMPANY", "board_degree"] == 1
+    assert metrics.at["CURRENT", "board_degree"] == 1
+    assert metrics.at["FORMER", "board_degree"] == 0

@@ -18,7 +18,7 @@ const TOOLS = [
   {
     to: '/network',
     title: 'Network Explorer',
-    desc: 'Force-directed graph of all entities. Filter by edge type, sector, and business group. Click any node to inspect its connections.',
+    desc: 'Explore current board, ownership, promoter and auditor networks with NIFTY 100 scope, search, evidence-year filters and relationship presets.',
     color: 'indigo',
     icon: '⬡',
   },
@@ -32,28 +32,28 @@ const TOOLS = [
   {
     to: '/financial-flows',
     title: 'Financial Flows',
-    desc: "Each bank's real FY2025 advances and NPA ratios, real promoter/insider holding % per company, and real debt-to-net-worth leverage rankings.",
+    desc: "Compare FY2025 bank health, promoter holdings and leverage while seeing each company's current board size and cross-board directors.",
     color: 'rose',
     icon: '⟶',
   },
   {
     to: '/groups',
     title: 'Group Lens',
-    desc: 'Zoom into a single conglomerate — Tata, Reliance, Adani, Birla, Bajaj. See internal subsidiaries and real promoter holdings.',
+    desc: 'Select any represented business group and follow its NIFTY 100 companies through directors, cross-board bridges, ownership and auditors.',
     color: 'amber',
     icon: '◎',
   },
   {
     to: '/centrality',
     title: 'Centrality Rankings',
-    desc: 'Rank all entities by degree, betweenness, and PageRank. Identify the most influential nodes in the Indian corporate network.',
+    desc: 'Switch between board-only and combined-network rankings so board counts and mixed-graph influence are never conflated.',
     color: 'emerald',
     icon: '↑',
   },
   {
     to: '/communities',
     title: 'Community Report',
-    desc: 'Louvain-detected business communities. See how algorithmic clustering compares to the known group structures.',
+    desc: 'Inspect recomputed Louvain clusters with company, director and connector composition plus sector and group breakdowns.',
     color: 'teal',
     icon: '◫',
   },
@@ -143,9 +143,9 @@ export function Home() {
       <div className="bg-gradient-to-br from-slate-900 to-indigo-900 rounded-xl p-8 text-white">
         <h1 className="text-3xl font-bold mb-2">India Corporate Graph</h1>
         <p className="text-slate-300 max-w-2xl">
-          The 100 largest Indian listed companies are connected through real subsidiary structures, disclosed
-          audit firm assignments, and promoter/insider holdings. This explorer makes those connections visible —
-          and quantifies which nodes are most central to the network.
+          The pinned NIFTY 100 companies are connected through reviewed board rosters, subsidiary structures,
+          disclosed audit firms, and promoter holdings. Every analytical view now separates the 2026 board snapshot
+          from older financial and corporate evidence instead of blending unlike dates or metrics.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a

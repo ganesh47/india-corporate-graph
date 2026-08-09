@@ -8,6 +8,7 @@ export interface GraphNode {
   listing_status: string
   group_name: string
   description: string
+  in_nifty100?: boolean
   employees?: number
   revenue_cr?: number
   book_value_cr?: number
@@ -120,6 +121,9 @@ export interface Community {
   community_id: number
   community_name: string
   member_count: number
+  company_count: number
+  director_count: number
+  connector_count: number
   total_market_cap_cr: number
   dominant_sector: string
   algorithm: string

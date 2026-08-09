@@ -48,16 +48,16 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
 
         {/* Year range */}
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-1.5">Year: FY{filters.yearMin}–FY{filters.yearMax}</p>
+          <p className="text-xs font-semibold text-slate-500 mb-1.5">Evidence year: {filters.yearMin}–{filters.yearMax}</p>
           <div className="flex items-center gap-2">
             <input
-              type="range" min={2021} max={2025} value={filters.yearMin}
-              onChange={e => onChange({ ...filters, yearMin: Number(e.target.value) })}
+              type="range" min={2021} max={2026} value={filters.yearMin}
+              onChange={e => onChange({ ...filters, yearMin: Math.min(Number(e.target.value), filters.yearMax) })}
               className="w-24 accent-indigo-600"
             />
             <input
-              type="range" min={2021} max={2025} value={filters.yearMax}
-              onChange={e => onChange({ ...filters, yearMax: Number(e.target.value) })}
+              type="range" min={2021} max={2026} value={filters.yearMax}
+              onChange={e => onChange({ ...filters, yearMax: Math.max(Number(e.target.value), filters.yearMin) })}
               className="w-24 accent-indigo-600"
             />
           </div>
@@ -117,7 +117,7 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
         <button
           onClick={() => onChange({
             edgeTypes: EDGE_TYPES.map(e => e.value),
-            yearMin: 2021, yearMax: 2025,
+            yearMin: 2021, yearMax: 2026,
             sectors: [], groupNames: [],
             nodeTypes: NODE_TYPES.filter(n => n !== 'audit_firm'),
           })}

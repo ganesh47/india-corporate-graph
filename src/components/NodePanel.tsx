@@ -31,6 +31,7 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
           <h3 className="font-bold text-slate-900 text-base leading-tight">{node.name}</h3>
           <span className={`inline-block mt-1 text-xs px-2 py-0.5 rounded-full font-medium ${
             node.node_type === 'company' ? 'bg-indigo-100 text-indigo-700'
+            : node.node_type === 'external_company' ? 'bg-slate-100 text-slate-700'
             : node.node_type === 'promoter_group' ? 'bg-violet-100 text-violet-700'
             : node.node_type === 'bank' ? 'bg-rose-100 text-rose-700'
             : node.node_type === 'audit_firm' ? 'bg-teal-100 text-teal-700'
@@ -46,6 +47,9 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
         {node.sector && <div><span className="text-slate-400">Sector:</span> {node.sector}</div>}
         {node.group_name && <div><span className="text-slate-400">Group:</span> {node.group_name}</div>}
         {node.exchange && <div><span className="text-slate-400">Exchange:</span> {node.exchange}</div>}
+        {(node.node_type === 'company' || node.node_type === 'bank') && (
+          <div><span className="text-slate-400">Universe:</span> {node.in_nifty100 ? 'NIFTY 100' : 'Outside snapshot'}</div>
+        )}
         {node.market_cap_cr > 0 && (
           <div><span className="text-slate-400">Market Cap:</span> ₹{node.market_cap_cr.toLocaleString('en-IN')} cr</div>
         )}
@@ -102,10 +106,10 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
       )}
 
       <button
-        onClick={() => navigate(`/path-finder?from=${node.node_id}`)}
+        onClick={() => navigate(node.node_type === 'director' ? '/board-interlocks' : `/path-finder?from=${node.node_id}`)}
         className="w-full text-xs bg-indigo-600 text-white rounded px-3 py-2 hover:bg-indigo-700 transition-colors"
       >
-        Find paths from this node
+        {node.node_type === 'director' ? 'Open director records' : 'Find paths from this node'}
       </button>
     </div>
   )

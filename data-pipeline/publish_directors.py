@@ -413,7 +413,12 @@ def derive_graph(frames: dict[str, pd.DataFrame], output_dir: Path) -> None:
 
 def _write_board_metrics(nodes: pd.DataFrame, edges: pd.DataFrame, path: Path) -> None:
     graph = nx.Graph()
-    board = edges[edges.edge_type == "board_member"].drop_duplicates(["source_id", "target_id"])
+    board = edges[edges.edge_type == "board_member"].copy()
+    board = board[
+        board.metadata_json.map(
+            lambda value: (json.loads(value).get("appointment_status") or "current") == "current"
+        )
+    ].drop_duplicates(["source_id", "target_id"])
     graph.add_nodes_from(nodes.node_id)
     graph.add_edges_from(board[["source_id", "target_id"]].itertuples(index=False, name=None))
     between = nx.betweenness_centrality(graph, normalized=True) if len(graph) else {}

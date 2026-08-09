@@ -9,6 +9,8 @@ interface PromoterFlowRow {
   target_id: string
   company_name: string
   holding_pct: number
+  board_size: number
+  interlocked_directors: number
 }
 
 interface BankAggRow {
@@ -20,6 +22,8 @@ interface BankAggRow {
   book_value_cr: number
   source_url: string
   as_of: string
+  board_size: number
+  interlocked_directors: number
 }
 
 interface LeverageRow {
@@ -29,7 +33,26 @@ interface LeverageRow {
   total_debt_cr: number
   book_value_cr: number
   leverage: number
+  board_size: number
+  interlocked_directors: number
 }
+
+interface CoverageRow { fundamentals_count: number; board_company_count: number; snapshot_date: string }
+
+const BOARD_STATS_CTE = `
+  WITH current_appointments AS (
+    SELECT DISTINCT company_key, director_key
+    FROM parquet_scan('board_appointments.parquet')
+    WHERE appointment_status = 'current'
+  ), director_counts AS (
+    SELECT director_key, COUNT(DISTINCT company_key) AS board_count
+    FROM current_appointments GROUP BY director_key
+  ), board_stats AS (
+    SELECT a.company_key, COUNT(DISTINCT a.director_key) AS board_size,
+           COUNT(DISTINCT CASE WHEN d.board_count > 1 THEN a.director_key END) AS interlocked_directors
+    FROM current_appointments a JOIN director_counts d USING (director_key)
+    GROUP BY a.company_key
+  )`
 
 function NameCell({ nodeId, name }: { nodeId: string; name: string }) {
   const logo = logoUrl(nodeId)
@@ -46,56 +69,83 @@ export function FinancialFlows() {
   const [promoterFlows, setPromoterFlows] = useState<PromoterFlowRow[]>([])
   const [bankAgg, setBankAgg] = useState<BankAggRow[]>([])
   const [leverage, setLeverage] = useState<LeverageRow[]>([])
+  const [coverage, setCoverage] = useState<CoverageRow | null>(null)
   const [tab, setTab] = useState<'banks' | 'promoters'>('banks')
 
   useEffect(() => {
     if (!ready) return
     async function load() {
-      const [promoters, banks, lev] = await Promise.all([
+      const [promoters, banks, lev, coverageRows] = await Promise.all([
         query<PromoterFlowRow>(
-          `SELECT e.source_id, ns.name AS promoter_name, e.target_id, nt.name AS company_name,
-                  e.weight AS holding_pct
+          `${BOARD_STATS_CTE}
+           SELECT e.source_id, ns.name AS promoter_name, e.target_id, nt.name AS company_name,
+                  e.weight AS holding_pct, COALESCE(bs.board_size, 0) AS board_size,
+                  COALESCE(bs.interlocked_directors, 0) AS interlocked_directors
            FROM parquet_scan('edges.parquet') e
            JOIN parquet_scan('nodes.parquet') ns ON e.source_id = ns.node_id
            JOIN parquet_scan('nodes.parquet') nt ON e.target_id = nt.node_id
+           JOIN parquet_scan('company_universe.parquet') u ON e.target_id = u.node_id AND u.in_nifty100
+           LEFT JOIN board_stats bs ON u.company_key = bs.company_key
            WHERE e.edge_type = 'promoter_holding'
            ORDER BY e.weight DESC`,
-          ['edges.parquet', 'nodes.parquet'],
+          ['edges.parquet', 'nodes.parquet', 'company_universe.parquet', 'board_appointments.parquet'],
         ),
         query<BankAggRow>(
-          `SELECT b.node_id, n.name AS bank_name, b.advances_cr, b.gross_npa_pct, b.net_npa_pct,
-                  f.book_value_cr, b.source_url, b.as_of
+          `${BOARD_STATS_CTE}
+           SELECT b.node_id, n.name AS bank_name, b.advances_cr, b.gross_npa_pct, b.net_npa_pct,
+                  f.book_value_cr, b.source_url, b.as_of, COALESCE(bs.board_size, 0) AS board_size,
+                  COALESCE(bs.interlocked_directors, 0) AS interlocked_directors
            FROM parquet_scan('bank_aggregates.parquet') b
            JOIN parquet_scan('nodes.parquet') n ON b.node_id = n.node_id
+           JOIN parquet_scan('company_universe.parquet') u ON b.node_id = u.node_id AND u.in_nifty100
            LEFT JOIN parquet_scan('fundamentals.parquet') f ON b.node_id = f.node_id
+           LEFT JOIN board_stats bs ON u.company_key = bs.company_key
            ORDER BY b.advances_cr DESC`,
-          ['bank_aggregates.parquet', 'nodes.parquet', 'fundamentals.parquet'],
+          ['bank_aggregates.parquet', 'nodes.parquet', 'fundamentals.parquet', 'company_universe.parquet', 'board_appointments.parquet'],
         ),
         query<LeverageRow>(
-          `SELECT n.node_id, n.name, n.group_name, f.total_debt_cr, f.book_value_cr,
-                  (f.total_debt_cr / NULLIF(f.book_value_cr, 0)) AS leverage
+          `${BOARD_STATS_CTE}
+           SELECT n.node_id, n.name, n.group_name, f.total_debt_cr, f.book_value_cr,
+                  (f.total_debt_cr / NULLIF(f.book_value_cr, 0)) AS leverage,
+                  COALESCE(bs.board_size, 0) AS board_size,
+                  COALESCE(bs.interlocked_directors, 0) AS interlocked_directors
            FROM parquet_scan('fundamentals.parquet') f
            JOIN parquet_scan('nodes.parquet') n ON f.node_id = n.node_id
+           JOIN parquet_scan('company_universe.parquet') u ON n.node_id = u.node_id AND u.in_nifty100
+           LEFT JOIN board_stats bs ON u.company_key = bs.company_key
            WHERE n.node_type IN ('company','bank') AND f.total_debt_cr IS NOT NULL AND f.book_value_cr IS NOT NULL
            ORDER BY leverage DESC
            LIMIT 10`,
-          ['fundamentals.parquet', 'nodes.parquet'],
+          ['fundamentals.parquet', 'nodes.parquet', 'company_universe.parquet', 'board_appointments.parquet'],
+        ),
+        query<CoverageRow>(
+          `SELECT COUNT(DISTINCT f.node_id) AS fundamentals_count,
+                  COUNT(DISTINCT a.company_key) AS board_company_count,
+                  MAX(u.snapshot_date) AS snapshot_date
+           FROM parquet_scan('company_universe.parquet') u
+           LEFT JOIN parquet_scan('fundamentals.parquet') f ON u.node_id = f.node_id
+           LEFT JOIN parquet_scan('board_appointments.parquet') a ON u.company_key = a.company_key AND a.appointment_status = 'current'
+           WHERE u.in_nifty100`,
+          ['company_universe.parquet', 'fundamentals.parquet', 'board_appointments.parquet'],
         ),
       ])
-      setPromoterFlows(promoters.map(r => ({ ...r, holding_pct: Number(r.holding_pct) })))
+      setPromoterFlows(promoters.map(r => ({ ...r, holding_pct: Number(r.holding_pct), board_size: Number(r.board_size), interlocked_directors: Number(r.interlocked_directors) })))
       setBankAgg(banks.map(r => ({
         ...r,
         advances_cr: Number(r.advances_cr),
         gross_npa_pct: Number(r.gross_npa_pct),
         net_npa_pct: Number(r.net_npa_pct),
         book_value_cr: r.book_value_cr != null ? Number(r.book_value_cr) : 0,
+        board_size: Number(r.board_size), interlocked_directors: Number(r.interlocked_directors),
       })))
       setLeverage(lev.map(r => ({
         ...r,
         total_debt_cr: Number(r.total_debt_cr),
         book_value_cr: Number(r.book_value_cr),
         leverage: Number(r.leverage),
+        board_size: Number(r.board_size), interlocked_directors: Number(r.interlocked_directors),
       })))
+      if (coverageRows[0]) setCoverage({ ...coverageRows[0], fundamentals_count: Number(coverageRows[0].fundamentals_count), board_company_count: Number(coverageRows[0].board_company_count) })
     }
     load()
   }, [ready, query])
@@ -171,6 +221,12 @@ export function FinancialFlows() {
           : 'Real aggregate promoter/insider holding % per company, from Yahoo Finance shareholding data.'}
       </p>
 
+      {coverage && <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className="rounded-lg border border-slate-200 bg-white p-3"><div className="text-lg font-bold text-slate-800">{coverage.board_company_count}/100</div><div className="text-[11px] text-slate-500">boards linked · {coverage.snapshot_date}</div></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-3"><div className="text-lg font-bold text-slate-800">{coverage.fundamentals_count}/100</div><div className="text-[11px] text-slate-500">companies with financial fundamentals</div></div>
+        <div className="col-span-2 rounded-lg border border-amber-100 bg-amber-50 p-3 text-[11px] text-amber-900 sm:col-span-1">Financial and shareholding observations have their own source dates; they are not silently treated as 2026 values.</div>
+      </div>}
+
       {loading && <p className="text-sm text-slate-400 text-center py-8">Loading…</p>}
 
       {tab === 'banks' && (
@@ -180,7 +236,7 @@ export function FinancialFlows() {
             {bankAgg.length > 0 && <ReactECharts option={bankChartOption} style={{ height: 260, width: '100%' }} notMerge />}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid gap-4 xl:grid-cols-2">
             <div className="border border-slate-200 rounded-lg overflow-hidden">
               <p className="text-xs font-semibold text-slate-600 px-3 pt-3 pb-1">Advances vs Own Net Worth</p>
               <table className="w-full text-xs">
@@ -189,6 +245,7 @@ export function FinancialFlows() {
                     <th className="text-left px-3 py-2 font-semibold">Bank</th>
                     <th className="text-right px-3 py-2 font-semibold">Advances (cr)</th>
                     <th className="text-right px-3 py-2 font-semibold">% of Net Worth</th>
+                    <th className="text-right px-3 py-2 font-semibold">Board</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -205,6 +262,7 @@ export function FinancialFlows() {
                         <td className={`px-3 py-2 text-right font-medium ${pct >= 500 ? 'text-rose-600' : 'text-slate-600'}`}>
                           {pct.toFixed(0)}%
                         </td>
+                        <td className="px-3 py-2 text-right text-slate-600">{b.board_size} <span className="text-[9px] text-indigo-500">({b.interlocked_directors} bridges)</span></td>
                       </tr>
                     )
                   })}
@@ -224,6 +282,7 @@ export function FinancialFlows() {
                     <th className="text-left px-3 py-2 font-semibold">Company</th>
                     <th className="text-right px-3 py-2 font-semibold">Debt (cr)</th>
                     <th className="text-right px-3 py-2 font-semibold">Leverage</th>
+                    <th className="text-right px-3 py-2 font-semibold">Board</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -234,6 +293,7 @@ export function FinancialFlows() {
                       <td className={`px-3 py-2 text-right font-medium ${r.leverage >= 5 ? 'text-rose-600' : 'text-slate-600'}`}>
                         {r.leverage.toFixed(2)}×
                       </td>
+                      <td className="px-3 py-2 text-right text-slate-600">{r.board_size} <span className="text-[9px] text-indigo-500">({r.interlocked_directors})</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -263,6 +323,7 @@ export function FinancialFlows() {
                   <th className="text-left px-3 py-2 font-semibold">Promoter Group</th>
                   <th className="text-left px-3 py-2 font-semibold">Company</th>
                   <th className="text-right px-3 py-2 font-semibold">Holding %</th>
+                  <th className="text-right px-3 py-2 font-semibold">Board / bridges</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -271,6 +332,7 @@ export function FinancialFlows() {
                     <td className="px-3 py-2 font-medium text-slate-800">{f.promoter_name}</td>
                     <td className="px-3 py-2 text-slate-600"><NameCell nodeId={f.target_id} name={f.company_name} /></td>
                     <td className="px-3 py-2 text-right text-slate-700">{f.holding_pct.toFixed(1)}%</td>
+                    <td className="px-3 py-2 text-right text-slate-600">{f.board_size} / {f.interlocked_directors}</td>
                   </tr>
                 ))}
               </tbody>
