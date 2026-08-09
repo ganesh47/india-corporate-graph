@@ -158,6 +158,9 @@ def main():
     else:
         run_live_pipeline(OUTPUT_DIR, with_shp=args.with_shp, with_insider=args.with_insider)
 
+    from generate_fundamentals import generate_fundamentals
+    generate_fundamentals(OUTPUT_DIR)
+
     print("\n" + "=" * 60)
     print("Pipeline complete. Parquets written to:", OUTPUT_DIR)
     print("=" * 60)

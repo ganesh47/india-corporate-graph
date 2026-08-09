@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useDuckDB } from '../db/useDuckDB'
-import { GraphCanvas } from '../components/GraphCanvas'
+import { GraphCanvas, SIZE_BY_OPTIONS, type SizeBy } from '../components/GraphCanvas'
 import { NodePanel } from '../components/NodePanel'
 import { EdgeFilterBar } from '../components/EdgeFilterBar'
 import type { GraphNode, GraphEdge, GraphMetric, FilterState } from '../types'
@@ -31,6 +31,7 @@ export function NetworkExplorer() {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS)
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
   const [colorBy, setColorBy] = useState<'group' | 'sector' | 'node_type' | 'auditor'>('group')
+  const [sizeBy, setSizeBy] = useState<SizeBy>('market_cap')
 
   const metricsMap = useMemo(
     () => Object.fromEntries(metricsArr.map(m => [m.node_id, m])),
@@ -54,13 +55,15 @@ export function NetworkExplorer() {
 
         const [ns, ms] = await Promise.all([
           query<GraphNode>(
-            `SELECT n.*, m.degree, m.betweenness_centrality, m.pagerank, m.clustering_coefficient, m.community_id
+            `SELECT n.*, m.degree, m.betweenness_centrality, m.pagerank, m.clustering_coefficient, m.community_id,
+                    f.employees, f.revenue_cr, f.book_value_cr, f.total_debt_cr
              FROM parquet_scan('nodes.parquet') n
              LEFT JOIN parquet_scan('graph_metrics.parquet') m ON n.node_id = m.node_id
+             LEFT JOIN parquet_scan('fundamentals.parquet') f ON n.node_id = f.node_id
              WHERE n.node_type IN (${ntInClause})
                ${filters.sectors.length ? `AND n.sector IN (${filters.sectors.map(s => `'${s}'`).join(',')})` : ''}
                ${filters.groupNames.length ? `AND n.group_name IN (${filters.groupNames.map(g => `'${g}'`).join(',')})` : ''}`,
-            ['nodes.parquet', 'graph_metrics.parquet'],
+            ['nodes.parquet', 'graph_metrics.parquet', 'fundamentals.parquet'],
           ),
           query<GraphMetric>(
             `SELECT * FROM parquet_scan('graph_metrics.parquet')`,
@@ -82,7 +85,14 @@ export function NetworkExplorer() {
         )
 
         if (!cancelled) {
-          setNodes(ns.map(n => ({ ...n, market_cap_cr: Number(n.market_cap_cr) })))
+          setNodes(ns.map(n => ({
+            ...n,
+            market_cap_cr: Number(n.market_cap_cr),
+            employees: n.employees != null ? Number(n.employees) : undefined,
+            revenue_cr: n.revenue_cr != null ? Number(n.revenue_cr) : undefined,
+            book_value_cr: n.book_value_cr != null ? Number(n.book_value_cr) : undefined,
+            total_debt_cr: n.total_debt_cr != null ? Number(n.total_debt_cr) : undefined,
+          })))
           setEdges(filteredEdges.map(e => ({ ...e, weight: Number(e.weight), year: Number(e.year) })))
           setMetricsArr(ms.map(m => ({
             ...m,
@@ -126,6 +136,16 @@ export function NetworkExplorer() {
               {c.replace('_', ' ')}
             </button>
           ))}
+          <span className="ml-3">Size by:</span>
+          <select
+            value={sizeBy}
+            onChange={e => setSizeBy(e.target.value as SizeBy)}
+            className="border border-slate-200 rounded px-2 py-1 text-slate-600 bg-white"
+          >
+            {SIZE_BY_OPTIONS.map(o => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
           <span className="ml-2 text-slate-400">{nodes.length} nodes · {edges.length} edges</span>
         </div>
       </div>
@@ -143,6 +163,7 @@ export function NetworkExplorer() {
             edges={edges}
             metrics={metricsMap}
             colorBy={colorBy}
+            sizeBy={sizeBy}
             onNodeClick={setSelectedNodeId}
             selectedNodeId={selectedNodeId}
             height={560}

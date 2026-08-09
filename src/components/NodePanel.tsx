@@ -52,6 +52,18 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
         {node.description && <p className="text-slate-500 italic pt-1">{node.description}</p>}
       </div>
 
+      {(node.employees || node.revenue_cr || node.book_value_cr || node.total_debt_cr) && (
+        <div className="bg-slate-50 rounded p-3 text-xs space-y-1">
+          <p className="font-semibold text-slate-600 mb-1">Fundamentals</p>
+          <div className="grid grid-cols-2 gap-1">
+            {node.employees ? <><span className="text-slate-400">Employees</span><span className="font-medium">{node.employees.toLocaleString('en-IN')}</span></> : null}
+            {node.revenue_cr ? <><span className="text-slate-400">Revenue</span><span className="font-medium">₹{node.revenue_cr.toLocaleString('en-IN')} cr</span></> : null}
+            {node.book_value_cr ? <><span className="text-slate-400">Book Value</span><span className="font-medium">₹{node.book_value_cr.toLocaleString('en-IN')} cr</span></> : null}
+            {node.total_debt_cr ? <><span className="text-slate-400">Total Debt</span><span className="font-medium">₹{node.total_debt_cr.toLocaleString('en-IN')} cr</span></> : null}
+          </div>
+        </div>
+      )}
+
       {metric && (
         <div className="bg-slate-50 rounded p-3 text-xs space-y-1">
           <p className="font-semibold text-slate-600 mb-1">Network Metrics</p>

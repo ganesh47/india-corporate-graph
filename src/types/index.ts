@@ -8,6 +8,10 @@ export interface GraphNode {
   listing_status: string
   group_name: string
   description: string
+  employees?: number
+  revenue_cr?: number
+  book_value_cr?: number
+  total_debt_cr?: number
 }
 
 export interface GraphEdge {

@@ -6,11 +6,30 @@ import { LOGO_TICKERS } from '../generated/logoManifest'
 
 type ColorBy = 'sector' | 'community' | 'node_type' | 'group' | 'auditor'
 
+export type SizeBy =
+  | 'market_cap' | 'employees' | 'revenue' | 'book_value' | 'debt'
+  | 'pagerank' | 'betweenness' | 'degree' | 'clustering'
+
+export const SIZE_BY_OPTIONS: { value: SizeBy; label: string }[] = [
+  { value: 'market_cap', label: 'Market Cap' },
+  { value: 'employees', label: 'Employees' },
+  { value: 'revenue', label: 'Revenue' },
+  { value: 'book_value', label: 'Book Value' },
+  { value: 'debt', label: 'Total Debt' },
+  { value: 'pagerank', label: 'PageRank' },
+  { value: 'betweenness', label: 'Betweenness' },
+  { value: 'degree', label: 'Degree' },
+  { value: 'clustering', label: 'Clustering' },
+]
+
+const FINANCIAL_SIZE_BYS = new Set<SizeBy>(['market_cap', 'employees', 'revenue', 'book_value', 'debt'])
+
 interface GraphCanvasProps {
   nodes: GraphNode[]
   edges: GraphEdge[]
   metrics: Record<string, GraphMetric>
   colorBy?: ColorBy
+  sizeBy?: SizeBy
   onNodeClick?: (nodeId: string) => void
   selectedNodeId?: string | null
   height?: number
@@ -18,7 +37,6 @@ interface GraphCanvasProps {
 
 interface FGNode extends GraphNode {
   id: string
-  val: number
   x?: number
   y?: number
   z?: number
@@ -65,10 +83,28 @@ function buildCategories(nodes: GraphNode[], colorBy: ColorBy): { name: string }
   return Array.from(keys).sort().map(name => ({ name }))
 }
 
-function nodeVal(n: GraphNode): number {
-  if (n.node_type === 'director' || n.node_type === 'promoter_group') return 1.2
-  if (n.node_type === 'audit_firm') return 5
-  return Math.min(26, Math.max(2, Math.sqrt(n.market_cap_cr / 2500)))
+function rawMeasure(n: GraphNode, metric: GraphMetric | undefined, sizeBy: SizeBy): number {
+  switch (sizeBy) {
+    case 'market_cap': return n.market_cap_cr || 0
+    case 'employees': return n.employees || 0
+    case 'revenue': return n.revenue_cr || 0
+    case 'book_value': return n.book_value_cr || 0
+    case 'debt': return n.total_debt_cr || 0
+    case 'pagerank': return metric?.pagerank || 0
+    case 'betweenness': return metric?.betweenness_centrality || 0
+    case 'degree': return metric?.degree || 0
+    case 'clustering': return metric?.clustering_coefficient || 0
+  }
+}
+
+// Nodes without a real value for the chosen measure (e.g. a director sized
+// by market cap) stay small and readable instead of collapsing to zero.
+function computeNodeVal(n: GraphNode, metric: GraphMetric | undefined, sizeBy: SizeBy, maxValue: number): number {
+  const isSmallEntity = n.node_type === 'director' || n.node_type === 'promoter_group' || n.node_type === 'audit_firm'
+  if (isSmallEntity && FINANCIAL_SIZE_BYS.has(sizeBy)) return 1.2
+  const raw = rawMeasure(n, metric, sizeBy)
+  const frac = maxValue > 0 ? raw / maxValue : 0
+  return Math.max(2, Math.sqrt(frac) * 26)
 }
 
 function logoUrl(node: GraphNode): string | null {
@@ -98,6 +134,10 @@ function nodeTooltip(node: GraphNode, metric?: GraphMetric): string {
     node.sector ? `Sector: ${node.sector}` : '',
     node.group_name ? `Group: ${node.group_name}` : '',
     node.market_cap_cr > 0 ? `Market Cap: ₹${node.market_cap_cr.toLocaleString('en-IN')} cr` : '',
+    node.employees ? `Employees: ${node.employees.toLocaleString('en-IN')}` : '',
+    node.revenue_cr ? `Revenue: ₹${node.revenue_cr.toLocaleString('en-IN')} cr` : '',
+    node.book_value_cr ? `Book Value: ₹${node.book_value_cr.toLocaleString('en-IN')} cr` : '',
+    node.total_debt_cr ? `Total Debt: ₹${node.total_debt_cr.toLocaleString('en-IN')} cr` : '',
     metric ? `Degree: ${metric.degree}` : '',
     metric ? `PageRank: ${metric.pagerank.toFixed(4)}` : '',
     metric ? `Betweenness: ${metric.betweenness_centrality.toFixed(4)}` : '',
@@ -126,6 +166,7 @@ export function GraphCanvas({
   edges,
   metrics,
   colorBy = 'group',
+  sizeBy = 'market_cap',
   onNodeClick,
   selectedNodeId,
   height = 600,
@@ -144,7 +185,7 @@ export function GraphCanvas({
   )
 
   const graphData = useMemo<{ nodes: FGNode[]; links: FGLink[] }>(() => ({
-    nodes: nodes.map(n => ({ ...n, id: n.node_id, val: nodeVal(n) })),
+    nodes: nodes.map(n => ({ ...n, id: n.node_id })),
     links: edges.map(e => ({
       source: e.source_id,
       target: e.target_id,
@@ -153,6 +194,15 @@ export function GraphCanvas({
       year: e.year,
     })),
   }), [nodes, edges])
+
+  const maxSizeValue = useMemo(() => {
+    let max = 0
+    for (const n of nodes) {
+      const v = rawMeasure(n, metrics[n.node_id], sizeBy)
+      if (v > max) max = v
+    }
+    return max
+  }, [nodes, metrics, sizeBy])
 
   // Load each company logo texture at most once, regardless of re-renders.
   useEffect(() => {
@@ -228,7 +278,7 @@ export function GraphCanvas({
           showNavInfo={false}
           nodeLabel={n => nodeTooltip(n, metrics[n.id])}
           nodeColor={n => n.id === selectedNodeId ? '#facc15' : (colorMap.get(getColorByKey(n, colorBy)) ?? '#94a3b8')}
-          nodeVal={n => n.val}
+          nodeVal={n => computeNodeVal(n, metrics[n.id], sizeBy, maxSizeValue)}
           nodeOpacity={0.95}
           nodeResolution={10}
           nodeThreeObjectExtend={n => {
@@ -239,13 +289,14 @@ export function GraphCanvas({
             const url = logoUrl(n)
             const texture = url ? logoTextures.get(url) : undefined
             const isSelected = n.id === selectedNodeId
+            const val = computeNodeVal(n, metrics[n.id], sizeBy, maxSizeValue)
             if (texture) {
               const group = new THREE.Group()
-              group.add(buildLogoSprite(texture, n.val))
-              if (isSelected) group.add(buildHalo(n.val))
+              group.add(buildLogoSprite(texture, val))
+              if (isSelected) group.add(buildHalo(val))
               return group
             }
-            if (isSelected) return buildHalo(n.val)
+            if (isSelected) return buildHalo(val)
             return null as unknown as THREE.Object3D
           }}
           linkColor={l => EDGE_COLORS[l.edge_type] ?? '#64748b'}
