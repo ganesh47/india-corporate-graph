@@ -32,9 +32,22 @@ interface LeverageRow {
   group_name: string
   total_debt_cr: number
   book_value_cr: number
+  revenue_cr: number
   leverage: number
   board_size: number
   interlocked_directors: number
+  board_betweenness_centrality: number | null
+}
+
+interface ValuationRow {
+  node_id: string
+  name: string
+  sector: string
+  market_cap_cr: number
+  book_value_cr: number
+  revenue_cr: number
+  price_to_book: number
+  price_to_sales: number
 }
 
 interface CoverageRow { fundamentals_count: number; board_company_count: number; snapshot_date: string }
@@ -70,12 +83,13 @@ export function FinancialFlows() {
   const [bankAgg, setBankAgg] = useState<BankAggRow[]>([])
   const [leverage, setLeverage] = useState<LeverageRow[]>([])
   const [coverage, setCoverage] = useState<CoverageRow | null>(null)
-  const [tab, setTab] = useState<'banks' | 'promoters'>('banks')
+  const [valuation, setValuation] = useState<ValuationRow[]>([])
+  const [tab, setTab] = useState<'banks' | 'promoters' | 'valuation'>('banks')
 
   useEffect(() => {
     if (!ready) return
     async function load() {
-      const [promoters, banks, lev, coverageRows] = await Promise.all([
+      const [promoters, banks, lev, valuationRows, coverageRows] = await Promise.all([
         query<PromoterFlowRow>(
           `${BOARD_STATS_CTE}
            SELECT e.source_id, ns.name AS promoter_name, e.target_id, nt.name AS company_name,
@@ -105,18 +119,32 @@ export function FinancialFlows() {
         ),
         query<LeverageRow>(
           `${BOARD_STATS_CTE}
-           SELECT n.node_id, n.name, n.group_name, f.total_debt_cr, f.book_value_cr,
+           SELECT n.node_id, n.name, n.group_name, f.total_debt_cr, f.book_value_cr, f.revenue_cr,
                   (f.total_debt_cr / NULLIF(f.book_value_cr, 0)) AS leverage,
                   COALESCE(bs.board_size, 0) AS board_size,
-                  COALESCE(bs.interlocked_directors, 0) AS interlocked_directors
+                  COALESCE(bs.interlocked_directors, 0) AS interlocked_directors,
+                  bm.board_betweenness_centrality
            FROM parquet_scan('fundamentals.parquet') f
            JOIN parquet_scan('nodes.parquet') n ON f.node_id = n.node_id
            JOIN parquet_scan('company_universe.parquet') u ON n.node_id = u.node_id AND u.in_nifty100
            LEFT JOIN board_stats bs ON u.company_key = bs.company_key
+           LEFT JOIN parquet_scan('board_metrics.parquet') bm ON n.node_id = bm.node_id
            WHERE n.node_type IN ('company','bank') AND f.total_debt_cr IS NOT NULL AND f.book_value_cr IS NOT NULL
            ORDER BY leverage DESC
            LIMIT 10`,
-          ['fundamentals.parquet', 'nodes.parquet', 'company_universe.parquet', 'board_appointments.parquet'],
+          ['fundamentals.parquet', 'nodes.parquet', 'company_universe.parquet', 'board_appointments.parquet', 'board_metrics.parquet'],
+        ),
+        query<ValuationRow>(
+          `SELECT n.node_id, n.name, n.sector, n.market_cap_cr, f.book_value_cr, f.revenue_cr,
+                  (n.market_cap_cr / NULLIF(f.book_value_cr, 0)) AS price_to_book,
+                  (n.market_cap_cr / NULLIF(f.revenue_cr, 0)) AS price_to_sales
+           FROM parquet_scan('nodes.parquet') n
+           JOIN parquet_scan('fundamentals.parquet') f ON n.node_id = f.node_id
+           JOIN parquet_scan('company_universe.parquet') u ON n.node_id = u.node_id AND u.in_nifty100
+           WHERE n.node_type IN ('company','bank') AND n.market_cap_cr > 0
+             AND f.book_value_cr IS NOT NULL AND f.book_value_cr > 0
+           ORDER BY price_to_book DESC`,
+          ['nodes.parquet', 'fundamentals.parquet', 'company_universe.parquet'],
         ),
         query<CoverageRow>(
           `SELECT COUNT(DISTINCT f.node_id) AS fundamentals_count,
@@ -142,8 +170,18 @@ export function FinancialFlows() {
         ...r,
         total_debt_cr: Number(r.total_debt_cr),
         book_value_cr: Number(r.book_value_cr),
+        revenue_cr: r.revenue_cr != null ? Number(r.revenue_cr) : 0,
         leverage: Number(r.leverage),
         board_size: Number(r.board_size), interlocked_directors: Number(r.interlocked_directors),
+        board_betweenness_centrality: r.board_betweenness_centrality != null ? Number(r.board_betweenness_centrality) : null,
+      })))
+      setValuation(valuationRows.map(r => ({
+        ...r,
+        market_cap_cr: Number(r.market_cap_cr),
+        book_value_cr: Number(r.book_value_cr),
+        revenue_cr: r.revenue_cr != null ? Number(r.revenue_cr) : 0,
+        price_to_book: Number(r.price_to_book),
+        price_to_sales: r.price_to_sales != null ? Number(r.price_to_sales) : 0,
       })))
       if (coverageRows[0]) setCoverage({ ...coverageRows[0], fundamentals_count: Number(coverageRows[0].fundamentals_count), board_company_count: Number(coverageRows[0].board_company_count) })
     }
@@ -200,7 +238,7 @@ export function FinancialFlows() {
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold text-slate-800">Financial Flows</h1>
         <div className="flex gap-1">
-          {(['banks', 'promoters'] as const).map(t => (
+          {(['banks', 'valuation', 'promoters'] as const).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -208,7 +246,7 @@ export function FinancialFlows() {
                 tab === t ? 'bg-slate-800 text-white border-slate-800' : 'border-slate-200 text-slate-500 hover:bg-slate-50'
               }`}
             >
-              {t === 'banks' ? 'Bank Health' : 'Promoter Holdings'}
+              {t === 'banks' ? 'Bank Health' : t === 'valuation' ? 'Valuation' : 'Promoter Holdings'}
             </button>
           ))}
         </div>
@@ -218,6 +256,8 @@ export function FinancialFlows() {
         {tab === 'banks'
           ? "Each bank's own disclosed FY2025 asset quality — real figures, not counterparty-level lending amounts. " +
             'Bank-to-specific-company loan exposure is not published anywhere in structured form, so it is not shown here.'
+          : tab === 'valuation'
+          ? 'Price-to-Book and Price-to-Sales from real market cap (nodes) and fundamentals (Yahoo Finance) — the same P/BV framework used in the Bank Worth valuation post.'
           : 'Real aggregate promoter/insider holding % per company, from Yahoo Finance shareholding data.'}
       </p>
 
@@ -280,20 +320,30 @@ export function FinancialFlows() {
                 <thead className="bg-slate-50 text-slate-500">
                   <tr>
                     <th className="text-left px-3 py-2 font-semibold">Company</th>
+                    <th className="text-right px-3 py-2 font-semibold">Revenue (cr)</th>
                     <th className="text-right px-3 py-2 font-semibold">Debt (cr)</th>
                     <th className="text-right px-3 py-2 font-semibold">Leverage</th>
-                    <th className="text-right px-3 py-2 font-semibold">Board</th>
+                    <th className="text-right px-3 py-2 font-semibold">Board Risk</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {leverage.map(r => (
                     <tr key={r.node_id}>
                       <td className="px-3 py-2 font-medium text-slate-800"><NameCell nodeId={r.node_id} name={r.name} /></td>
+                      <td className="px-3 py-2 text-right text-slate-500">{r.revenue_cr ? r.revenue_cr.toLocaleString('en-IN') : '—'}</td>
                       <td className="px-3 py-2 text-right text-slate-600">{r.total_debt_cr.toLocaleString('en-IN')}</td>
                       <td className={`px-3 py-2 text-right font-medium ${r.leverage >= 5 ? 'text-rose-600' : 'text-slate-600'}`}>
                         {r.leverage.toFixed(2)}×
                       </td>
-                      <td className="px-3 py-2 text-right text-slate-600">{r.board_size} <span className="text-[9px] text-indigo-500">({r.interlocked_directors})</span></td>
+                      <td className="px-3 py-2 text-right text-slate-600">
+                        {r.board_size}
+                        {r.interlocked_directors > 0 && (
+                          <span className="text-[9px] text-indigo-500"> ({r.interlocked_directors} bridge{r.interlocked_directors !== 1 ? 's' : ''})</span>
+                        )}
+                        {r.board_betweenness_centrality != null && r.board_betweenness_centrality > 0 && (
+                          <span className="block text-[9px] text-slate-400">btwn {r.board_betweenness_centrality.toFixed(4)}</span>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -303,9 +353,70 @@ export function FinancialFlows() {
                 <a href="https://ganesh47.github.io/blog/nbfc-liquidity-risk-ilfs-indusind-india/" className="underline hover:text-slate-600" target="_blank" rel="noreferrer">
                   NBFC Liquidity Risk
                 </a>{' '}
-                post for why that's structural, not necessarily alarming. Source: Yahoo Finance.
+                post for why that's structural, not necessarily alarming. "Board Risk" combines board size, real
+                interlocks (directors also sitting on other boards in this dataset), and network betweenness
+                centrality — a governance-network view layered on top of the financial one. Source: Yahoo Finance.
               </p>
             </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'valuation' && valuation.length > 0 && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-lg border border-slate-200 bg-white p-3">
+              <div className="text-[10px] text-slate-500 uppercase tracking-wide">Highest P/B</div>
+              <div className="text-sm font-semibold text-slate-800">{valuation[0]?.name}</div>
+              <div className="text-lg font-bold text-rose-600">{valuation[0]?.price_to_book.toFixed(2)}×</div>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-white p-3">
+              <div className="text-[10px] text-slate-500 uppercase tracking-wide">Lowest P/B</div>
+              <div className="text-sm font-semibold text-slate-800">{valuation[valuation.length - 1]?.name}</div>
+              <div className="text-lg font-bold text-emerald-600">{valuation[valuation.length - 1]?.price_to_book.toFixed(2)}×</div>
+            </div>
+            <div className="col-span-2 rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-[11px] text-indigo-900 flex items-center">
+              A price-to-book above 1× means the market values the company above its accounting net worth — see{' '}
+              <a href="https://ganesh47.github.io/blog/bank-nbfc-valuation-pbv-excess-returns/" target="_blank" rel="noreferrer" className="underline ml-1">
+                What Is a Bank Worth?
+              </a>
+              &nbsp;for the excess-returns framework behind why.
+            </div>
+          </div>
+
+          <div className="border border-slate-200 rounded-lg overflow-hidden">
+            <div className="max-h-[560px] overflow-y-auto">
+              <table className="w-full text-xs">
+                <thead className="bg-slate-50 text-slate-500 sticky top-0">
+                  <tr>
+                    <th className="text-left px-3 py-2 font-semibold">Company</th>
+                    <th className="text-left px-3 py-2 font-semibold">Sector</th>
+                    <th className="text-right px-3 py-2 font-semibold">Market Cap (cr)</th>
+                    <th className="text-right px-3 py-2 font-semibold">Book Value (cr)</th>
+                    <th className="text-right px-3 py-2 font-semibold">P/B</th>
+                    <th className="text-right px-3 py-2 font-semibold">P/S</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {valuation.map(r => (
+                    <tr key={r.node_id} className="hover:bg-slate-50">
+                      <td className="px-3 py-2 font-medium text-slate-800"><NameCell nodeId={r.node_id} name={r.name} /></td>
+                      <td className="px-3 py-2 text-slate-500">{r.sector}</td>
+                      <td className="px-3 py-2 text-right text-slate-600">{r.market_cap_cr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</td>
+                      <td className="px-3 py-2 text-right text-slate-600">{r.book_value_cr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</td>
+                      <td className={`px-3 py-2 text-right font-medium ${r.price_to_book >= 5 ? 'text-rose-600' : 'text-slate-700'}`}>{r.price_to_book.toFixed(2)}×</td>
+                      <td className="px-3 py-2 text-right text-slate-600">{r.price_to_sales ? `${r.price_to_sales.toFixed(2)}×` : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[10px] text-slate-400 px-3 py-2">
+              {valuation.length} of 100 NIFTY 100 companies with a valid market cap and book value. Market cap:
+              live NSE quote (nodes.parquet); book value and revenue: Yahoo Finance fundamentals. P/B is most
+              directly comparable within a sector (a bank's book value means something different from an IT
+              services company's).
+            </p>
           </div>
         </div>
       )}
