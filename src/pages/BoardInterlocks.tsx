@@ -136,8 +136,8 @@ export function BoardInterlocks() {
     const sectors = Array.from(new Set(shownCompanies.map(c => c.sector || 'Other'))).sort()
     const sectorColor = new Map(sectors.map((s, i) => [s, PALETTE[i % PALETTE.length]]))
 
-    const SPACING_D = 600 / Math.max(shownDirs.length, 1)
-    const SPACING_C = 600 / Math.max(shownCompanies.length, 1)
+    const SPACING_D = 820 / Math.max(shownDirs.length, 1)
+    const SPACING_C = 820 / Math.max(shownCompanies.length, 1)
 
     const eNodes = [
       ...shownDirs.map((d, i) => ({
@@ -212,7 +212,7 @@ export function BoardInterlocks() {
         deep pink (high betweenness).
       </p>
 
-      <div className="flex gap-4">
+      <div className="flex items-start gap-4">
         {/* Director table + shared-boards insight */}
         <div className="w-80 shrink-0 space-y-4">
           <div>
@@ -282,8 +282,8 @@ export function BoardInterlocks() {
         </div>
 
         {/* Bipartite graph */}
-        <div className="flex-1 min-w-0 border border-slate-200 rounded-lg bg-slate-50">
-          <ReactECharts option={graphOption} style={{ height: 560, width: '100%' }} notMerge />
+        <div className="flex-1 min-w-0 border border-slate-200 rounded-lg bg-slate-50 sticky top-4">
+          <ReactECharts option={graphOption} style={{ height: 900, width: '100%' }} notMerge />
         </div>
       </div>
 
