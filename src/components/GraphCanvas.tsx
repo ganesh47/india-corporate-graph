@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ForceGraph3D, { type ForceGraphMethods } from 'react-force-graph-3d'
 import * as THREE from 'three'
 import type { GraphNode, GraphEdge, GraphMetric } from '../types'
+import { LOGO_TICKERS } from '../generated/logoManifest'
 
 type ColorBy = 'sector' | 'community' | 'node_type' | 'group' | 'auditor'
 
@@ -70,6 +71,26 @@ function nodeVal(n: GraphNode): number {
   return Math.min(26, Math.max(2, Math.sqrt(n.market_cap_cr / 2500)))
 }
 
+function logoUrl(node: GraphNode): string | null {
+  const ticker = node.node_id.replace(/\.NS$/, '')
+  if (!LOGO_TICKERS.has(ticker)) return null
+  return `${import.meta.env.BASE_URL}logos/${ticker}.png`
+}
+
+function buildLogoSprite(texture: THREE.Texture, val: number): THREE.Sprite {
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false })
+  const sprite = new THREE.Sprite(material)
+  const size = Math.max(7, Math.cbrt(val) * 8)
+  sprite.scale.set(size, size, 1)
+  return sprite
+}
+
+function buildHalo(val: number): THREE.Mesh {
+  const geometry = new THREE.SphereGeometry(Math.cbrt(val) * 6, 16, 16)
+  const material = new THREE.MeshBasicMaterial({ color: '#facc15', transparent: true, opacity: 0.25, wireframe: true })
+  return new THREE.Mesh(geometry, material)
+}
+
 function nodeTooltip(node: GraphNode, metric?: GraphMetric): string {
   const lines = [
     `<div style="font-weight:600">${node.name}</div>`,
@@ -111,7 +132,10 @@ export function GraphCanvas({
 }: GraphCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const fgRef = useRef<ForceGraphMethods<FGNode, FGLink> | undefined>(undefined)
+  const loaderRef = useRef(new THREE.TextureLoader())
   const width = useContainerWidth(containerRef)
+  const [logoTextures, setLogoTextures] = useState<Map<string, THREE.Texture>>(new Map())
+  const requestedLogoUrls = useRef<Set<string>>(new Set())
 
   const categories = useMemo(() => buildCategories(nodes, colorBy), [nodes, colorBy])
   const colorMap = useMemo(
@@ -129,6 +153,21 @@ export function GraphCanvas({
       year: e.year,
     })),
   }), [nodes, edges])
+
+  // Load each company logo texture at most once, regardless of re-renders.
+  useEffect(() => {
+    let cancelled = false
+    for (const n of nodes) {
+      const url = logoUrl(n)
+      if (!url || requestedLogoUrls.current.has(url)) continue
+      requestedLogoUrls.current.add(url)
+      loaderRef.current.load(url, texture => {
+        if (cancelled) return
+        setLogoTextures(prev => new Map(prev).set(url, texture))
+      })
+    }
+    return () => { cancelled = true }
+  }, [nodes])
 
   // Gentle auto-rotate that pauses while the user is orbiting/zooming.
   useEffect(() => {
@@ -192,12 +231,22 @@ export function GraphCanvas({
           nodeVal={n => n.val}
           nodeOpacity={0.95}
           nodeResolution={10}
-          nodeThreeObjectExtend
+          nodeThreeObjectExtend={n => {
+            const url = logoUrl(n)
+            return !(url && logoTextures.has(url))
+          }}
           nodeThreeObject={n => {
-            if (n.id !== selectedNodeId) return null as unknown as THREE.Object3D
-            const geometry = new THREE.SphereGeometry(Math.cbrt(n.val) * 6, 16, 16)
-            const material = new THREE.MeshBasicMaterial({ color: '#facc15', transparent: true, opacity: 0.25, wireframe: true })
-            return new THREE.Mesh(geometry, material)
+            const url = logoUrl(n)
+            const texture = url ? logoTextures.get(url) : undefined
+            const isSelected = n.id === selectedNodeId
+            if (texture) {
+              const group = new THREE.Group()
+              group.add(buildLogoSprite(texture, n.val))
+              if (isSelected) group.add(buildHalo(n.val))
+              return group
+            }
+            if (isSelected) return buildHalo(n.val)
+            return null as unknown as THREE.Object3D
           }}
           linkColor={l => EDGE_COLORS[l.edge_type] ?? '#64748b'}
           linkOpacity={0.35}
