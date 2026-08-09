@@ -1,519 +1,75 @@
 {
-  "appointment_count": 52,
+  "appointment_count": 901,
   "committee_membership_count": 0,
-  "director_count": 52,
+  "director_count": 861,
   "exceptions": [
     {
-      "company_key": "NSE:ABB",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ADANIENSOL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ADANIENT",
-      "exception_type": "stale_fallback",
-      "note": "Issuer-hosted board roster was verified only through the cited earlier annual/corporate-governance report; it predates the preferred quarter ended 2026-06-30 and is published solely as a stale fallback."
-    },
-    {
-      "company_key": "NSE:ADANIGREEN",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ADANIPORTS",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ADANIPOWER",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:AMBUJACEM",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:APOLLOHOSP",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ASIANPAINT",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:AXISBANK",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BAJAJ-AUTO",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BAJAJFINSV",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BAJAJHLDNG",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BAJFINANCE",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BANKBARODA",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BEL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BHARTIARTL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BOSCHLTD",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BPCL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:BRITANNIA",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:CANBK",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:CGPOWER",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:CHOLAFIN",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:CIPLA",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:COALINDIA",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:CUMMINSIND",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:DIVISLAB",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:DLF",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:DMART",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:DRREDDY",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:EICHERMOT",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ENRIN",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ETERNAL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:GAIL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:GODREJCP",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:GRASIM",
-      "exception_type": "stale_fallback",
-      "note": "Issuer-hosted board roster was verified only through the cited earlier annual/corporate-governance report; it predates the preferred quarter ended 2026-06-30 and is published solely as a stale fallback."
-    },
-    {
       "company_key": "NSE:HAL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:HCLTECH",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:HDFCAMC",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:HDFCBANK",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:HDFCLIFE",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:HINDALCO",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:HINDUNILVR",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:HINDZINC",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:HYUNDAI",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ICICIBANK",
-      "exception_type": "stale_fallback",
-      "note": "Issuer-hosted board roster was verified only through the cited earlier annual/corporate-governance report; it predates the preferred quarter ended 2026-06-30 and is published solely as a stale fallback."
-    },
-    {
-      "company_key": "NSE:INDHOTEL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:INDIGO",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:INFY",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:IOC",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:IRFC",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ITC",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
+      "exception_type": "research_pending",
+      "note": "Official leadership page located but roster content was not machine-readable enough to verify every row in this pass."
     },
     {
       "company_key": "NSE:JINDALSTEL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:JIOFIN",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:JSWSTEEL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:KOTAKBANK",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:LODHA",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:LT",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:LTM",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:M&M",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
+      "exception_type": "research_pending",
+      "note": "The issuer's current committee page verifies several directors but does not expose a complete board roster; no rows were inferred from committee membership alone."
     },
     {
       "company_key": "NSE:MARUTI",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:MAXHEALTH",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:MAZDOCK",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:MOTHERSON",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:MUTHOOTFIN",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:NESTLEIND",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:NTPC",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
+      "exception_type": "research_pending",
+      "note": "Official reports index located; current governance attachment was not extracted in this pass."
     },
     {
       "company_key": "NSE:ONGC",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:PFC",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:PIDILITIND",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:PNB",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:POWERGRID",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
+      "exception_type": "research_pending",
+      "note": "Official exchange disclosures verify recent functional-director appointments, but a complete current issuer board roster was not accessible; partial appointments were not published as a roster."
     },
     {
       "company_key": "NSE:RECLTD",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:RELIANCE",
-      "exception_type": "stale_fallback",
-      "note": "Issuer-hosted board roster was verified only through the cited earlier annual/corporate-governance report; it predates the preferred quarter ended 2026-06-30 and is published solely as a stale fallback."
-    },
-    {
-      "company_key": "NSE:SBILIFE",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:SBIN",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:SHREECEM",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:SHRIRAMFIN",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:SIEMENS",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:SOLARINDS",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:SUNPHARMA",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TATACAP",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TATACONSUM",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TATAPOWER",
-      "exception_type": "stale_fallback",
-      "note": "Issuer-hosted board roster was verified only through the cited earlier annual/corporate-governance report; it predates the preferred quarter ended 2026-06-30 and is published solely as a stale fallback."
-    },
-    {
-      "company_key": "NSE:TATASTEEL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TCS",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TECHM",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TITAN",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
+      "exception_type": "research_pending",
+      "note": "No complete governance roster located in indexed primary sources during this pass."
     },
     {
       "company_key": "NSE:TMCV",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
+      "exception_type": "research_pending",
+      "note": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass."
     },
     {
       "company_key": "NSE:TMPV",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TORNTPHARM",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TRENT",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:TVSMOTOR",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ULTRACEMCO",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:UNIONBANK",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:UNITDSPR",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:VBL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:VEDL",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:WIPRO",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
-    },
-    {
-      "company_key": "NSE:ZYDUSLIFE",
-      "exception_type": "unreviewed_primary_roster",
-      "note": "No primary-source board roster has been reviewed for the 2026-08-09 snapshot; no directors are inferred or published for this company."
+      "exception_type": "research_pending",
+      "note": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass."
     }
   ],
-  "fallback_source_count": 5,
+  "fallback_source_count": 60,
   "nifty100_company_count": 100,
-  "provisional_identity_count": 0,
-  "reviewed_complete_count": 0,
+  "provisional_identity_count": 571,
+  "research_pending_count": 7,
+  "reviewed_complete_count": 93,
+  "reviewed_current_count": 36,
+  "reviewed_fallback_count": 57,
   "snapshot_date": "2026-08-09",
   "unresolved_candidates": [
+    {
+      "candidate_company_name": "ACC Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_03634648",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ADANIENT",
+      "source_id": "SRC_BOARD_ADANIENT_20250331",
+      "status": "requires_primary_source_verification"
+    },
     {
       "candidate_company_name": "Adani Energy Solutions Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00006273",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ADANIENT",
+      "source_id": "SRC_BOARD_ADANIENT_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Adani Energy Solutions Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00006322",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:ADANIENT",
       "source_id": "SRC_BOARD_ADANIENT_20250331",
@@ -529,7 +85,43 @@
       "status": "requires_primary_source_verification"
     },
     {
+      "candidate_company_name": "Adani Green Energy Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00006322",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ADANIENT",
+      "source_id": "SRC_BOARD_ADANIENT_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Adani Green Energy Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_07175393",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
       "candidate_company_name": "Adani Ports and Special Economic Zone Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00006273",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ADANIENT",
+      "source_id": "SRC_BOARD_ADANIENT_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Adani Ports and Special Economic Zone Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00006322",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ADANIENT",
+      "source_id": "SRC_BOARD_ADANIENT_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Adani Power Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00006273",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
@@ -540,7 +132,7 @@
     {
       "candidate_company_name": "Adani Power Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00006273",
+      "director_key": "DIN_00006322",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:ADANIENT",
       "source_id": "SRC_BOARD_ADANIENT_20250331",
@@ -550,51 +142,6 @@
       "candidate_company_name": "Adani Total Gas Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00006273",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ADANIENT",
-      "source_id": "SRC_BOARD_ADANIENT_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Ambuja Cements Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00006273",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ADANIENT",
-      "source_id": "SRC_BOARD_ADANIENT_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Adani Energy Solutions Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00006322",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ADANIENT",
-      "source_id": "SRC_BOARD_ADANIENT_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Adani Green Energy Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00006322",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ADANIENT",
-      "source_id": "SRC_BOARD_ADANIENT_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Adani Ports and Special Economic Zone Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00006322",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ADANIENT",
-      "source_id": "SRC_BOARD_ADANIENT_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Adani Power Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00006322",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:ADANIENT",
       "source_id": "SRC_BOARD_ADANIENT_20250331",
@@ -604,33 +151,6 @@
       "candidate_company_name": "Adani Total Gas Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00008457",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ADANIENT",
-      "source_id": "SRC_BOARD_ADANIENT_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "GHCL Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00032055",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ADANIENT",
-      "source_id": "SRC_BOARD_ADANIENT_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "HDFC Securities Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00032055",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ADANIENT",
-      "source_id": "SRC_BOARD_ADANIENT_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "ACC Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_03634648",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:ADANIENT",
       "source_id": "SRC_BOARD_ADANIENT_20250331",
@@ -655,36 +175,54 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Century Textiles and Industries Limited",
+      "candidate_company_name": "Aditya Birla Fashion and Retail Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00012813",
+      "director_key": "DIN_06625036",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:GRASIM",
       "source_id": "SRC_BOARD_GRASIM_20240331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Hindalco Industries Limited",
+      "candidate_company_name": "Aditya Birla Fashion and Retail Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00012813",
+      "director_key": "DIN_08456879",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:GRASIM",
       "source_id": "SRC_BOARD_GRASIM_20240331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "UltraTech Cement Limited",
+      "candidate_company_name": "Ambuja Cements Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00012813",
+      "director_key": "DIN_00006273",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "reporting_company_key": "NSE:ADANIENT",
+      "source_id": "SRC_BOARD_ADANIENT_20250331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Vodafone Idea Limited",
+      "candidate_company_name": "Anant Raj Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00012813",
+      "director_key": "DIN_08485334",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Bajaj Finance Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02026219",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Blue Star Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00118188",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:GRASIM",
       "source_id": "SRC_BOARD_GRASIM_20240331",
@@ -700,30 +238,21 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "India Pesticides Limited",
+      "candidate_company_name": "CARE Ratings Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00020403",
+      "director_key": "DIN_03126243",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:GRASIM",
       "source_id": "SRC_BOARD_GRASIM_20240331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Krsnaa Diagnostics Limited",
+      "candidate_company_name": "CCL Products (India) Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00020403",
+      "director_key": "DIN_08485334",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Vinati Organics Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00020403",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
       "status": "requires_primary_source_verification"
     },
     {
@@ -738,79 +267,16 @@
     {
       "candidate_company_name": "Century Textiles and Industries Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00022995",
+      "director_key": "DIN_00012813",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:GRASIM",
       "source_id": "SRC_BOARD_GRASIM_20240331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Hindalco Industries Limited",
+      "candidate_company_name": "Century Textiles and Industries Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00022995",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Pilani Investment and Industries Corporation Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00022995",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "UltraTech Cement Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00022995",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Blue Star Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00118188",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "FSN E-Commerce Ventures Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00118188",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Happiest Minds Technologies Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00118188",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Metropolis Healthcare Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00118188",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Ujjivan Small Finance Bank Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00118188",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:GRASIM",
       "source_id": "SRC_BOARD_GRASIM_20240331",
@@ -826,6 +292,159 @@
       "status": "requires_primary_source_verification"
     },
     {
+      "candidate_company_name": "Chemplast Sanmar Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_01260274",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Dabur India Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00208189",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Dalmia Bharat Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00005290",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Divi's Laboratories Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_08485334",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Dr Lal PathLabs Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02478962",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Eicher Motors Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_06451889",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "FSN E-Commerce Ventures Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00118188",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "GHCL Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00032055",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ADANIENT",
+      "source_id": "SRC_BOARD_ADANIENT_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Geojit Financial Services Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_07225354",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Glenmark Pharmaceuticals Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00145126",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Grasim Industries Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00005290",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "HDFC Asset Management Company Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_01260274",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "HDFC Life Insurance Company Limited (MD & CEO)",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_01682810",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "HDFC Securities Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00032055",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ADANIENT",
+      "source_id": "SRC_BOARD_ADANIENT_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Happiest Minds Technologies Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00118188",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Hindalco Industries Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00012813",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Hindalco Industries Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00022995",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
       "candidate_company_name": "Hindalco Industries Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_01055000",
@@ -835,66 +454,21 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Pilani Investment and Industries Corporation Limited",
+      "candidate_company_name": "Hindustan Unilever Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_01055000",
+      "director_key": "DIN_00871445",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Rashi Peripherals Limited",
+      "candidate_company_name": "Hindustan Unilever Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_01055000",
+      "director_key": "DIN_02026219",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "CARE Ratings Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_03126243",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Investment Corporation Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_03126243",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Aditya Birla Fashion and Retail Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_06625036",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "IDBI Bank Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_06627311",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Aditya Birla Fashion and Retail Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_08456879",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:GRASIM",
-      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
       "status": "requires_primary_source_verification"
     },
     {
@@ -916,87 +490,6 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Glenmark Pharmaceuticals Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00145126",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Hindustan Unilever Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00871445",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tech Mahindra Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00871445",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Dr Lal PathLabs Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02478962",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Star Health and Allied Insurance Company Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02478962",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Yatra Online Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02478962",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Nippon Life India Asset Management Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02993708",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "TVS Motor Company Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02993708",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "TVS Supply Chain Solutions Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02993708",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
       "candidate_company_name": "ICICI Lombard General Insurance Company Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_03620913",
@@ -1018,60 +511,6 @@
       "candidate_company_name": "ICICI Prudential Life Insurance Company Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_05180796",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Piramal Pharma Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_05180796",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Eicher Motors Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_06451889",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Procter & Gamble Health Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_06451889",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Sterlite Technologies Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_06451889",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Welspun Enterprises Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_06451889",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:ICICIBANK",
-      "source_id": "SRC_BOARD_ICICIBANK_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Geojit Financial Services Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_07225354",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:ICICIBANK",
       "source_id": "SRC_BOARD_ICICIBANK_20250331",
@@ -1096,6 +535,24 @@
       "status": "requires_primary_source_verification"
     },
     {
+      "candidate_company_name": "IDBI Bank Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_06627311",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "India Pesticides Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00020403",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
       "candidate_company_name": "Inditrade Capital Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_07225354",
@@ -1105,45 +562,18 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Dalmia Bharat Limited",
+      "candidate_company_name": "J.K. Cement Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00005290",
+      "director_key": "DIN_00070477",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Grasim Industries Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00005290",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
       "status": "requires_primary_source_verification"
     },
     {
       "candidate_company_name": "JSW Steel Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00005290",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tech Mahindra Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00005290",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Network18 Media & Investments Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00012144",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:RELIANCE",
       "source_id": "SRC_BOARD_RELIANCE_20250331",
@@ -1161,6 +591,15 @@
     {
       "candidate_company_name": "Jio Financial Services Limited",
       "candidate_type": "external_directorship",
+      "director_key": "DIN_00208189",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Jio Financial Services Limited",
+      "candidate_type": "external_directorship",
       "director_key": "DIN_06984175",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:RELIANCE",
@@ -1168,135 +607,36 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Adani Green Energy Limited",
+      "candidate_company_name": "Krsnaa Diagnostics Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_07175393",
+      "director_key": "DIN_00020403",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Anant Raj Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_08485334",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "CCL Products (India) Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_08485334",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Divi's Laboratories Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_08485334",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Motors Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_08485334",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:RELIANCE",
-      "source_id": "SRC_BOARD_RELIANCE_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "J.K. Cement Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00070477",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Navin Fluorine International Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00070477",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Communications Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00070477",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Chemicals Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00121863",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Consultancy Services Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00121863",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Consumer Products Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00121863",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Motors Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00121863",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Steel Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00121863",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "The Indian Hotels Company Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00121863",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
       "status": "requires_primary_source_verification"
     },
     {
       "candidate_company_name": "Maruti Suzuki India Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00207746",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Metropolis Healthcare Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00118188",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Navin Fluorine International Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00070477",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
@@ -1312,6 +652,42 @@
       "status": "requires_primary_source_verification"
     },
     {
+      "candidate_company_name": "Network18 Media & Investments Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00012144",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Nippon Life India Asset Management Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02993708",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Pilani Investment and Industries Corporation Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00022995",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Pilani Investment and Industries Corporation Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_01055000",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
       "candidate_company_name": "Piramal Enterprises Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00207746",
@@ -1321,24 +697,6 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Dabur India Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00208189",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Jio Financial Services Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_00208189",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
       "candidate_company_name": "Piramal Enterprises Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_00208189",
@@ -1348,27 +706,108 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Tata Power Renewable Energy Limited",
+      "candidate_company_name": "Piramal Pharma Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_00208189",
+      "director_key": "DIN_05180796",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Procter & Gamble Health Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_06451889",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Rashi Peripherals Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_01055000",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Star Health and Allied Insurance Company Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02478962",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Sterlite Technologies Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_06451889",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "TVS Motor Company Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02993708",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "TVS Supply Chain Solutions Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02993708",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tata AIG General Insurance Company Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02144558",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Chemplast Sanmar Limited",
+      "candidate_company_name": "Tata Capital Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_01260274",
+      "director_key": "DIN_02144558",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "HDFC Asset Management Company Limited",
+      "candidate_company_name": "Tata Chemicals Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_01260274",
+      "director_key": "DIN_00121863",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tata Communications Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00070477",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tata Consultancy Services Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00121863",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
@@ -1384,18 +823,45 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Tata Projects Limited",
+      "candidate_company_name": "Tata Consumer Products Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_01260274",
+      "director_key": "DIN_00121863",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "HDFC Life Insurance Company Limited (MD & CEO)",
+      "candidate_company_name": "Tata Investment Corporation Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_01682810",
+      "director_key": "DIN_03126243",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tata Motors Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00121863",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tata Motors Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_08485334",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tata Power Renewable Energy Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00208189",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
@@ -1405,6 +871,24 @@
       "candidate_company_name": "Tata Power Renewable Energy Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_01785164",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tata Power Renewable Energy Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02144558",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tata Projects Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_01260274",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
@@ -1429,54 +913,9 @@
       "status": "requires_primary_source_verification"
     },
     {
-      "candidate_company_name": "Bajaj Finance Limited",
+      "candidate_company_name": "Tata Steel Limited",
       "candidate_type": "external_directorship",
-      "director_key": "DIN_02026219",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Hindustan Unilever Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02026219",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tech Mahindra Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02026219",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata AIG General Insurance Company Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02144558",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Capital Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02144558",
-      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
-      "reporting_company_key": "NSE:TATAPOWER",
-      "source_id": "SRC_BOARD_TATAPOWER_20250331",
-      "status": "requires_primary_source_verification"
-    },
-    {
-      "candidate_company_name": "Tata Power Renewable Energy Limited",
-      "candidate_type": "external_directorship",
-      "director_key": "DIN_02144558",
+      "director_key": "DIN_00121863",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
@@ -1492,6 +931,87 @@
       "status": "requires_primary_source_verification"
     },
     {
+      "candidate_company_name": "Tech Mahindra Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00005290",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:RELIANCE",
+      "source_id": "SRC_BOARD_RELIANCE_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tech Mahindra Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00871445",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Tech Mahindra Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02026219",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "The Indian Hotels Company Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00121863",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:TATAPOWER",
+      "source_id": "SRC_BOARD_TATAPOWER_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Ujjivan Small Finance Bank Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00118188",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "UltraTech Cement Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00012813",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "UltraTech Cement Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00022995",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Vinati Organics Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00020403",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Vodafone Idea Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_00012813",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:GRASIM",
+      "source_id": "SRC_BOARD_GRASIM_20240331",
+      "status": "requires_primary_source_verification"
+    },
+    {
       "candidate_company_name": "Voltas Limited",
       "candidate_type": "external_directorship",
       "director_key": "DIN_02144558",
@@ -1499,6 +1019,60 @@
       "reporting_company_key": "NSE:TATAPOWER",
       "source_id": "SRC_BOARD_TATAPOWER_20250331",
       "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Welspun Enterprises Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_06451889",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_company_name": "Yatra Online Limited",
+      "candidate_type": "external_directorship",
+      "director_key": "DIN_02478962",
+      "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
+      "reporting_company_key": "NSE:ICICIBANK",
+      "source_id": "SRC_BOARD_ICICIBANK_20250331",
+      "status": "requires_primary_source_verification"
+    },
+    {
+      "candidate_url": "https://hal-india.co.in/leadership",
+      "company_key": "NSE:HAL",
+      "coverage_status": "research_pending",
+      "reason": "Official leadership page located but roster content was not machine-readable enough to verify every row in this pass."
+    },
+    {
+      "candidate_url": "https://ongcindia.com",
+      "company_key": "NSE:ONGC",
+      "coverage_status": "research_pending",
+      "reason": "Official exchange disclosures verify recent functional-director appointments, but a complete current issuer board roster was not accessible; partial appointments were not published as a roster."
+    },
+    {
+      "candidate_url": "https://www.jindalsteel.in/board-and-committee-constitution",
+      "company_key": "NSE:JINDALSTEL",
+      "coverage_status": "research_pending",
+      "reason": "The issuer's current committee page verifies several directors but does not expose a complete board roster; no rows were inferred from committee membership alone."
+    },
+    {
+      "candidate_url": "https://www.marutisuzuki.com/corporate/investors/company-reports",
+      "company_key": "NSE:MARUTI",
+      "coverage_status": "research_pending",
+      "reason": "Official reports index located; current governance attachment was not extracted in this pass."
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "reason": "No complete governance roster located in indexed primary sources during this pass."
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "reason": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass."
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "reason": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass."
     }
   ]
 }

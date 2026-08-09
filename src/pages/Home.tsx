@@ -109,7 +109,7 @@ export function Home() {
             query<{ count: number }>(`SELECT COUNT(*) AS count FROM parquet_scan('directors.parquet')`, ['directors.parquet']),
             query<{ total: number; complete: number }>(
               `SELECT COUNT(*) FILTER (WHERE in_nifty100) AS total,
-                      COUNT(*) FILTER (WHERE in_nifty100 AND lower(coverage_status) = 'reviewed_complete') AS complete
+                      COUNT(*) FILTER (WHERE in_nifty100 AND lower(coverage_status) IN ('reviewed_complete', 'reviewed_current', 'reviewed_fallback')) AS complete
                FROM parquet_scan('company_universe.parquet')`,
               ['company_universe.parquet'],
             ),
@@ -186,7 +186,7 @@ export function Home() {
       {stats && stats.director_count > 0 && (
         <div className="rounded-lg border border-violet-200 bg-violet-50 p-4 text-sm text-violet-900">
           The directors database currently contains <strong>{stats.director_count.toLocaleString('en-IN')} directors</strong>{' '}
-          with <strong>{stats.covered_board_count}/{stats.nifty_company_count || 100} complete reviewed NIFTY 100 boards</strong>. Open Board Interlocks to
+          with <strong>{stats.covered_board_count}/{stats.nifty_company_count || 100} published primary-source NIFTY 100 boards</strong>. Current-quarter and fallback sources are labeled separately. Open Board Interlocks to
           search by name or DIN and inspect the primary evidence behind each appointment.
         </div>
       )}

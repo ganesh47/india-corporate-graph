@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -26,7 +27,9 @@ DEFAULT_INPUT = ROOT / "research" / "directors_reviewed.json"
 LEGACY_INPUT = ROOT / "research" / "board_disclosures.json"
 DEFAULT_OUTPUT = ROOT.parent / "public" / "data"
 SNAPSHOT_DATE = "2026-08-09"
-MISSING_DINS = {"", "99999999"}
+# Exchange filings use several non-MCA placeholders for directors who do not
+# have a disclosed DIN.  They are company-scoped identities, never global DINs.
+MISSING_DINS = {"", "00000000", "00000001", "99999999"}
 
 SCHEMAS: dict[str, list[str]] = {
     "company_universe": [
@@ -103,6 +106,18 @@ def _din(value: Any) -> str:
     if not text.isdigit() or len(text) > 8:
         raise ValueError(f"Invalid DIN {text!r}; expected at most eight digits")
     return text.zfill(8)
+
+
+def _date(value: Any) -> str:
+    text = _text(value)
+    if not text:
+        return ""
+    for pattern in ("%Y-%m-%d", "%d-%b-%Y"):
+        try:
+            return datetime.strptime(text, pattern).date().isoformat()
+        except ValueError:
+            pass
+    raise ValueError(f"Invalid date {text!r}; expected YYYY-MM-DD or DD-Mon-YYYY")
 
 
 def normalize_role(raw: str) -> dict[str, bool]:
@@ -223,7 +238,7 @@ def canonicalize(bundle: dict[str, Any]) -> dict[str, pd.DataFrame]:
         key = _stable_key("PROV", company_scope, item.get("canonical_name") or item.get("name")) if provisional else (supplied or f"DIN_{din}")
         director_alias[_text(item.get("director_key")) or key] = key
         directors.append({
-            **item, "director_key": key, "din": din,
+            **item, "director_key": key, "din": "" if provisional else din,
             "canonical_name": _text(item.get("canonical_name") or item.get("name")),
             "aliases_json": _json_list(item.get("aliases", item.get("aliases_json", []))),
             "identity_status": _text(item.get("identity_status")) or ("provisional" if provisional else "verified_din"),
@@ -236,24 +251,30 @@ def canonicalize(bundle: dict[str, Any]) -> dict[str, pd.DataFrame]:
         director_key = director_alias.get(_text(item.get("director_key")), _text(item.get("director_key")))
         status = _text(item.get("appointment_status")) or "current"
         role = normalize_role(_text(item.get("raw_designation")))
+        appointment_date = _date(item.get("appointment_date"))
+        reappointment_date = _date(item.get("reappointment_date"))
+        cessation_date = _date(item.get("cessation_date"))
         appointments.append({
             **item, **role, "company_key": company_key, "director_key": director_key,
-            "appointment_key": _text(item.get("appointment_key")) or _stable_key("APPT", company_key, director_key, status, item.get("appointment_date"), item.get("cessation_date")),
+            "appointment_key": _text(item.get("appointment_key")) or _stable_key("APPT", company_key, director_key, status, appointment_date, cessation_date),
             "appointment_status": status, "snapshot_date": snapshot_date,
-            "appointment_date_reason": _text(item.get("appointment_date_reason")) or ("" if _text(item.get("appointment_date")) else "not_disclosed"),
-            "reappointment_date_reason": _text(item.get("reappointment_date_reason")) or ("" if _text(item.get("reappointment_date")) else "not_disclosed"),
-            "cessation_date_reason": _text(item.get("cessation_date_reason")) or ("" if _text(item.get("cessation_date")) else ("not_applicable_current" if status == "current" else "not_disclosed")),
+            "appointment_date": appointment_date, "reappointment_date": reappointment_date, "cessation_date": cessation_date,
+            "appointment_date_reason": _text(item.get("appointment_date_reason")) or ("" if appointment_date else "not_disclosed"),
+            "reappointment_date_reason": _text(item.get("reappointment_date_reason")) or ("" if reappointment_date else "not_disclosed"),
+            "cessation_date_reason": _text(item.get("cessation_date_reason")) or ("" if cessation_date else ("not_applicable_current" if status == "current" else "not_disclosed")),
         })
 
     committees = []
     for item in _records(bundle, "board_committees"):
         company_key, director_key = _text(item.get("company_key")), director_alias.get(_text(item.get("director_key")), _text(item.get("director_key")))
+        appointment_date = _date(item.get("appointment_date"))
+        cessation_date = _date(item.get("cessation_date"))
         committees.append({
             **item, "company_key": company_key, "director_key": director_key,
             "committee_membership_key": _text(item.get("committee_membership_key")) or _stable_key("COMM", company_key, director_key, item.get("committee_name"), item.get("committee_role")),
-            "snapshot_date": snapshot_date,
-            "appointment_date_reason": _text(item.get("appointment_date_reason")) or ("" if _text(item.get("appointment_date")) else "not_disclosed"),
-            "cessation_date_reason": _text(item.get("cessation_date_reason")) or ("" if _text(item.get("cessation_date")) else "not_applicable_current"),
+            "snapshot_date": snapshot_date, "appointment_date": appointment_date, "cessation_date": cessation_date,
+            "appointment_date_reason": _text(item.get("appointment_date_reason")) or ("" if appointment_date else "not_disclosed"),
+            "cessation_date_reason": _text(item.get("cessation_date_reason")) or ("" if cessation_date else "not_applicable_current"),
         })
 
     sources = [{**item, "is_fallback": _bool(item.get("is_fallback"))} for item in _records(bundle, "director_sources")]
@@ -306,19 +327,23 @@ def validation_errors(frames: dict[str, pd.DataFrame], require_complete: bool = 
         reason = f"{field}_reason"
         if ((appointments[field].isna() | appointments[field].eq("")) & (appointments[reason].isna() | appointments[reason].eq(""))).fillna(False).any():
             errors.append(f"board_appointments missing both {field} and {reason}")
+        if (~appointments[field].isna() & ~appointments[field].str.match(r"^\d{4}-\d{2}-\d{2}$", na=True)).any():
+            errors.append(f"board_appointments.{field} contains non-ISO dates")
     for field in ("appointment_date", "cessation_date"):
         reason = f"{field}_reason"
         if ((committees[field].isna() | committees[field].eq("")) & (committees[reason].isna() | committees[reason].eq(""))).fillna(False).any():
             errors.append(f"board_committees missing both {field} and {reason}")
+        if (~committees[field].isna() & ~committees[field].str.match(r"^\d{4}-\d{2}-\d{2}$", na=True)).any():
+            errors.append(f"board_committees.{field} contains non-ISO dates")
     if require_complete:
         universe = companies[companies.in_nifty100]
         if len(universe) != 100: errors.append(f"expected exactly 100 NIFTY companies, found {len(universe)}")
-        allowed = {"reviewed_complete", "unavailable_exception"}
+        allowed = {"reviewed_complete", "reviewed_current", "reviewed_fallback", "research_pending"}
         invalid_coverage = universe[~universe.coverage_status.isin(allowed)]
-        if not invalid_coverage.empty: errors.append(f"{len(invalid_coverage)} NIFTY companies lack reviewed coverage or a documented exception")
-        exceptions = universe[universe.coverage_status == "unavailable_exception"]
-        if (exceptions.coverage_note.isna() | exceptions.coverage_note.eq("")).any(): errors.append("unavailable-source exceptions require coverage_note")
-        complete_keys = set(universe[universe.coverage_status == "reviewed_complete"].company_key)
+        if not invalid_coverage.empty: errors.append(f"{len(invalid_coverage)} NIFTY companies have an unsupported research status")
+        pending = universe[universe.coverage_status == "research_pending"]
+        if (pending.coverage_note.isna() | pending.coverage_note.eq("")).any(): errors.append("research-pending companies require coverage_note")
+        complete_keys = set(universe[universe.coverage_status.isin({"reviewed_complete", "reviewed_current", "reviewed_fallback"})].company_key)
         without_roster = complete_keys - set(appointments[appointments.appointment_status == "current"].company_key)
         if without_roster: errors.append(f"NIFTY companies without current board roster: {sorted(without_roster)}")
     return errors
@@ -409,7 +434,10 @@ def publish(input_path: Path = DEFAULT_INPUT, output_dir: Path = DEFAULT_OUTPUT,
     report = {
         "snapshot_date": _text(bundle.get("snapshot_date")) or SNAPSHOT_DATE,
         "nifty100_company_count": int(frames["company_universe"].in_nifty100.sum()),
-        "reviewed_complete_count": int((frames["company_universe"].coverage_status == "reviewed_complete").sum()),
+        "reviewed_complete_count": int(frames["company_universe"].coverage_status.isin({"reviewed_complete", "reviewed_current", "reviewed_fallback"}).sum()),
+        "reviewed_current_count": int((frames["company_universe"].coverage_status == "reviewed_current").sum()),
+        "reviewed_fallback_count": int((frames["company_universe"].coverage_status == "reviewed_fallback").sum()),
+        "research_pending_count": int((frames["company_universe"].coverage_status == "research_pending").sum()),
         "director_count": len(frames["directors"]), "appointment_count": len(frames["board_appointments"]),
         "committee_membership_count": len(frames["board_committees"]),
         "provisional_identity_count": int(frames["directors"].is_provisional.sum()),

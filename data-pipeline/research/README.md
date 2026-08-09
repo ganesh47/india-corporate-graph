@@ -21,19 +21,28 @@ the verified crosswalk; missing identifiers are not guessed.
 
 ## Board coverage
 
-Five issuer-hosted disclosures from the predecessor research file were
-re-downloaded and hash-checked. They contribute 52 unique DIN-backed director
-identities and 52 issuer-board memberships. All five reports predate the
-preferred quarter ended 2026-06-30, so their companies remain
-`unavailable_exception` and their appointments are marked
-`verified_at_source_period_stale_for_snapshot`. The UI must not count them as
-complete 2026 boards.
+The reviewed snapshot publishes 93 complete primary-source company rosters:
+36 from current issuer pages or current-period filings and 57 from explicitly
+labeled fallback sources. These contain 901 appointment observations and 861
+published identities after DIN-based reconciliation and company-scoped
+isolation of no-DIN records.
 
-The other 95 companies carry explicit coverage exceptions and no inferred
-appointments. The 110 other-directorship mentions in the five reports are
-preserved under `unresolved_candidates`; they are excluded from published
-appointments and graph edges until verified in the other company's own primary
-filing. No committee membership was publishable from the reviewed evidence.
+Seven companies remain `research_pending`: HAL, JINDALSTEL, MARUTI, ONGC,
+RECLTD, TMCV, and TMPV. They are not described as source
+"unavailable"; the status means that a complete, unambiguous primary roster was
+not verified in this bounded research pass. In particular, the two Tata Motors
+entities remain separate pending clean post-demerger legal-board evidence.
+
+The 110 predecessor other-directorship mentions remain under
+`unresolved_candidates`; they are excluded from appointments and graph edges
+until independently verified in the candidate company's own filing. No
+committee membership was publishable from the reviewed evidence.
+
+Researchers work in isolated `fragments/rosters_*.json` files. A deterministic
+manual rebuild runs `merge_roster_fragments.py`, then `publish_directors.py
+--require-complete`, followed by the communities and metrics generators. The
+merge replaces each fragment's declared company scope, so rerunning it does not
+append duplicate board rows.
 
 ## Privacy and review rules
 

@@ -102,6 +102,9 @@ const bool = (row: RawRow, ...keys: string[]) => {
 
 const num = (row: RawRow, ...keys: string[]) => Number(text(row, ...keys) || 0)
 
+const publishedCoverage = (status: string) => ['reviewed_complete', 'reviewed_current', 'reviewed_fallback'].includes(status.toLowerCase())
+const currentCoverage = (status: string) => ['reviewed_complete', 'reviewed_current'].includes(status.toLowerCase())
+
 function normalizeTyped(
   companyRows: RawRow[], directorRows: RawRow[], appointmentRows: RawRow[],
   committeeRows: RawRow[], sourceRows: RawRow[], metricRows: RawRow[],
@@ -220,7 +223,6 @@ export function BoardInterlocks() {
   const [selectedPair, setSelectedPair] = useState<[string, string] | null>(null)
   const [showExternal, setShowExternal] = useState(false)
   const [loadError, setLoadError] = useState('')
-  const [unresolvedCount, setUnresolvedCount] = useState(0)
 
   useEffect(() => {
     if (!ready) return
@@ -275,17 +277,6 @@ export function BoardInterlocks() {
     load()
     return () => { cancelled = true }
   }, [ready, query])
-
-  useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/director_review_report.json`)
-      .then(response => response.ok ? response.json() : null)
-      .then((report: RawRow | null) => {
-        if (!report) return
-        const unresolved = report.unresolved_candidates
-        setUnresolvedCount(Array.isArray(unresolved) ? unresolved.length : Number(report.unresolved_count ?? unresolved ?? 0))
-      })
-      .catch(() => undefined)
-  }, [])
 
   const companyMap = useMemo(() => new Map(data.companies.map(company => [company.id, company])), [data.companies])
   const directorMap = useMemo(() => new Map(data.directors.map(director => [director.id, director])), [data.directors])
@@ -345,7 +336,8 @@ export function BoardInterlocks() {
 
   const snapshotDate = data.companies.map(company => company.snapshotDate).filter(Boolean).sort().at(-1) || '9 Aug 2026'
   const niftyCompanies = data.companies.filter(company => company.inNifty100)
-  const coveredCompanies = niftyCompanies.filter(company => company.coverageStatus.toLowerCase() === 'reviewed_complete')
+  const coveredCompanies = niftyCompanies.filter(company => publishedCoverage(company.coverageStatus))
+  const pendingCompanies = niftyCompanies.filter(company => company.coverageStatus.toLowerCase() === 'research_pending')
   const fallbackSources = data.sources.filter(source => source.fallback).length
   const provisionalIdentities = directors.filter(isProvisionalIdentity).length
   const selected = selectedDirector ? directorMap.get(selectedDirector) : undefined
@@ -370,13 +362,13 @@ export function BoardInterlocks() {
       {loadError && <div className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{loadError}</div>}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-        <SummaryStat label="NIFTY 100 boards" value={`${coveredCompanies.length}/${niftyCompanies.length || 100}`} />
+        <SummaryStat label="Published boards" value={`${coveredCompanies.length}/${niftyCompanies.length || 100}`} />
         <SummaryStat label="Directors" value={directors.length} />
         <SummaryStat label="Appointments" value={data.appointments.length} />
         <SummaryStat label="Committees" value={data.committees.length} />
         <SummaryStat label="Fallback sources" value={fallbackSources} warning={fallbackSources > 0} />
         <SummaryStat label="Provisional IDs" value={provisionalIdentities} warning={provisionalIdentities > 0} />
-        <SummaryStat label="Unresolved reviews" value={unresolvedCount} warning={unresolvedCount > 0} />
+        <SummaryStat label="Pending board research" value={pendingCompanies.length} warning={pendingCompanies.length > 0} />
       </div>
 
       <div className="flex overflow-x-auto border-b border-slate-200" role="tablist" aria-label="Board data views">
@@ -455,7 +447,7 @@ function DirectorsView(props: DirectorsViewProps) {
           const appointments = props.appointmentsByDirector.get(director.id) ?? []
           return <tr key={director.id} onClick={() => props.setSelectedDirector(director.id)} className={`cursor-pointer hover:bg-indigo-50 ${props.selectedDirector === director.id ? 'bg-indigo-50' : ''}`}>
             <td className="px-3 py-3 font-medium text-slate-800">{director.name}{isProvisionalIdentity(director) && <span className="ml-2"><Badge tone="amber">Provisional</Badge></span>}</td>
-            <td className="px-3 py-3 font-mono text-slate-500">{director.din || 'No DIN'}</td>
+            <td className="px-3 py-3 font-mono text-slate-500">{isProvisionalIdentity(director) ? 'No DIN' : director.din || 'No DIN'}</td>
             <td className="max-w-xs px-3 py-3 text-slate-600">{appointments.filter(a => a.status.toLowerCase() !== 'former').map(a => props.companyMap.get(a.companyId)?.name ?? a.companyId).join(', ')}</td>
             <td className="max-w-xs px-3 py-3 text-slate-500">{[...new Set(appointments.map(roleLabel))].join(', ')}</td>
             <td className="px-3 py-3 text-right font-semibold text-indigo-700">{director.degree}</td>
@@ -472,7 +464,7 @@ function DirectorDetail({ director, appointments, committees, companyMap, source
   sourceMap: Map<string, Source>; onClose: () => void;
 }) {
   return <aside className="fixed inset-x-3 bottom-3 z-30 max-h-[82vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 shadow-2xl sm:inset-x-auto sm:right-5 sm:top-5 sm:bottom-auto sm:w-[460px]" aria-label={`${director.name} details`}>
-    <div className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-slate-900">{director.name}</h2><p className="font-mono text-xs text-slate-500">DIN {director.din || 'not available'}</p></div><button onClick={onClose} aria-label="Close director details" className="rounded px-2 py-1 text-slate-400 hover:bg-slate-100">✕</button></div>
+    <div className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-slate-900">{director.name}</h2><p className="font-mono text-xs text-slate-500">DIN {isProvisionalIdentity(director) ? 'not available' : director.din || 'not available'}</p></div><button onClick={onClose} aria-label="Close director details" className="rounded px-2 py-1 text-slate-400 hover:bg-slate-100">✕</button></div>
     <div className="mt-4 space-y-4">
       {[...appointments].sort((a, b) => Number(a.status === 'former') - Number(b.status === 'former')).map(appointment => {
         const company = companyMap.get(appointment.companyId)
@@ -502,12 +494,12 @@ function CompaniesView({ companies, appointmentsByCompany, directorMap, sourceMa
   return <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
     <div className="rounded-lg border border-slate-200 bg-white p-3"><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search companies…" className="mb-2 w-full rounded border border-slate-200 px-3 py-2 text-sm" /><div className="max-h-[620px] overflow-y-auto divide-y divide-slate-100">{visible.map(company => {
       const count = (appointmentsByCompany.get(company.id) ?? []).filter(a => a.status !== 'former').length
-      return <button key={company.id} onClick={() => setSelectedCompany(company.id)} className={`flex w-full items-center justify-between gap-2 px-2 py-3 text-left text-xs ${chosen?.id === company.id ? 'bg-indigo-50 text-indigo-800' : 'hover:bg-slate-50'}`}><span className="font-medium">{company.name}</span><span className={count ? 'text-slate-400' : 'text-amber-600'}>{count || 'No roster'}</span></button>
+      return <button key={company.id} onClick={() => setSelectedCompany(company.id)} className={`flex w-full items-center justify-between gap-2 px-2 py-3 text-left text-xs ${chosen?.id === company.id ? 'bg-indigo-50 text-indigo-800' : 'hover:bg-slate-50'}`}><span className="font-medium">{company.name}</span><span className={count ? 'text-slate-400' : 'text-amber-600'}>{count || (company.coverageStatus === 'research_pending' ? 'Research pending' : 'No roster')}</span></button>
     })}</div></div>
     <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-4">{chosen ? <>
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-slate-800">{chosen.name}</h2><p className="text-xs text-slate-500">{chosen.nseSymbol}{chosen.snapshotDate ? ` · Snapshot ${safeDate(chosen.snapshotDate)}` : ''}</p></div><div className="flex flex-wrap gap-1"><Badge tone={chosen.coverageStatus.toLowerCase() === 'reviewed_complete' ? 'emerald' : 'amber'}>{chosen.coverageStatus.replaceAll('_', ' ')}</Badge>{roster.length > 0 && <Badge>{roster.filter(a => a.status !== 'former').length} published directors</Badge>}</div></div>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-slate-800">{chosen.name}</h2><p className="text-xs text-slate-500">{chosen.nseSymbol}{chosen.snapshotDate ? ` · Snapshot ${safeDate(chosen.snapshotDate)}` : ''}</p></div><div className="flex flex-wrap gap-1"><Badge tone={currentCoverage(chosen.coverageStatus) ? 'emerald' : 'amber'}>{chosen.coverageStatus.replaceAll('_', ' ')}</Badge>{roster.length > 0 && <Badge>{roster.filter(a => a.status !== 'former').length} published directors</Badge>}</div></div>
       <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[640px] text-left text-xs"><thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2">Director</th><th className="px-3 py-2">Role</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Appointed</th></tr></thead><tbody className="divide-y divide-slate-100">{roster.map(appointment => <tr key={appointment.id}><td className="px-3 py-3"><button onClick={() => onSelectDirector(appointment.directorId)} className="font-medium text-indigo-700 hover:underline">{directorMap.get(appointment.directorId)?.name ?? appointment.directorId}</button></td><td className="px-3 py-3 text-slate-600">{roleLabel(appointment)}</td><td className="px-3 py-3"><Badge tone={appointment.status === 'former' ? 'slate' : 'emerald'}>{appointment.status}</Badge></td><td className="px-3 py-3 text-slate-500">{safeDate(appointment.appointmentDate)}</td></tr>)}</tbody></table></div>
-      {!roster.length && <p className="py-12 text-center text-sm text-amber-700">No reviewed roster is available for this company.</p>}
+      {!roster.length && <p className="py-12 text-center text-sm text-amber-700">Primary-source roster research is still pending for this company.</p>}
       {source && <div className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500"><div>{source.sourceType} · {source.reportingPeriod}{source.fallback ? ' · fallback source' : ''}</div><EvidenceLink source={source} /></div>}
     </> : <p className="py-12 text-center text-sm text-slate-400">No company selected.</p>}</div>
   </div>

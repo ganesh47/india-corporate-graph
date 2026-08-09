@@ -38,6 +38,16 @@ def test_din_and_provisional_identity_are_stable_and_isolated():
     assert provisional.director_key != "DIN_99999999"
 
 
+@pytest.mark.parametrize("dummy_din", ["00000000", "00000001", "99999999"])
+def test_exchange_dummy_dins_are_company_scoped(dummy_din):
+    bundle = fixture_bundle()
+    bundle["directors"][1]["din"] = dummy_din
+    frames = canonicalize(bundle)
+    provisional = frames["directors"][frames["directors"].canonical_name == "Foreign Director"].iloc[0]
+    assert provisional.is_provisional
+    assert provisional.director_key.startswith("PROV_")
+
+
 @pytest.mark.parametrize(("role", "expected"), [
     ("Executive Promoter, Chairman & MD", (True, False, True, True)),
     ("Non-Executive Independent Director", (False, True, False, False)),
@@ -46,6 +56,17 @@ def test_din_and_provisional_identity_are_stable_and_isolated():
 def test_role_normalization(role, expected):
     actual = normalize_role(role)
     assert tuple(actual.values()) == expected
+
+
+def test_dates_are_normalized_to_iso_and_invalid_dates_fail():
+    bundle = fixture_bundle()
+    bundle["board_appointments"][0]["appointment_date"] = "09-Aug-2024"
+    bundle["board_appointments"][0]["appointment_date_reason"] = None
+    frames = canonicalize(bundle)
+    assert frames["board_appointments"].iloc[0].appointment_date == "2024-08-09"
+    bundle["board_appointments"][0]["appointment_date"] = "09/08/2024"
+    with pytest.raises(ValueError, match="Invalid date"):
+        canonicalize(bundle)
 
 
 def test_validation_rejects_unresolved_links_and_conflicts():
@@ -78,14 +99,14 @@ def test_publish_is_byte_deterministic(tmp_path: Path):
     assert first == second
 
 
-def test_complete_mode_accepts_documented_source_exception():
+def test_complete_mode_accepts_documented_research_pending_status():
     bundle = fixture_bundle()
     base = bundle["company_universe"][0]
     bundle["company_universe"] = []
     for index in range(100):
         item = {**base, "company_key": f"C{index:03}", "nse_symbol": f"S{index:03}", "source_id": "SRC_ONE"}
         if index:
-            item.update(coverage_status="unavailable_exception", coverage_note="Official source unavailable as of snapshot")
+            item.update(coverage_status="research_pending", coverage_note="Primary-source roster review is pending")
         bundle["company_universe"].append(item)
     bundle["board_appointments"][0]["company_key"] = "C000"
     bundle["director_sources"][0]["company_key"] = "C000"
