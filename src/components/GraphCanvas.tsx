@@ -1,4 +1,6 @@
-import ReactECharts from 'echarts-for-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import ForceGraph3D, { type ForceGraphMethods } from 'react-force-graph-3d'
+import * as THREE from 'three'
 import type { GraphNode, GraphEdge, GraphMetric } from '../types'
 
 type ColorBy = 'sector' | 'community' | 'node_type' | 'group' | 'auditor'
@@ -13,14 +15,30 @@ interface GraphCanvasProps {
   height?: number
 }
 
+interface FGNode extends GraphNode {
+  id: string
+  val: number
+  x?: number
+  y?: number
+  z?: number
+}
+
+interface FGLink {
+  source: string
+  target: string
+  edge_type: GraphEdge['edge_type']
+  weight: number
+  year: number
+}
+
 const EDGE_COLORS: Record<string, string> = {
-  board_member: '#6366f1',
-  subsidiary: '#f59e0b',
-  lending: '#ef4444',
-  equity_investment: '#10b981',
-  promoter_holding: '#8b5cf6',
-  same_auditor: '#14b8a6',
-  insider_trade: '#f97316',
+  board_member: '#818cf8',
+  subsidiary: '#fbbf24',
+  lending: '#fb7185',
+  equity_investment: '#34d399',
+  promoter_holding: '#c4b5fd',
+  same_auditor: '#2dd4bf',
+  insider_trade: '#fb923c',
 }
 
 const PALETTE = [
@@ -34,7 +52,6 @@ function getColorByKey(node: GraphNode, colorBy: ColorBy): string {
   if (colorBy === 'community') return String((node as unknown as Record<string, unknown>).community_id ?? 'unknown')
   if (colorBy === 'group') return node.group_name || 'Other'
   if (colorBy === 'auditor') {
-    // Audit firm nodes: use their own name. Company nodes: look for auditor in metadata (set externally)
     if (node.node_type === 'audit_firm') return node.name
     return (node as unknown as Record<string, unknown>).auditor as string || 'Unknown'
   }
@@ -47,14 +64,15 @@ function buildCategories(nodes: GraphNode[], colorBy: ColorBy): { name: string }
   return Array.from(keys).sort().map(name => ({ name }))
 }
 
-function getCategoryIndex(node: GraphNode, colorBy: ColorBy, cats: { name: string }[]): number {
-  const key = getColorByKey(node, colorBy)
-  return Math.max(0, cats.findIndex(c => c.name === key))
+function nodeVal(n: GraphNode): number {
+  if (n.node_type === 'director' || n.node_type === 'promoter_group') return 1.2
+  if (n.node_type === 'audit_firm') return 5
+  return Math.min(26, Math.max(2, Math.sqrt(n.market_cap_cr / 2500)))
 }
 
 function nodeTooltip(node: GraphNode, metric?: GraphMetric): string {
   const lines = [
-    `<b>${node.name}</b>`,
+    `<div style="font-weight:600">${node.name}</div>`,
     `Type: ${node.node_type}`,
     node.sector ? `Sector: ${node.sector}` : '',
     node.group_name ? `Group: ${node.group_name}` : '',
@@ -63,7 +81,23 @@ function nodeTooltip(node: GraphNode, metric?: GraphMetric): string {
     metric ? `PageRank: ${metric.pagerank.toFixed(4)}` : '',
     metric ? `Betweenness: ${metric.betweenness_centrality.toFixed(4)}` : '',
   ].filter(Boolean)
-  return lines.join('<br/>')
+  return `<div style="font-size:11px;line-height:1.5">${lines.join('<br/>')}</div>`
+}
+
+function useContainerWidth(ref: React.RefObject<HTMLDivElement | null>) {
+  const [width, setWidth] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    setWidth(el.clientWidth)
+    const ro = new ResizeObserver(entries => {
+      const w = entries[0]?.contentRect.width
+      if (w) setWidth(w)
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [ref])
+  return width
 }
 
 export function GraphCanvas({
@@ -75,95 +109,123 @@ export function GraphCanvas({
   selectedNodeId,
   height = 600,
 }: GraphCanvasProps) {
-  const categories = buildCategories(nodes, colorBy)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const fgRef = useRef<ForceGraphMethods<FGNode, FGLink> | undefined>(undefined)
+  const width = useContainerWidth(containerRef)
 
-  const eNodes = nodes.map(n => ({
-    id: n.node_id,
-    name: n.name,
-    category: getCategoryIndex(n, colorBy, categories),
-    symbolSize: n.node_type === 'director' || n.node_type === 'promoter_group'
-      ? 12
-      : n.node_type === 'audit_firm'
-      ? 22
-      : Math.min(60, Math.max(16, Math.sqrt(n.market_cap_cr / 4000))),
-    value: metrics[n.node_id]?.pagerank ?? 0,
-    itemStyle: selectedNodeId === n.node_id
-      ? { borderColor: '#1e293b', borderWidth: 3 }
-      : undefined,
-    label: {
-      show: (metrics[n.node_id]?.degree ?? 0) > 4,
-      formatter: n.name.split(' ')[0],
-      fontSize: 10,
-    },
-    tooltip: {
-      formatter: () => nodeTooltip(n, metrics[n.node_id]),
-    },
-  }))
+  const categories = useMemo(() => buildCategories(nodes, colorBy), [nodes, colorBy])
+  const colorMap = useMemo(
+    () => new Map(categories.map((c, i) => [c.name, PALETTE[i % PALETTE.length]])),
+    [categories],
+  )
 
-  const eEdges = edges.map(e => ({
-    source: e.source_id,
-    target: e.target_id,
-    lineStyle: {
-      color: EDGE_COLORS[e.edge_type] ?? '#94a3b8',
-      width: Math.min(5, Math.max(1, e.weight / 15)),
-      opacity: 0.55,
-    },
-    tooltip: {
-      formatter: () => `<b>${e.edge_type.replace(/_/g, ' ')}</b><br/>Weight: ${e.weight.toFixed(1)}<br/>FY${e.year}`,
-    },
-  }))
+  const graphData = useMemo<{ nodes: FGNode[]; links: FGLink[] }>(() => ({
+    nodes: nodes.map(n => ({ ...n, id: n.node_id, val: nodeVal(n) })),
+    links: edges.map(e => ({
+      source: e.source_id,
+      target: e.target_id,
+      edge_type: e.edge_type,
+      weight: e.weight,
+      year: e.year,
+    })),
+  }), [nodes, edges])
 
-  const option = {
-    backgroundColor: '#f8fafc',
-    tooltip: { trigger: 'item', enterable: false },
-    legend: {
-      data: categories.map((c, i) => ({
-        name: c.name,
-        itemStyle: { color: PALETTE[i % PALETTE.length] },
-      })),
-      orient: 'vertical',
-      right: 8,
-      top: 'middle',
-      textStyle: { fontSize: 10, color: '#475569' },
-      type: 'scroll',
-    },
-    series: [{
-      type: 'graph',
-      layout: 'force',
-      roam: true,
-      draggable: true,
-      categories: categories.map((c, i) => ({
-        name: c.name,
-        itemStyle: { color: PALETTE[i % PALETTE.length] },
-      })),
-      nodes: eNodes,
-      edges: eEdges,
-      force: {
-        repulsion: nodes.length > 150 ? 450 : 300,
-        edgeLength: [60, 220],
-        gravity: 0.06,
-        layoutAnimation: nodes.length <= 200,
-        friction: 0.65,
-      },
-      emphasis: { focus: 'adjacency', blurScope: 'global' },
-      progressive: 200,
-      progressiveThreshold: 500,
-    }],
-  }
-
-  const onEvents: Record<string, (params: { dataType: string; data: { id: string } }) => void> = {}
-  if (onNodeClick) {
-    onEvents['click'] = (params) => {
-      if (params.dataType === 'node') onNodeClick(params.data.id)
+  // Gentle auto-rotate that pauses while the user is orbiting/zooming.
+  useEffect(() => {
+    const fg = fgRef.current
+    if (!fg) return
+    const controls = fg.controls() as {
+      autoRotate: boolean
+      autoRotateSpeed: number
+      addEventListener: (type: string, cb: () => void) => void
+      removeEventListener: (type: string, cb: () => void) => void
     }
-  }
+    controls.autoRotate = true
+    controls.autoRotateSpeed = 0.35
+    let resumeTimer: ReturnType<typeof setTimeout>
+    const pause = () => {
+      controls.autoRotate = false
+      clearTimeout(resumeTimer)
+      resumeTimer = setTimeout(() => { controls.autoRotate = true }, 4000)
+    }
+    controls.addEventListener('start', pause)
+    return () => {
+      controls.removeEventListener('start', pause)
+      clearTimeout(resumeTimer)
+    }
+  }, [])
+
+  useEffect(() => {
+    const fg = fgRef.current
+    if (!fg) return
+    fg.cameraPosition({ z: nodes.length > 60 ? 460 : 280 })
+  }, [nodes.length])
+
+  // Fly the camera toward the selected node.
+  useEffect(() => {
+    const fg = fgRef.current
+    if (!fg || !selectedNodeId) return
+    const node = graphData.nodes.find(n => n.id === selectedNodeId)
+    if (node && node.x != null && node.y != null && node.z != null) {
+      const dist = Math.hypot(node.x, node.y, node.z) || 1
+      const distRatio = 1 + 120 / dist
+      fg.cameraPosition(
+        { x: node.x * distRatio, y: node.y * distRatio, z: node.z * distRatio },
+        { x: node.x, y: node.y, z: node.z },
+        1200,
+      )
+    }
+  }, [selectedNodeId, graphData.nodes])
 
   return (
-    <ReactECharts
-      option={option}
-      style={{ height, width: '100%' }}
-      onEvents={onEvents}
-      notMerge
-    />
+    <div ref={containerRef} className="relative" style={{ height, width: '100%' }}>
+      {width > 0 && (
+        <ForceGraph3D<FGNode, FGLink>
+          ref={fgRef}
+          graphData={graphData}
+          width={width}
+          height={height}
+          backgroundColor="#05070f"
+          showNavInfo={false}
+          nodeLabel={n => nodeTooltip(n, metrics[n.id])}
+          nodeColor={n => n.id === selectedNodeId ? '#facc15' : (colorMap.get(getColorByKey(n, colorBy)) ?? '#94a3b8')}
+          nodeVal={n => n.val}
+          nodeOpacity={0.95}
+          nodeResolution={10}
+          nodeThreeObjectExtend
+          nodeThreeObject={n => {
+            if (n.id !== selectedNodeId) return null as unknown as THREE.Object3D
+            const geometry = new THREE.SphereGeometry(Math.cbrt(n.val) * 6, 16, 16)
+            const material = new THREE.MeshBasicMaterial({ color: '#facc15', transparent: true, opacity: 0.25, wireframe: true })
+            return new THREE.Mesh(geometry, material)
+          }}
+          linkColor={l => EDGE_COLORS[l.edge_type] ?? '#64748b'}
+          linkOpacity={0.35}
+          linkWidth={l => Math.min(2, Math.max(0.4, l.weight / 30))}
+          linkDirectionalParticles={l => Math.min(3, Math.max(1, Math.round(l.weight / 40)))}
+          linkDirectionalParticleWidth={1.6}
+          linkDirectionalParticleSpeed={0.006}
+          linkDirectionalParticleColor={l => EDGE_COLORS[l.edge_type] ?? '#94a3b8'}
+          enableNodeDrag={false}
+          onNodeClick={n => onNodeClick?.(n.id)}
+        />
+      )}
+
+      <div className="absolute top-3 right-3 bg-slate-900/70 backdrop-blur rounded-lg px-3 py-2 max-h-[calc(100%-24px)] overflow-y-auto">
+        {categories.map((c, i) => (
+          <div key={c.name} className="flex items-center gap-1.5 text-[10px] text-slate-200 py-0.5">
+            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: PALETTE[i % PALETTE.length] }} />
+            <span className="truncate max-w-32">{c.name}</span>
+          </div>
+        ))}
+      </div>
+
+      <button
+        onClick={() => fgRef.current?.zoomToFit(800, 60)}
+        className="absolute bottom-3 left-3 bg-slate-900/70 backdrop-blur text-slate-200 text-[11px] px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 transition-colors"
+      >
+        Reset view
+      </button>
+    </div>
   )
 }
