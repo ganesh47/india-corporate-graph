@@ -60,7 +60,7 @@ const TOOLS = [
   {
     to: '/path-finder',
     title: 'Path Finder',
-    desc: 'Find the shortest connection between any two entities — Kevin Bacon style. Powered by a DuckDB recursive CTE.',
+    desc: 'Trace evidence-rich routes between companies, directors, promoters and auditors with alternative paths, relationship modes and an interactive connection trail.',
     color: 'sky',
     icon: '⤳',
   },
