@@ -3,13 +3,15 @@
 Fetch company logo/favicon images for NIFTY 100 company and bank nodes.
 
 Uses Google's public favicon service (https://www.google.com/s2/favicons)
-keyed off each company's corporate domain, since it returns high-res site
-icons with no API key required. Images are downloaded once and committed
-to public/logos/ so the deployed app never makes a cross-origin runtime
-request for them (avoids CORS/tainted-canvas issues with WebGL textures,
-and doesn't depend on a third-party service being up for visitors).
+keyed off each company's real corporate domain (sourced from Yahoo Finance
+via generate_real_fundamentals.py -> logo_domains.json — run that first),
+since it returns high-res site icons with no API key required. Images are
+downloaded once and committed to public/logos/ so the deployed app never
+makes a cross-origin runtime request for them (avoids CORS/tainted-canvas
+issues with WebGL textures, and doesn't depend on a third-party service
+being up for visitors).
 
-Run from the data-pipeline/ directory:
+Run from the data-pipeline/ directory (after generate_real_fundamentals.py):
   python fetch_logos.py
 """
 import io
@@ -26,93 +28,8 @@ OUT_DIR = Path(__file__).parent.parent / "public" / "logos"
 MANIFEST_TS_PATH = Path(__file__).parent.parent / "src" / "generated" / "logoManifest.ts"
 FAVICON_URL = "https://www.google.com/s2/favicons?domain={domain}&sz=128"
 
-# Ticker (without .NS) -> corporate domain, for nodes.parquet node_type in (company, bank)
-TICKER_DOMAINS: dict[str, str] = {
-    "ABB": "new.abb.com",
-    "ABCAPITAL": "adityabirlacapital.com",
-    "ABFRL": "abfrl.com",
-    "ABSL": "adityabirlacapital.com",
-    "ADANIENSOL": "www.adanienergysolutions.com",
-    "ADANIENT": "adanienterprises.com",
-    "ADANIGREEN": "adanigreenenergy.com",
-    "ADANIPORTS": "adaniports.com",
-    "ADANIPOWER": "adanipower.com",
-    "AMBUJACEM": "www.ambujacement.com",
-    "APOLLOHOSP": "apollohospitals.com",
-    "ASIANPAINT": "asianpaints.com",
-    "ATGL": "adani.com",
-    "AXISBANK": "axisbank.com",
-    "BAJAJ-AUTO": "bajajauto.com",
-    "BAJAJFINSV": "bajajfinserv.in",
-    "BAJFINANCE": "bajajfinserv.in",
-    "BANDHANBNK": "bandhanbank.com",
-    "BHARTIARTL": "airtel.in",
-    "BRITANNIA": "britannia.co.in",
-    "CHOLAFIN": "cholamandalam.com",
-    "CIPLA": "cipla.com",
-    "COALINDIA": "www.coalindia.in",
-    "DIVISLAB": "divislabs.com",
-    "DIXON": "dixoninfo.com",
-    "DLF": "dlf.in",
-    "DRREDDY": "drreddys.com",
-    "EICHERMOT": "eichermotors.com",
-    "FEDERALBNK": "federalbank.co.in",
-    "GRASIM": "grasim.com",
-    "HCLTECH": "www.hcltech.com",
-    "HDFC": "hdfc.com",
-    "HDFCAMC": "hdfcfund.com",
-    "HDFCBANK": "hdfcbank.com",
-    "HDFCLIFE": "hdfclife.com",
-    "HEROMOTOCO": "heromotocorp.com",
-    "HINDALCO": "hindalco.com",
-    "HINDUNILVR": "hul.co.in",
-    "ICICIBANK": "icicibank.com",
-    "INDHOTEL": "ihcltata.com",
-    "INDUSINDBK": "indusind.com",
-    "INFY": "infosys.com",
-    "IRCTC": "irctc.co.in",
-    "ITC": "itcportal.com",
-    "JIOFINANCE": "jiofin.in",
-    "KOTAKBANK": "kotak.com",
-    "LICHSGFIN": "lichousing.com",
-    "LT": "larsentoubro.com",
-    "LTIM": "www.ltimindtree.com",
-    "M&M": "mahindra.com",
-    "MARICO": "marico.com",
-    "MARUTI": "marutisuzuki.com",
-    "MUTHOOTFIN": "muthootfinance.com",
-    "NDTV": "ndtv.com",
-    "NESTLEIND": "nestle.in",
-    "NETWORK18": "network18.com",
-    "NTPC": "ntpc.co.in",
-    "NYKAA": "nykaa.com",
-    "ONGC": "ongcindia.com",
-    "PAYTM": "paytm.com",
-    "PIDILITIND": "pidilite.com",
-    "POWERGRID": "powergrid.in",
-    "RELIANCE": "ril.com",
-    "SBICARD": "sbicard.com",
-    "SBIN": "sbi.co.in",
-    "SHREECEM": "shreecement.com",
-    "SHRIRAMFIN": "shriramfinance.in",
-    "SIEMENS": "siemens.co.in",
-    "SUNPHARMA": "sunpharma.com",
-    "TATACOMM": "tatacommunications.com",
-    "TATACONSUM": "tataconsumer.com",
-    "TATAMOTORS": "tatamotors.com",
-    "TATAPOWER": "tatapower.com",
-    "TATASTEEL": "tatasteel.com",
-    "TCS": "www.tcs.com",
-    "TECHM": "techmahindra.com",
-    "TITAN": "titan.co.in",
-    "TRENT": "trentlimited.com",
-    "TVNEWS18": "news18.com",
-    "ULTRACEMCO": "ultratechcement.com",
-    "VOLTAS": "voltas.com",
-    "WIPRO": "wipro.com",
-    "YESBANK": "yesbank.in",
-    "ZOMATO": "zomato.com",
-}
+LOGO_DOMAINS_PATH = Path(__file__).parent / "logo_domains.json"
+TICKER_DOMAINS: dict[str, str] = json.loads(LOGO_DOMAINS_PATH.read_text())
 
 
 def strip_flat_background(img: Image.Image, tolerance: int = 24) -> Image.Image:

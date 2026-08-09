@@ -1,8 +1,11 @@
-"""Generate nodes.parquet — synthetic NIFTY 100 companies + directors + banks."""
-import random
-import pandas as pd
+"""Generate nodes.parquet — real NIFTY 100 companies, banks, and promoter groups.
 
-random.seed(42)
+Tickers and corporate structure reflect actual current listings as of FY2025/26
+(e.g. Tata Motors' 2025 demerger, Zomato's 2025 rename to Eternal, HDFC Ltd's
+2023 merger into HDFC Bank). Market cap here is a rough seed value only —
+generate_real_fundamentals.py overwrites it with live Yahoo Finance data.
+"""
+import pandas as pd
 
 # ── Business groups ───────────────────────────────────────────────────────────
 
@@ -10,7 +13,7 @@ GROUPS = {
     "Tata": {
         "companies": [
             ("TCS.NS", "Tata Consultancy Services", "IT", 1_450_000, "NSE"),
-            ("TATAMOTORS.NS", "Tata Motors", "Automobile", 280_000, "NSE"),
+            ("TMPV.NS", "Tata Motors Passenger Vehicles", "Automobile", 280_000, "NSE"),
             ("TATASTEEL.NS", "Tata Steel", "Metals & Mining", 190_000, "NSE"),
             ("TATAPOWER.NS", "Tata Power", "Power", 130_000, "NSE"),
             ("TATACONSUM.NS", "Tata Consumer Products", "FMCG", 90_000, "NSE"),
@@ -20,22 +23,14 @@ GROUPS = {
             ("INDHOTEL.NS", "Indian Hotels (IHCL)", "Hotels", 80_000, "NSE"),
             ("TATACOMM.NS", "Tata Communications", "Telecom", 55_000, "NSE"),
         ],
-        "directors": [
-            ("DIN_TATA_001", "N Chandrasekaran", "Director"),
-            ("DIN_TATA_002", "Bhaskar Bhat", "Director"),
-            ("DIN_TATA_003", "Aarthi Subramanian", "Director"),
-        ],
     },
     "Reliance": {
         "companies": [
             ("RELIANCE.NS", "Reliance Industries", "Oil & Gas", 2_000_000, "NSE"),
-            ("JIOFINANCE.NS", "Jio Financial Services", "Financial Services", 160_000, "NSE"),
+            ("JIOFIN.NS", "Jio Financial Services", "Financial Services", 160_000, "NSE"),
             ("NETWORK18.NS", "Network18 Media", "Media", 12_000, "NSE"),
-            ("TVNEWS18.NS", "TV18 Broadcast", "Media", 8_000, "NSE"),
-        ],
-        "directors": [
-            ("DIN_RIL_001", "Mukesh D Ambani", "Director"),
-            ("DIN_RIL_002", "Nikhil R Meswani", "Director"),
+            # TV18 Broadcast merged into Network18 Media (effective 2023) — no longer a
+            # separately listed entity, so it is not carried as its own node.
         ],
     },
     "Adani": {
@@ -48,11 +43,6 @@ GROUPS = {
             ("NDTV.NS", "NDTV", "Media", 7_000, "NSE"),
             ("ADANIENSOL.NS", "Adani Energy Solutions", "Power", 80_000, "NSE"),
         ],
-        "directors": [
-            ("DIN_ADANI_001", "Gautam S Adani", "Director"),
-            ("DIN_ADANI_002", "Rajesh S Adani", "Director"),
-            ("DIN_ADANI_003", "Jugeshinder Singh", "Director"),
-        ],
     },
     "Aditya Birla": {
         "companies": [
@@ -61,11 +51,7 @@ GROUPS = {
             ("HINDALCO.NS", "Hindalco Industries", "Metals & Mining", 145_000, "NSE"),
             ("ABFRL.NS", "ABFRL (Aditya Birla Fashion)", "Retail", 25_000, "NSE"),
             ("ABCAPITAL.NS", "Aditya Birla Capital", "Financial Services", 50_000, "NSE"),
-            ("ABSL.NS", "Aditya Birla Sun Life AMC", "Financial Services", 28_000, "NSE"),
-        ],
-        "directors": [
-            ("DIN_BIRLA_001", "Kumar Mangalam Birla", "Director"),
-            ("DIN_BIRLA_002", "Sulaiman Lalljee", "Director"),
+            ("ABSLAMC.NS", "Aditya Birla Sun Life AMC", "Financial Services", 28_000, "NSE"),
         ],
     },
     "Bajaj": {
@@ -75,20 +61,14 @@ GROUPS = {
             ("BAJFINANCE.NS", "Bajaj Finance", "Financial Services", 480_000, "NSE"),
             ("BAJAJHLDNG.NS", "Bajaj Holdings", "Diversified", 90_000, "NSE"),
         ],
-        "directors": [
-            ("DIN_BAJAJ_001", "Sanjiv Bajaj", "Director"),
-            ("DIN_BAJAJ_002", "Rajiv Bajaj", "Director"),
-        ],
     },
     "HDFC": {
         "companies": [
             ("HDFCBANK.NS", "HDFC Bank", "Banking", 1_200_000, "NSE"),
-            ("HDFC.NS", "HDFC Ltd (merged)", "Financial Services", 0, "NSE"),
+            # HDFC Ltd merged into HDFC Bank (effective July 2023) — no longer a
+            # separately listed entity, so it is not carried as its own node.
             ("HDFCLIFE.NS", "HDFC Life Insurance", "Insurance", 145_000, "NSE"),
             ("HDFCAMC.NS", "HDFC AMC", "Financial Services", 95_000, "NSE"),
-        ],
-        "directors": [
-            ("DIN_HDFC_001", "Atanu Chakraborty", "Director"),
         ],
     },
     "Independent": {
@@ -97,7 +77,7 @@ GROUPS = {
             ("WIPRO.NS", "Wipro", "IT", 290_000, "NSE"),
             ("HCLTECH.NS", "HCL Technologies", "IT", 440_000, "NSE"),
             ("TECHM.NS", "Tech Mahindra", "IT", 155_000, "NSE"),
-            ("LTIM.NS", "LTIMindtree", "IT", 160_000, "NSE"),
+            ("LTM.NS", "LTM Limited (formerly LTIMindtree)", "IT", 160_000, "NSE"),
             ("ICICIBANK.NS", "ICICI Bank", "Banking", 940_000, "NSE"),
             ("SBIN.NS", "State Bank of India", "Banking", 750_000, "NSE"),
             ("AXISBANK.NS", "Axis Bank", "Banking", 390_000, "NSE"),
@@ -139,37 +119,27 @@ GROUPS = {
             ("SHRIRAMFIN.NS", "Shriram Finance", "Financial Services", 90_000, "NSE"),
             ("LICHSGFIN.NS", "LIC Housing Finance", "Financial Services", 35_000, "NSE"),
             ("IRCTC.NS", "IRCTC", "Infrastructure", 72_000, "NSE"),
-            ("ZOMATO.NS", "Zomato", "Consumer Services", 240_000, "NSE"),
+            ("ETERNAL.NS", "Eternal (formerly Zomato)", "Consumer Services", 240_000, "NSE"),
             ("NYKAA.NS", "Nykaa (FSN)", "Consumer Services", 40_000, "NSE"),
             ("PAYTM.NS", "Paytm (One97 Comm)", "Financial Services", 22_000, "NSE"),
             ("DIXON.NS", "Dixon Technologies", "Consumer Durables", 65_000, "NSE"),
         ],
-        "directors": [
-            ("DIN_IND_001", "Salil Parekh", "Director"),
-            ("DIN_IND_002", "Thierry Delaporte", "Director"),
-            ("DIN_IND_003", "C P Gurnani", "Director"),
-            ("DIN_IND_004", "Sandeep Bakhshi", "Director"),
-            ("DIN_IND_005", "Dinesh Kumar Khara", "Director"),
-            ("DIN_IND_006", "Uday Kotak", "Director"),
-            ("DIN_IND_007", "Suresh Kumar Ganapathy", "Director"),
-            ("DIN_IND_008", "Dilnoza Ishankulova", "Director"),
-            ("DIN_IND_009", "Nithya Easwaran", "Director"),
-            ("DIN_IND_010", "Renu Sud Karnad", "Director"),
-        ],
     },
 }
 
-# Shared independent directors (sit on multiple group boards — the interlocks)
-CROSS_GROUP_DIRECTORS = [
-    ("DIN_CROSS_001", "Deepak Parekh", "Independent Director"),
-    ("DIN_CROSS_002", "Usha Sangwan", "Independent Director"),
-    ("DIN_CROSS_003", "Rajnish Kumar", "Independent Director"),
-    ("DIN_CROSS_004", "T V Mohandas Pai", "Independent Director"),
-    ("DIN_CROSS_005", "Ashish Guha", "Independent Director"),
-    ("DIN_CROSS_006", "Soundara Kumar", "Independent Director"),
-    ("DIN_CROSS_007", "Rama Bijapurkar", "Independent Director"),
-    ("DIN_CROSS_008", "Nirupama Rao", "Independent Director"),
-]
+# Real, disclosed promoter entities for the family-controlled groups — only
+# groups with a single identifiable controlling promoter get one. "HDFC" has
+# no controlling promoter (HDFC Bank is widely held; its subsidiaries are
+# already captured via real subsidiary edges), and "Independent" mixes
+# founder-led, PSU, and widely-held companies with no shared promoter entity,
+# so neither gets a promoter_group node.
+PROMOTER_GROUPS = {
+    "Tata": ("PROMO_TATA", "Tata Sons (Promoter Group)"),
+    "Reliance": ("PROMO_RELIANCE", "Ambani Family (Promoter Group)"),
+    "Adani": ("PROMO_ADANI", "Adani Family (Promoter Group)"),
+    "Aditya Birla": ("PROMO_BIRLA", "Birla Family (Promoter Group)"),
+    "Bajaj": ("PROMO_BAJAJ", "Bajaj Family (Promoter Group)"),
+}
 
 # Standalone bank nodes (to be used as lending source nodes)
 BANKS = [
@@ -224,31 +194,19 @@ def build_nodes() -> pd.DataFrame:
                 "group_name": group_name,
                 "description": f"{name} — {group_name} group, {sector} sector",
             })
-        for din, name, role in data["directors"]:
+        if group_name in PROMOTER_GROUPS:
+            promo_id, promo_name = PROMOTER_GROUPS[group_name]
             rows.append({
-                "node_id": din,
-                "node_type": "director",
-                "name": name,
+                "node_id": promo_id,
+                "node_type": "promoter_group",
+                "name": promo_name,
                 "sector": "",
                 "market_cap_cr": 0.0,
                 "exchange": "",
-                "listing_status": "person",
+                "listing_status": "promoter",
                 "group_name": group_name,
-                "description": f"{role} associated with {group_name} group companies",
+                "description": f"Controlling promoter entity of the {group_name} group",
             })
-
-    for din, name, role in CROSS_GROUP_DIRECTORS:
-        rows.append({
-            "node_id": din,
-            "node_type": "director",
-            "name": name,
-            "sector": "",
-            "market_cap_cr": 0.0,
-            "exchange": "",
-            "listing_status": "person",
-            "group_name": "Independent",
-            "description": f"{role} — serves on boards across multiple groups",
-        })
 
     return pd.DataFrame(rows).drop_duplicates(subset=["node_id"])
 

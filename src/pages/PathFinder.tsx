@@ -123,20 +123,17 @@ export function PathFinder() {
   }
 
   const EDGE_COLOR: Record<string, string> = {
-    board_member: 'text-indigo-600',
     subsidiary: 'text-amber-600',
-    lending: 'text-rose-600',
-    equity_investment: 'text-emerald-600',
     promoter_holding: 'text-violet-600',
+    same_auditor: 'text-teal-600',
   }
 
   return (
     <div className="space-y-6 max-w-2xl">
       <h1 className="text-xl font-bold text-slate-800">Path Finder</h1>
       <p className="text-sm text-slate-600">
-        Find the shortest connection between any two entities in the Indian corporate network.
-        Every Indian company is connected to every other within roughly 4–5 hops via shared directors,
-        subsidiaries, or lending relationships.
+        Find the shortest connection between any two entities in the Indian corporate network,
+        via real subsidiary structures, promoter holdings, and shared audit firms.
       </p>
 
       <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">

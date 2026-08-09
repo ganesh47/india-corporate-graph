@@ -51,13 +51,9 @@ interface FGLink {
 }
 
 const EDGE_COLORS: Record<string, string> = {
-  board_member: '#818cf8',
   subsidiary: '#fbbf24',
-  lending: '#fb7185',
-  equity_investment: '#34d399',
   promoter_holding: '#c4b5fd',
   same_auditor: '#2dd4bf',
-  insider_trade: '#fb923c',
 }
 
 export const PALETTE = [

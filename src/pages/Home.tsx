@@ -7,7 +7,7 @@ interface NetStats {
   node_count: number
   edge_count: number
   community_count: number
-  director_count: number
+  promoter_group_count: number
   company_count: number
 }
 
@@ -21,22 +21,22 @@ const TOOLS = [
   },
   {
     to: '/board-interlocks',
-    title: 'Board Interlocks',
-    desc: 'Which directors sit on multiple boards? Visualise the bipartite director-company graph and rank connectors by betweenness centrality.',
+    title: 'Board Interlocks (pending)',
+    desc: 'Temporarily removed — real board membership data requires MCA/BSE filings unreachable from this build environment. See the page for details.',
     color: 'violet',
     icon: '⛏',
   },
   {
     to: '/financial-flows',
     title: 'Financial Flows',
-    desc: 'Lending relationships and equity cross-holdings between banks and corporates. Sankey view of who funds whom.',
+    desc: "Each bank's real FY2025 advances and NPA ratios, real promoter/insider holding % per company, and real debt-to-net-worth leverage rankings.",
     color: 'rose',
     icon: '⟶',
   },
   {
     to: '/groups',
     title: 'Group Lens',
-    desc: 'Zoom into a single conglomerate — Tata, Reliance, Adani, Birla, Bajaj. See internal subsidiaries, shared directors, and lending relationships.',
+    desc: 'Zoom into a single conglomerate — Tata, Reliance, Adani, Birla, Bajaj. See internal subsidiaries and real promoter holdings.',
     color: 'amber',
     icon: '◎',
   },
@@ -82,9 +82,9 @@ export function Home() {
     async function load() {
       try {
         const [nc, ec, cc] = await Promise.all([
-          query<{ node_count: number; director_count: number; company_count: number }>(
+          query<{ node_count: number; promoter_group_count: number; company_count: number }>(
             `SELECT COUNT(*) AS node_count,
-                    COUNT(*) FILTER (WHERE node_type = 'director') AS director_count,
+                    COUNT(*) FILTER (WHERE node_type = 'promoter_group') AS promoter_group_count,
                     COUNT(*) FILTER (WHERE node_type = 'company' OR node_type = 'bank') AS company_count
              FROM parquet_scan('nodes.parquet')`,
             ['nodes.parquet'],
@@ -100,7 +100,7 @@ export function Home() {
         ])
         setStats({
           node_count: Number(nc[0]?.node_count ?? 0),
-          director_count: Number(nc[0]?.director_count ?? 0),
+          promoter_group_count: Number(nc[0]?.promoter_group_count ?? 0),
           company_count: Number(nc[0]?.company_count ?? 0),
           edge_count: Number(ec[0]?.edge_count ?? 0),
           community_count: Number(cc[0]?.community_count ?? 0),
@@ -118,9 +118,9 @@ export function Home() {
       <div className="bg-gradient-to-br from-slate-900 to-indigo-900 rounded-xl p-8 text-white">
         <h1 className="text-3xl font-bold mb-2">India Corporate Graph</h1>
         <p className="text-slate-300 max-w-2xl">
-          The 100 largest Indian listed companies are connected by shared board members, holding structures,
-          lending relationships, and equity cross-holdings. This explorer makes those connections visible — and
-          quantifies which nodes are most central to the network.
+          The 100 largest Indian listed companies are connected through real subsidiary structures, disclosed
+          audit firm assignments, and promoter/insider holdings. This explorer makes those connections visible —
+          and quantifies which nodes are most central to the network.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a
@@ -152,7 +152,7 @@ export function Home() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <StatsCard label="Total Entities" value={stats.node_count} color="indigo" />
           <StatsCard label="Companies & Banks" value={stats.company_count} color="emerald" />
-          <StatsCard label="Directors" value={stats.director_count} color="violet" />
+          <StatsCard label="Promoter Groups" value={stats.promoter_group_count} color="violet" />
           <StatsCard label="Relationships" value={stats.edge_count} color="amber" />
           <StatsCard label="Communities" value={stats.community_count} sub="Louvain-detected" color="rose" />
         </div>
@@ -179,8 +179,12 @@ export function Home() {
       </div>
 
       {/* Data note */}
-      <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-xs text-amber-800">
-        <strong>Synthetic data:</strong> Network topology is generated deterministically from known Indian business group structures (Tata, Reliance, Adani, Aditya Birla, Bajaj) with realistic board compositions. Financial weights are illustrative. Phase 2 will incorporate real BSE corporate governance filings and MCA director data.
+      <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-xs text-emerald-900">
+        <strong>Real data:</strong> Company financials, employee counts, and promoter/insider holding % come from
+        Yahoo Finance. Bank advances and NPA ratios come from each bank's own FY2025 results. Subsidiary structure
+        and disclosed audit firm assignments come from public filings. Board membership data was removed rather
+        than kept as a placeholder — it was previously randomly generated, which misrepresented real board
+        composition; see the Board Interlocks page for what real sources would replace it.
       </div>
     </div>
   )

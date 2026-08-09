@@ -31,7 +31,7 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
           <h3 className="font-bold text-slate-900 text-base leading-tight">{node.name}</h3>
           <span className={`inline-block mt-1 text-xs px-2 py-0.5 rounded-full font-medium ${
             node.node_type === 'company' ? 'bg-indigo-100 text-indigo-700'
-            : node.node_type === 'director' ? 'bg-violet-100 text-violet-700'
+            : node.node_type === 'promoter_group' ? 'bg-violet-100 text-violet-700'
             : node.node_type === 'bank' ? 'bg-rose-100 text-rose-700'
             : node.node_type === 'audit_firm' ? 'bg-teal-100 text-teal-700'
             : 'bg-amber-100 text-amber-700'
@@ -87,12 +87,8 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
               return (
                 <li key={e.edge_id} className="text-xs flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full shrink-0 ${
-                    e.edge_type === 'board_member' ? 'bg-indigo-400'
-                    : e.edge_type === 'subsidiary' ? 'bg-amber-400'
-                    : e.edge_type === 'lending' ? 'bg-rose-400'
-                    : e.edge_type === 'equity_investment' ? 'bg-emerald-400'
+                    e.edge_type === 'subsidiary' ? 'bg-amber-400'
                     : e.edge_type === 'same_auditor' ? 'bg-teal-400'
-                    : e.edge_type === 'insider_trade' ? 'bg-orange-400'
                     : 'bg-violet-400'
                   }`} />
                   <span className="text-slate-600 truncate">{other?.name ?? otherId}</span>

@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 const NAV = [
   { to: '/', label: 'Home' },
   { to: '/network', label: 'Network Explorer' },
-  { to: '/board-interlocks', label: 'Board Interlocks' },
+  { to: '/board-interlocks', label: 'Board Interlocks (pending)' },
   { to: '/financial-flows', label: 'Financial Flows' },
   { to: '/groups', label: 'Group Lens' },
   { to: '/centrality', label: 'Centrality' },
@@ -61,8 +61,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="bg-slate-900 text-slate-400 text-xs py-3 text-center">
-        Synthetic data for educational purposes · NIFTY 100 universe · FY2021–FY2025 ·{' '}
+      <footer className="bg-slate-900 text-slate-400 text-xs py-3 text-center px-4 leading-relaxed">
+        NIFTY 100 universe · Real data: financials, employee counts, and promoter/insider
+        holding % from{' '}
+        <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-300 underline">
+          Yahoo Finance
+        </a>
+        ; bank advances/NPA figures from each bank's own FY2025 results; company logos from
+        each company's own site; subsidiary structure and disclosed audit firm assignments
+        from public filings. Board membership data removed pending real-source integration
+        (see{' '}
+        <a href="https://github.com/ganesh47/india-corporate-graph" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-300 underline">
+          GitHub
+        </a>
+        ) — not fabricated. ·{' '}
         <a
           href="https://ganesh47.github.io/blog/"
           target="_blank"

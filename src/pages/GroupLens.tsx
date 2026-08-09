@@ -9,7 +9,7 @@ const GROUPS = ['Tata', 'Reliance', 'Adani', 'Aditya Birla', 'Bajaj', 'HDFC', 'I
 interface GroupSummary {
   company_count: number
   total_market_cap: number
-  director_count: number
+  promoter_count: number
 }
 
 export function GroupLens() {
@@ -51,7 +51,7 @@ export function GroupLens() {
       )
       const filtered = es.filter(e => nodeIds.has(e.source_id) || nodeIds.has(e.target_id))
 
-      // Also pull in director/bank nodes that connect to this group
+      // Also pull in external nodes (e.g. audit firms) that connect to this group
       const externalIds = new Set<string>()
       filtered.forEach(e => {
         if (!nodeIds.has(e.source_id)) externalIds.add(e.source_id)
@@ -83,7 +83,7 @@ export function GroupLens() {
 
       const companyCount = ns.filter(n => n.node_type === 'company' || n.node_type === 'bank').length
       const totalMcap = ns.reduce((s, n) => s + Number(n.market_cap_cr), 0)
-      const dirCount = ns.filter(n => n.node_type === 'director').length
+      const promoterCount = allNodes.filter(n => n.node_type === 'promoter_group').length
 
       setNodes(allNodes)
       setEdges(filtered.map(e => ({ ...e, weight: Number(e.weight), year: Number(e.year) })))
@@ -94,7 +94,7 @@ export function GroupLens() {
         pagerank: Number(m.pagerank), clustering_coefficient: Number(m.clustering_coefficient),
         community_id: Number(m.community_id),
       })))
-      setSummary({ company_count: companyCount, total_market_cap: totalMcap, director_count: dirCount })
+      setSummary({ company_count: companyCount, total_market_cap: totalMcap, promoter_count: promoterCount })
     }
     load()
   }, [ready, query, selectedGroup])
@@ -130,9 +130,11 @@ export function GroupLens() {
           <span className="bg-indigo-50 border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded">
             {summary.company_count} companies
           </span>
-          <span className="bg-violet-50 border border-violet-200 text-violet-700 px-3 py-1.5 rounded">
-            {summary.director_count} directors
-          </span>
+          {summary.promoter_count > 0 && (
+            <span className="bg-violet-50 border border-violet-200 text-violet-700 px-3 py-1.5 rounded">
+              Controlling promoter identified
+            </span>
+          )}
           <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded">
             ₹{(summary.total_market_cap / 100000).toFixed(1)}L cr total market cap
           </span>

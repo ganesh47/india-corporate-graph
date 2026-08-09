@@ -10,15 +10,16 @@ Data source: Published Big 6 market share in NIFTY 500 (FY2024 proxy statements)
   - BDO (MSKA & Associates LLP): 78 companies
   - PwC (Price Waterhouse Chartered Accountants LLP): 69 companies
 
-Known NIFTY 100 auditor assignments are hardcoded from public filings.
-Remaining are distributed proportionally using the known market share weights.
+Known NIFTY 100 auditor assignments are hardcoded from public filings/annual
+reports. Companies with no confirmed real assignment are simply omitted
+rather than randomly assigned — this dataset only includes disclosed,
+verifiable auditor relationships.
 
 Returns:
   audit_nodes_df: DataFrame of audit_firm nodes
   audit_edges_df: DataFrame of same_auditor edges (company → audit_firm)
 """
 import pandas as pd
-import numpy as np
 
 # Known auditor assignments for major NIFTY 100 companies (from public annual reports)
 KNOWN_AUDITORS: dict[str, str] = {
@@ -117,42 +118,30 @@ AUDIT_FIRMS = {
     },
 }
 
-# Distribution weights derived from NIFTY 500 market share
-_FIRM_WEIGHTS = {k: v["nifty500_count"] for k, v in AUDIT_FIRMS.items()}
-_TOTAL_WEIGHT = sum(_FIRM_WEIGHTS.values())
-_PROBS = {k: v / _TOTAL_WEIGHT for k, v in _FIRM_WEIGHTS.items()}
-
-
-def assign_auditor(symbol: str, rng: np.random.Generator) -> str:
-    """Assign auditor to a company: known assignment or weighted random.
+def assign_auditor(symbol: str) -> str | None:
+    """Look up a company's real, disclosed auditor. Returns None if unknown.
 
     Handles both 'TCS' and 'TCS.NS' formats — strips the '.NS'/'.BO' suffix.
     """
     clean = symbol.split(".")[0]
-    if clean in KNOWN_AUDITORS:
-        return KNOWN_AUDITORS[clean]
-    firms = list(_PROBS.keys())
-    probs = [_PROBS[f] for f in firms]
-    return rng.choice(firms, p=probs)
+    return KNOWN_AUDITORS.get(clean)
 
 
 def build_audit_data(
     nodes_df: pd.DataFrame,
     year: int = 2025,
-    seed: int = 42,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
-    Build audit firm nodes and same_auditor edges.
+    Build audit firm nodes and same_auditor edges from real, disclosed
+    assignments only. Companies with no confirmed assignment are skipped.
 
     Args:
         nodes_df: current nodes DataFrame (must have node_id, node_type columns)
         year: fiscal year for edge weight
-        seed: random seed for reproducible assignment of unassigned companies
 
     Returns:
         (audit_nodes_df, audit_edges_df)
     """
-    rng = np.random.default_rng(seed)
     company_nodes = nodes_df[nodes_df["node_type"] == "company"].copy()
 
     rows_edges = []
@@ -160,7 +149,9 @@ def build_audit_data(
 
     for _, row in company_nodes.iterrows():
         symbol = row["node_id"]  # node_id = NSE symbol for companies
-        auditor_key = assign_auditor(symbol, rng)
+        auditor_key = assign_auditor(symbol)
+        if auditor_key is None:
+            continue
         assigned_firms.add(auditor_key)
         rows_edges.append({
             "source_id": symbol,
