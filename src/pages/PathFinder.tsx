@@ -37,19 +37,24 @@ export function PathFinder() {
     setPathEdgeTypes([])
     setNotFound(false)
     try {
-      // DuckDB recursive CTE BFS
+      // DuckDB recursive CTE BFS, traversed as an undirected graph over deduplicated edges
       const results = await query<{ path_ids: string; depth: number }>(
-        `WITH RECURSIVE bfs(current_id, path_ids, edge_types, depth) AS (
+        `WITH RECURSIVE edges AS (
+           SELECT DISTINCT source_id, target_id, edge_type
+           FROM parquet_scan('edges.parquet')
+         ),
+         bfs(current_id, path_ids, edge_types, depth) AS (
            SELECT '${fromId}', ['${fromId}'], CAST([] AS VARCHAR[]), 0
            UNION ALL
-           SELECT e.target_id,
-                  list_append(b.path_ids, e.target_id),
+           SELECT
+                  CASE WHEN e.source_id = b.current_id THEN e.target_id ELSE e.source_id END,
+                  list_append(b.path_ids, CASE WHEN e.source_id = b.current_id THEN e.target_id ELSE e.source_id END),
                   list_append(b.edge_types, e.edge_type),
                   b.depth + 1
            FROM bfs b
-           JOIN parquet_scan('edges.parquet') e ON e.source_id = b.current_id
+           JOIN edges e ON (e.source_id = b.current_id OR e.target_id = b.current_id)
            WHERE b.depth < 6
-             AND NOT list_contains(b.path_ids, e.target_id)
+             AND NOT list_contains(b.path_ids, CASE WHEN e.source_id = b.current_id THEN e.target_id ELSE e.source_id END)
          )
          SELECT path_ids, edge_types, depth FROM bfs
          WHERE current_id = '${toId}'
@@ -59,8 +64,8 @@ export function PathFinder() {
       )
       if (results.length > 0) {
         const r = results[0] as unknown as { path_ids: string[]; edge_types: string[]; depth: number }
-        setPathNodes(r.path_ids)
-        setPathEdgeTypes(r.edge_types)
+        setPathNodes(Array.from(r.path_ids))
+        setPathEdgeTypes(Array.from(r.edge_types))
       } else {
         setNotFound(true)
       }
