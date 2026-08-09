@@ -21,17 +21,18 @@ the verified crosswalk; missing identifiers are not guessed.
 
 ## Board coverage
 
-The reviewed snapshot publishes 93 complete primary-source company rosters:
-36 from current issuer pages or current-period filings and 57 from explicitly
-labeled fallback sources. These contain 901 appointment observations and 861
-published identities after DIN-based reconciliation and company-scoped
-isolation of no-DIN records.
+The reviewed snapshot publishes complete primary-source rosters for all 100
+companies: 40 from current issuer pages or current-period filings and 60 from
+explicitly labeled fallback sources. These contain 961 appointment observations
+and 911 published identities after DIN-based reconciliation and company-scoped
+isolation of no-DIN records. No company remains `research_pending`.
 
-Seven companies remain `research_pending`: HAL, JINDALSTEL, MARUTI, ONGC,
-RECLTD, TMCV, and TMPV. They are not described as source
-"unavailable"; the status means that a complete, unambiguous primary roster was
-not verified in this bounded research pass. In particular, the two Tata Motors
-entities remain separate pending clean post-demerger legal-board evidence.
+The final seven were resolved from issuer leadership pages, official exchange
+governance filings, and issuer/exchange annual reports. TMCV and TMPV remain
+separate legal-company boards backed by their respective FY2025-26 reports.
+JINDALSTEL, MARUTI, and ONGC are explicitly marked fallback because their latest
+complete reviewed primary rosters predate the preferred quarter; their dates
+are not represented as current-quarter facts.
 
 The 110 predecessor other-directorship mentions remain under
 `unresolved_candidates`; they are excluded from appointments and graph edges

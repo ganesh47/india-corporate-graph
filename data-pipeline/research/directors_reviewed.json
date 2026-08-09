@@ -749,9 +749,9 @@
       "node_id": "HAL.NS",
       "in_nifty100": true,
       "is_external": false,
-      "coverage_status": "research_pending",
-      "coverage_note": "Official leadership page located but roster content was not machine-readable enough to verify every row in this pass.",
-      "source_id": "SRC_NIFTY100_20260808_HAL"
+      "coverage_status": "reviewed_current",
+      "coverage_note": "Complete current board roster reviewed on the issuer leadership page.",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809"
     },
     {
       "company_key": "NSE:HCLTECH",
@@ -1068,9 +1068,9 @@
       "node_id": "JINDALSTEL.NS",
       "in_nifty100": true,
       "is_external": false,
-      "coverage_status": "research_pending",
-      "coverage_note": "The issuer's current committee page verifies several directors but does not expose a complete board roster; no rows were inferred from committee membership alone.",
-      "source_id": "SRC_NIFTY100_20260808_JINDALSTEL"
+      "coverage_status": "reviewed_fallback",
+      "coverage_note": "Complete primary-source roster at FY2024-25 year-end, adjusted only for two cessations explicitly disclosed by the same report; published as fallback.",
+      "source_id": "SRC_JINDALSTEL_AR_2025"
     },
     {
       "company_key": "NSE:JIOFIN",
@@ -1227,9 +1227,9 @@
       "node_id": "MARUTI.NS",
       "in_nifty100": true,
       "is_external": false,
-      "coverage_status": "research_pending",
-      "coverage_note": "Official reports index located; current governance attachment was not extracted in this pass.",
-      "source_id": "SRC_NIFTY100_20260808_MARUTI"
+      "coverage_status": "reviewed_fallback",
+      "coverage_note": "Complete official Integrated Filing-Governance roster published as fallback.",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331"
     },
     {
       "company_key": "NSE:MAXHEALTH",
@@ -1366,9 +1366,9 @@
       "node_id": "ONGC.NS",
       "in_nifty100": true,
       "is_external": false,
-      "coverage_status": "research_pending",
-      "coverage_note": "Official exchange disclosures verify recent functional-director appointments, but a complete current issuer board roster was not accessible; partial appointments were not published as a roster.",
-      "source_id": "SRC_NIFTY100_20260808_ONGC"
+      "coverage_status": "reviewed_fallback",
+      "coverage_note": "Complete issuer annual-report board roster incorporating post-year appointments disclosed in the same report; published as fallback.",
+      "source_id": "SRC_ONGC_AR_2025"
     },
     {
       "company_key": "NSE:PFC",
@@ -1465,9 +1465,9 @@
       "node_id": "RECLTD.NS",
       "in_nifty100": true,
       "is_external": false,
-      "coverage_status": "research_pending",
-      "coverage_note": "No complete governance roster located in indexed primary sources during this pass.",
-      "source_id": "SRC_NIFTY100_20260808_RECLTD"
+      "coverage_status": "reviewed_current",
+      "coverage_note": "Complete current board roster reviewed on the issuer leadership page.",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809"
     },
     {
       "company_key": "NSE:RELIANCE",
@@ -1784,9 +1784,9 @@
       "node_id": "TMCV.NS",
       "in_nifty100": true,
       "is_external": false,
-      "coverage_status": "research_pending",
-      "coverage_note": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass.",
-      "source_id": "SRC_NIFTY100_20260808_TMCV"
+      "coverage_status": "reviewed_current",
+      "coverage_note": "Complete FY2025-26 board roster for the post-demerger commercial-vehicles legal entity.",
+      "source_id": "SRC_TMCV_AR_2026"
     },
     {
       "company_key": "NSE:TMPV",
@@ -1804,9 +1804,9 @@
       "node_id": "TMPV.NS",
       "in_nifty100": true,
       "is_external": false,
-      "coverage_status": "research_pending",
-      "coverage_note": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass.",
-      "source_id": "SRC_NIFTY100_20260808_TMPV"
+      "coverage_status": "reviewed_current",
+      "coverage_note": "Complete FY2025-26 board roster for the post-demerger passenger-vehicles legal entity.",
+      "source_id": "SRC_TMPV_AR_2026"
     },
     {
       "company_key": "NSE:TORNTPHARM",
@@ -2026,6 +2026,13 @@
       "company_key": "NSE:BANKBARODA"
     },
     {
+      "director_key": "DIN_00001523",
+      "din": "00001523",
+      "canonical_name": "Naveen Jindal",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00001620",
       "din": "00001620",
       "canonical_name": "Nikhil Rasiklal Meswani",
@@ -2178,6 +2185,13 @@
       "canonical_name": "Shailesh Haribhakti",
       "aliases": [],
       "identity_status": "verified_din_in_primary_source"
+    },
+    {
+      "director_key": "DIN_00007620",
+      "din": "00007620",
+      "canonical_name": "Ravindra Chandra Bhargava",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_00007875",
@@ -2362,11 +2376,18 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_00033808",
+      "din": "00033808",
+      "canonical_name": "Vedika Bhandarkar",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00034051",
       "din": "00034051",
       "canonical_name": "Maheswar Sahu",
       "aliases": [],
-      "identity_status": "verified_din_in_primary_source"
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_00036049",
@@ -2409,6 +2430,13 @@
       "canonical_name": "Sunil Siddharth Lalbhai",
       "aliases": [],
       "identity_status": "verified_din_in_primary_source"
+    },
+    {
+      "director_key": "DIN_00049067",
+      "din": "00049067",
+      "canonical_name": "Kinji Saito",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_00053563",
@@ -2488,6 +2516,13 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_00114636",
+      "din": "00114636",
+      "canonical_name": "Lira Goswami",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00118188",
       "din": "00118188",
       "canonical_name": "Anita Ramachandran",
@@ -2497,7 +2532,7 @@
     {
       "director_key": "DIN_00121863",
       "din": "00121863",
-      "canonical_name": "N Chandrasekaran",
+      "canonical_name": "N. Chandrasekaran",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -2530,9 +2565,23 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_00145529",
+      "din": "00145529",
+      "canonical_name": "Sunjay Kapur",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00160662",
       "din": "00160662",
       "canonical_name": "Ashwani Puri",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_00171650",
+      "din": "00171650",
+      "canonical_name": "Damodar Mittal",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -2565,6 +2614,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_00207746",
+      "din": "00207746",
+      "canonical_name": "Anjali Bansal",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00208604",
       "din": "00208604",
       "canonical_name": "Praveen Garg",
@@ -2575,6 +2631,13 @@
       "director_key": "DIN_00222708",
       "din": "00222708",
       "canonical_name": "Amitabh Kant",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_00230865",
+      "din": "00230865",
+      "canonical_name": "Al-Noor Ramji",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -2691,6 +2754,20 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_00431182",
+      "din": "00431182",
+      "canonical_name": "Bhagchand Agarwal",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_00442146",
+      "din": "00442146",
+      "canonical_name": "Dr. Anil Kumar Gupta",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00478198",
       "din": "00478198",
       "canonical_name": "Harish Bhat",
@@ -2754,6 +2831,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_00602863",
+      "din": "00602863",
+      "canonical_name": "Shivani Wazir Pasrich",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00630825",
       "din": "00630825",
       "canonical_name": "Naushad Darius Forbes",
@@ -2785,6 +2869,13 @@
       "director_key": "DIN_01055000",
       "din": "01055000",
       "canonical_name": "Yazdi Piroj Dandiwala",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_01059459",
+      "din": "01059459",
+      "canonical_name": "Rohit Kumar",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -2978,6 +3069,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_02173566",
+      "din": "02173566",
+      "canonical_name": "Bharat Puri",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_02183179",
       "din": "02183179",
       "canonical_name": "Vidya Rajiv Yeravdekar",
@@ -3016,6 +3114,13 @@
       "director_key": "DIN_02261944",
       "din": "02261944",
       "canonical_name": "Sunil Dass Mathur",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_02262755",
+      "din": "02262755",
+      "canonical_name": "Kenichi Ayukawa",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3078,7 +3183,7 @@
     {
       "director_key": "DIN_02762983",
       "din": "02762983",
-      "canonical_name": "P B Balaji",
+      "canonical_name": "P. B. Balaji",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3093,6 +3198,13 @@
       "director_key": "DIN_02787784",
       "din": "02787784",
       "canonical_name": "Shumeet Banerji",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_02885630",
+      "din": "02885630",
+      "canonical_name": "Sudha Krishnan",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3114,6 +3226,13 @@
       "director_key": "DIN_03091429",
       "din": "03091429",
       "canonical_name": "Tejendra Mohan Bhasin",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_03119361",
+      "din": "03119361",
+      "canonical_name": "Girish Wagh",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3195,9 +3314,23 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_05169883",
+      "din": "05169883",
+      "canonical_name": "Bhaskar Chatterjee",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_05177010",
       "din": "05177010",
       "canonical_name": "Anoop Kumar Mittal",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_05195656",
+      "din": "05195656",
+      "canonical_name": "Ireena Vittal",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3228,6 +3361,13 @@
       "canonical_name": "Vijayalakshmi Iyer",
       "aliases": [],
       "identity_status": "verified_din_in_primary_source"
+    },
+    {
+      "director_key": "DIN_05288076",
+      "din": "05288076",
+      "canonical_name": "Varsha Purandare",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_05328267",
@@ -3279,6 +3419,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_06646894",
+      "din": "06646894",
+      "canonical_name": "Arun Kumar Singh",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_06656458",
       "din": "06656458",
       "canonical_name": "Bhaskar Ghosh",
@@ -3300,11 +3447,25 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_06709846",
+      "din": "06709846",
+      "canonical_name": "Toshihiro Suzuki",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_06796060",
       "din": "06796060",
       "canonical_name": "Munish Sharda",
       "aliases": [],
       "identity_status": "verified_din_in_primary_source"
+    },
+    {
+      "director_key": "DIN_06817799",
+      "din": "06817799",
+      "canonical_name": "Jitendra Srivastava",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_06822395",
@@ -3321,9 +3482,23 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_06853063",
+      "din": "06853063",
+      "canonical_name": "Reena Jaitly",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_06913351",
       "din": "06913351",
       "canonical_name": "Anil Vithal Parab",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_06941428",
+      "din": "06941428",
+      "canonical_name": "Rajesh Kumar",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3433,6 +3608,13 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_07427375",
+      "din": "07427375",
+      "canonical_name": "Guenter Butschek",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_07430506",
       "din": "07430506",
       "canonical_name": "P N Prasad",
@@ -3473,6 +3655,13 @@
       "canonical_name": "Amar Kaul",
       "aliases": [],
       "identity_status": "verified_din_in_primary_source"
+    },
+    {
+      "director_key": "DIN_07593905",
+      "din": "07593905",
+      "canonical_name": "Shailesh Chandra",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_07626229",
@@ -3524,6 +3713,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_07806180",
+      "din": "07806180",
+      "canonical_name": "Hisashi Takeuchi",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_07899346",
       "din": "07899346",
       "canonical_name": "Debadatta Chand",
@@ -3541,6 +3737,13 @@
       "director_key": "DIN_07945702",
       "din": "07945702",
       "canonical_name": "Anant Mukesh Ambani",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_07961388",
+      "din": "07961388",
+      "canonical_name": "Kazunari Yamaguchi",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3617,7 +3820,7 @@
     {
       "director_key": "DIN_08485334",
       "din": "08485334",
-      "canonical_name": "Veerayya Chowdary Kosaraju",
+      "canonical_name": "Kosaraju V. Chowdary",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3625,6 +3828,13 @@
       "director_key": "DIN_08497296",
       "din": "08497296",
       "canonical_name": "Mohanasankar Sivaprakasam",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_08525943",
+      "din": "08525943",
+      "canonical_name": "Dr. Barenya Senapati",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3660,6 +3870,13 @@
       "director_key": "DIN_08586766",
       "din": "08586766",
       "canonical_name": "Tharayil Madhava Das",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_08619076",
+      "din": "08619076",
+      "canonical_name": "Kenichiro Toyofuku",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3776,6 +3993,20 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_09252235",
+      "din": "09252235",
+      "canonical_name": "Pankaj Kumar",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_09259913",
+      "din": "09259913",
+      "canonical_name": "Kanika Agnihotri",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_09281201",
       "din": "09281201",
       "canonical_name": "Mariam Pallavi Baldev",
@@ -3807,6 +4038,13 @@
       "director_key": "DIN_09390579",
       "din": "09390579",
       "canonical_name": "Nagaraj Ijari",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_09396501",
+      "din": "09396501",
+      "canonical_name": "Manish Pareek",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3895,6 +4133,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_09746472",
+      "din": "09746472",
+      "canonical_name": "Praveen Mal Khanooja",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_09777114",
       "din": "09777114",
       "canonical_name": "Jennifer Mary Bush",
@@ -3905,6 +4150,13 @@
       "director_key": "DIN_10040521",
       "din": "10040521",
       "canonical_name": "Rajesh Kumar Dubey",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_10087103",
+      "din": "10087103",
+      "canonical_name": "Sabyasachi Bandyopadhyay",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3928,6 +4180,20 @@
       "canonical_name": "Claudio Albrecht",
       "aliases": [],
       "identity_status": "verified_din_in_primary_source"
+    },
+    {
+      "director_key": "DIN_10139350",
+      "din": "10139350",
+      "canonical_name": "Manish Patil",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_10143854",
+      "din": "10143854",
+      "canonical_name": "Vivek C. Tongaonkar",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_10174317",
@@ -4014,11 +4280,39 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_10776165",
+      "din": "10776165",
+      "canonical_name": "Dr. Rajalakshmi Menon",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_10777112",
+      "din": "10777112",
+      "canonical_name": "Arunangshu Sarkar",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_10807781",
+      "din": "10807781",
+      "canonical_name": "Ravi K",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_10808853",
       "din": "10808853",
       "canonical_name": "Bhaskaran N",
       "aliases": [],
       "identity_status": "verified_din_in_primary_source"
+    },
+    {
+      "director_key": "DIN_10892368",
+      "din": "10892368",
+      "canonical_name": "Vikram Saxena",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_10908528",
@@ -4224,6 +4518,14 @@
       "company_key": "NSE:INDHOTEL"
     },
     {
+      "director_key": "PROV_0c0e39b63b2d1906df36",
+      "din": null,
+      "canonical_name": "Om Prakash Sinha",
+      "aliases": [],
+      "identity_status": "company_scoped_provisional_no_din",
+      "company_key": "NSE:ONGC"
+    },
+    {
       "director_key": "PROV_0c497b60c24b712d8fad",
       "din": null,
       "canonical_name": "Manoj Bhat",
@@ -4318,6 +4620,14 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:HDFCAMC"
+    },
+    {
+      "director_key": "PROV_129d81f9a47ce3b67eb3",
+      "din": null,
+      "canonical_name": "CA Rakesh Bhawsar",
+      "aliases": [],
+      "identity_status": "company_scoped_provisional_no_din",
+      "company_key": "NSE:HAL"
     },
     {
       "director_key": "PROV_12c7a2ffa54953c05570",
@@ -4504,6 +4814,14 @@
       "company_key": "NSE:HCLTECH"
     },
     {
+      "director_key": "PROV_1fcbe0056d3b8deb1514",
+      "din": null,
+      "canonical_name": "Ajay Kumar Shrivastava",
+      "aliases": [],
+      "identity_status": "company_scoped_provisional_no_din",
+      "company_key": "NSE:HAL"
+    },
+    {
       "director_key": "PROV_20b7f777d5709ac06c1a",
       "din": null,
       "canonical_name": "Meleveetil Damodaran",
@@ -4574,6 +4892,14 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:LODHA"
+    },
+    {
+      "director_key": "PROV_266464e5342af87fcc1c",
+      "din": null,
+      "canonical_name": "M. G. Balasubrahmanya",
+      "aliases": [],
+      "identity_status": "company_scoped_provisional_no_din",
+      "company_key": "NSE:HAL"
     },
     {
       "director_key": "PROV_27886e8ad9d77c3c983c",
@@ -5160,6 +5486,14 @@
       "company_key": "NSE:JSWSTEEL"
     },
     {
+      "director_key": "PROV_52f215a9cff0d71e08d4",
+      "din": null,
+      "canonical_name": "Thangarajan Subash Chandra Bose",
+      "aliases": [],
+      "identity_status": "company_scoped_provisional_no_din",
+      "company_key": "NSE:RECLTD"
+    },
+    {
       "director_key": "PROV_541057b4ddf058704879",
       "din": null,
       "canonical_name": "Uday Shankar",
@@ -5470,6 +5804,14 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:PNB"
+    },
+    {
+      "director_key": "PROV_6445c1787185bd85de0a",
+      "din": null,
+      "canonical_name": "Dr. K. Gayatri Devi",
+      "aliases": [],
+      "identity_status": "company_scoped_provisional_no_din",
+      "company_key": "NSE:RECLTD"
     },
     {
       "director_key": "PROV_646c49117d2dc3267bb3",
@@ -7392,6 +7734,14 @@
       "company_key": "NSE:ULTRACEMCO"
     },
     {
+      "director_key": "PROV_a88bacca8938e12f760d",
+      "din": null,
+      "canonical_name": "Manisha Chandra",
+      "aliases": [],
+      "identity_status": "company_scoped_provisional_no_din",
+      "company_key": "NSE:HAL"
+    },
+    {
       "director_key": "PROV_a8e849897d49c1326367",
       "din": null,
       "canonical_name": "Ameera Shah",
@@ -7934,6 +8284,14 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:ULTRACEMCO"
+    },
+    {
+      "director_key": "PROV_d19107b2809dc2e5464e",
+      "din": null,
+      "canonical_name": "Rajesh Kumar Agrawal",
+      "aliases": [],
+      "identity_status": "company_scoped_provisional_no_din",
+      "company_key": "NSE:RECLTD"
     },
     {
       "director_key": "PROV_d1bf00726411da530223",
@@ -13665,6 +14023,111 @@
       "verification_status": "verified_at_primary_source_period"
     },
     {
+      "company_key": "NSE:HAL",
+      "director_key": "DIN_08525943",
+      "raw_designation": "Director (Finance) and Chief Financial Officer",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HAL",
+      "director_key": "DIN_10776165",
+      "raw_designation": "Non-Executive Government Nominee Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HAL",
+      "director_key": "DIN_10807781",
+      "raw_designation": "Chairman and Managing Director; additional charge Director (Operations)",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HAL",
+      "director_key": "PROV_129d81f9a47ce3b67eb3",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HAL",
+      "director_key": "PROV_1fcbe0056d3b8deb1514",
+      "raw_designation": "Director (Engineering and R&D)",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HAL",
+      "director_key": "PROV_266464e5342af87fcc1c",
+      "raw_designation": "Director (Human Resources)",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HAL",
+      "director_key": "PROV_a88bacca8938e12f760d",
+      "raw_designation": "Non-Executive Government Nominee Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
       "company_key": "NSE:HCLTECH",
       "director_key": "PROV_0dc5ddf8638c14a9dbc0",
       "raw_designation": "Non-Executive Independent Director",
@@ -15960,6 +16423,126 @@
       "verification_status": "verified_at_primary_source_period"
     },
     {
+      "company_key": "NSE:JINDALSTEL",
+      "director_key": "DIN_00001523",
+      "raw_designation": "Promoter Director; Non-Executive Chairman",
+      "appointment_status": "current",
+      "appointment_date": "1998-05-09",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:JINDALSTEL",
+      "director_key": "DIN_00145529",
+      "raw_designation": "Independent Director",
+      "appointment_status": "former",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": "2025-06-12",
+      "cessation_date_reason": null,
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:JINDALSTEL",
+      "director_key": "DIN_00171650",
+      "raw_designation": "Whole-time Director",
+      "appointment_status": "current",
+      "appointment_date": "2023-03-28",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:JINDALSTEL",
+      "director_key": "DIN_00602863",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2021-07-29",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:JINDALSTEL",
+      "director_key": "DIN_01059459",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2022-09-20",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:JINDALSTEL",
+      "director_key": "DIN_05169883",
+      "raw_designation": "Independent Director",
+      "appointment_status": "former",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": "2025-07-29",
+      "cessation_date_reason": null,
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:JINDALSTEL",
+      "director_key": "DIN_09259913",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2021-07-29",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:JINDALSTEL",
+      "director_key": "DIN_10087103",
+      "raw_designation": "Whole-time Director",
+      "appointment_status": "current",
+      "appointment_date": "2023-03-28",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
       "company_key": "NSE:JIOFIN",
       "director_key": "PROV_2ecdb843a3223c32da8d",
       "raw_designation": "Non-Executive Director",
@@ -17130,6 +17713,171 @@
       "verification_status": "verified_at_primary_source_period"
     },
     {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_00007620",
+      "raw_designation": "Non-Executive Non-Independent Chairperson",
+      "appointment_status": "current",
+      "appointment_date": "2003-07-07",
+      "appointment_date_reason": null,
+      "reappointment_date": "2003-07-07",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_00034051",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2020-05-14",
+      "appointment_date_reason": null,
+      "reappointment_date": "2020-05-14",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_00049067",
+      "raw_designation": "Non-Executive Non-Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2012-04-28",
+      "appointment_date_reason": null,
+      "reappointment_date": "2012-08-28",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_00114636",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2019-08-28",
+      "appointment_date_reason": null,
+      "reappointment_date": "2024-08-28",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_00207746",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2024-08-28",
+      "appointment_date_reason": null,
+      "reappointment_date": "2024-08-28",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_02262755",
+      "raw_designation": "Non-Executive Non-Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2008-07-21",
+      "appointment_date_reason": null,
+      "reappointment_date": "2022-10-01",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_05195656",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2024-08-28",
+      "appointment_date_reason": null,
+      "reappointment_date": "2024-08-28",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_06709846",
+      "raw_designation": "Non-Executive Non-Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2013-10-28",
+      "appointment_date_reason": null,
+      "reappointment_date": "2015-09-04",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_07806180",
+      "raw_designation": "Executive Director; Managing Director and CEO",
+      "appointment_status": "current",
+      "appointment_date": "2019-07-27",
+      "appointment_date_reason": null,
+      "reappointment_date": "2022-04-01",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_07961388",
+      "raw_designation": "Executive Director",
+      "appointment_status": "current",
+      "appointment_date": "2024-01-02",
+      "appointment_date_reason": null,
+      "reappointment_date": "2024-02-01",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "director_key": "DIN_08619076",
+      "raw_designation": "Executive Director",
+      "appointment_status": "current",
+      "appointment_date": "2019-12-05",
+      "appointment_date_reason": null,
+      "reappointment_date": "2022-12-05",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
       "company_key": "NSE:MAXHEALTH",
       "director_key": "PROV_0164515f383d9b11d955",
       "raw_designation": "Lead Independent Director",
@@ -17985,6 +18733,171 @@
       "verification_status": "verified_at_primary_source_period"
     },
     {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_00431182",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2025-03-28",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_06646894",
+      "raw_designation": "Chairman and Chief Executive Officer",
+      "appointment_status": "current",
+      "appointment_date": "2022-12-07",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_06853063",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": "2025-03-28",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_09252235",
+      "raw_designation": "Director (Production)",
+      "appointment_status": "current",
+      "appointment_date": "2021-09-04",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_09396501",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": "2025-03-28",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_09746472",
+      "raw_designation": "Government Nominee Director",
+      "appointment_status": "current",
+      "appointment_date": "2022-09-23",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_10139350",
+      "raw_designation": "Director (Human Resources)",
+      "appointment_status": "current",
+      "appointment_date": "2023-05-05",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_10143854",
+      "raw_designation": "Director (Finance) and Chief Financial Officer",
+      "appointment_status": "current",
+      "appointment_date": "2024-07-02",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_10777112",
+      "raw_designation": "Director (Strategy and Corporate Affairs)",
+      "appointment_status": "current",
+      "appointment_date": "2024-09-15",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "DIN_10892368",
+      "raw_designation": "Director (Technology and Field Services)",
+      "appointment_status": "current",
+      "appointment_date": "2025-03-06",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "director_key": "PROV_0c0e39b63b2d1906df36",
+      "raw_designation": "Director (Exploration)",
+      "appointment_status": "current",
+      "appointment_date": "2025-07-14",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_ONGC_AR_2025",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
       "company_key": "NSE:PFC",
       "director_key": "DIN_03523954",
       "raw_designation": "Executive Director",
@@ -18611,6 +19524,111 @@
       "cessation_date": null,
       "cessation_date_reason": "not_applicable_current_at_source_period",
       "source_id": "SRC_BOARD_POWERGRID_AGM_TRANSCRIPT",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "director_key": "DIN_00442146",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "director_key": "DIN_06817799",
+      "raw_designation": "Chairman and Managing Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "director_key": "DIN_06941428",
+      "raw_designation": "Director (Finance) and Chief Financial Officer",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "director_key": "DIN_08364288",
+      "raw_designation": "Government Nominee Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "director_key": "PROV_52f215a9cff0d71e08d4",
+      "raw_designation": "Director (Projects)",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "director_key": "PROV_6445c1787185bd85de0a",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "director_key": "PROV_d19107b2809dc2e5464e",
+      "raw_designation": "PFC Nominee Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
       "evidence_locator": "Board composition table",
       "verification_status": "verified_at_primary_source_period"
     },
@@ -20801,6 +21819,246 @@
       "cessation_date": null,
       "cessation_date_reason": "not_applicable_current_at_source_period",
       "source_id": "SRC_BOARD_TITAN_20241231",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "director_key": "DIN_00121863",
+      "raw_designation": "Non-Executive Director and Chairman",
+      "appointment_status": "current",
+      "appointment_date": "2025-09-26",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMCV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "director_key": "DIN_00230865",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMCV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "director_key": "DIN_02173566",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMCV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "director_key": "DIN_02762983",
+      "raw_designation": "Non-Executive Director",
+      "appointment_status": "current",
+      "appointment_date": "2025-07-29",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMCV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "director_key": "DIN_03119361",
+      "raw_designation": "Managing Director and Chief Executive Officer",
+      "appointment_status": "current",
+      "appointment_date": "2025-07-29",
+      "appointment_date_reason": null,
+      "reappointment_date": "2025-10-01",
+      "reappointment_date_reason": null,
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMCV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "director_key": "DIN_05288076",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMCV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "director_key": "DIN_07427375",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMCV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "director_key": "DIN_08485334",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMCV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "director_key": "DIN_00033808",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMPV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "director_key": "DIN_00121863",
+      "raw_designation": "Non-Executive Director and Chairman",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMPV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "director_key": "DIN_00230865",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMPV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "director_key": "DIN_02173566",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMPV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "director_key": "DIN_02609263",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2023-05-15",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMPV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "director_key": "DIN_02762983",
+      "raw_designation": "Non-Executive Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMPV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "director_key": "DIN_02885630",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": "2025-10-01",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMPV_AR_2026",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "director_key": "DIN_07593905",
+      "raw_designation": "Managing Director and Chief Executive Officer",
+      "appointment_status": "current",
+      "appointment_date": "2025-10-01",
+      "appointment_date_reason": null,
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_TMPV_AR_2026",
       "evidence_locator": "Board composition table",
       "verification_status": "verified_at_primary_source_period"
     },
@@ -23073,6 +24331,21 @@
       "staleness_reason": null
     },
     {
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "company_key": "NSE:HAL",
+      "canonical_url": "https://hal-india.co.in/leadership",
+      "source_type": "issuer_board_page",
+      "reporting_period": "Current issuer leadership page retrieved 2026-08-09",
+      "period_end_date": "2026-08-09",
+      "retrieved_at": "2026-08-09",
+      "verified_at": "2026-08-09",
+      "document_sha256": null,
+      "evidence_locator": "Leadership page, Board of Directors section",
+      "review_status": "primary_verified_current",
+      "is_fallback": false,
+      "staleness_reason": null
+    },
+    {
       "source_id": "SRC_ISSUER_ABB_BOARD_20250217",
       "company_key": "NSE:ABB",
       "canonical_url": "https://new.abb.com/docs/librariesprovider19/default-document-library/board-comittees_from-feb-17-2025-onwards.pdf",
@@ -23431,6 +24704,36 @@
       "review_status": "primary_verified",
       "is_fallback": true,
       "staleness_reason": "FY2024-25 roster predates the preferred quarter ended 30 June 2026."
+    },
+    {
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "company_key": "NSE:JINDALSTEL",
+      "canonical_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/b945c787-ab25-48e3-b56f-28d4a39a2927.pdf",
+      "source_type": "official_exchange_annual_report",
+      "reporting_period": "FY 2024-25, adjusted for disclosed cessations through 2025-07-29",
+      "period_end_date": "2025-07-29",
+      "retrieved_at": "2026-08-09",
+      "verified_at": "2026-08-09",
+      "document_sha256": "d320ff29d4f2418de914c6e13b9a5d683a1ec1f2bac2b5b563763e302e82b48f",
+      "evidence_locator": "Corporate Governance Report, Board composition table, printed pages 95-96",
+      "review_status": "primary_verified_fallback",
+      "is_fallback": true,
+      "staleness_reason": "No unambiguous complete board roster nearer the 2026-08-09 snapshot was available in the reviewed primary sources."
+    },
+    {
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "company_key": "NSE:MARUTI",
+      "canonical_url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_GOVERNANCE_88366_30042025110715_iXBRL_WEB.html",
+      "source_type": "official_exchange_integrated_governance_xbrl",
+      "reporting_period": "Quarter ended 2025-03-31",
+      "period_end_date": "2025-03-31",
+      "retrieved_at": "2026-08-09",
+      "verified_at": "2026-08-09",
+      "document_sha256": null,
+      "evidence_locator": "Annexure I, Composition of Board of Directors",
+      "review_status": "primary_verified_fallback",
+      "is_fallback": true,
+      "staleness_reason": "A complete preferred-quarter filing nearer 2026-06-30 was not available in the reviewed official records."
     },
     {
       "source_id": "SRC_NIFTY100_20260808_ABB",
@@ -25066,6 +26369,66 @@
       "review_status": "primary_verified",
       "is_fallback": true,
       "staleness_reason": "Latest located official filing predates preferred quarter ended 2026-06-30."
+    },
+    {
+      "source_id": "SRC_ONGC_AR_2025",
+      "company_key": "NSE:ONGC",
+      "canonical_url": "https://www.ongcindia.com/documents/77751/2660534/ar2024-25.pdf/04196cd3-81f6-e831-c7e8-40d9e40eb4a8",
+      "source_type": "issuer_annual_report",
+      "reporting_period": "FY 2024-25 with disclosed appointments through 2025-07-14",
+      "period_end_date": "2025-07-14",
+      "retrieved_at": "2026-08-09",
+      "verified_at": "2026-08-09",
+      "document_sha256": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+      "evidence_locator": "Board of Directors profiles, printed pages 16-22",
+      "review_status": "primary_verified_fallback",
+      "is_fallback": true,
+      "staleness_reason": "No unambiguous complete 2026 board roster was available in the reviewed issuer source."
+    },
+    {
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
+      "company_key": "NSE:RECLTD",
+      "canonical_url": "https://recindia.nic.in/our-leadership",
+      "source_type": "issuer_board_page",
+      "reporting_period": "Current issuer leadership page, updated 2026-07-17",
+      "period_end_date": "2026-07-17",
+      "retrieved_at": "2026-08-09",
+      "verified_at": "2026-08-09",
+      "document_sha256": null,
+      "evidence_locator": "Our Leadership, Board of Directors",
+      "review_status": "primary_verified_current",
+      "is_fallback": false,
+      "staleness_reason": null
+    },
+    {
+      "source_id": "SRC_TMCV_AR_2026",
+      "company_key": "NSE:TMCV",
+      "canonical_url": "https://cv.tatamotors.com/assets/cv/files/AnnualReportFY26.pdf",
+      "source_type": "issuer_annual_report",
+      "reporting_period": "FY 2025-26",
+      "period_end_date": "2026-03-31",
+      "retrieved_at": "2026-08-09",
+      "verified_at": "2026-08-09",
+      "document_sha256": "c80cadfc0f64442a9feadc3fcb3ce9d1cfe4d177fafd47229d16ff4e306db592",
+      "evidence_locator": "Board of Directors, printed pages 16-17",
+      "review_status": "primary_verified_current",
+      "is_fallback": false,
+      "staleness_reason": null
+    },
+    {
+      "source_id": "SRC_TMPV_AR_2026",
+      "company_key": "NSE:TMPV",
+      "canonical_url": "https://nsearchives.nseindia.com/annual_reports/AR_29395_TMPV_2025_2026_A_21445169_15062026215933.pdf",
+      "source_type": "official_exchange_annual_report",
+      "reporting_period": "FY 2025-26",
+      "period_end_date": "2026-03-31",
+      "retrieved_at": "2026-08-09",
+      "verified_at": "2026-08-09",
+      "document_sha256": "88bf67991efaa3f1e5330c67fffde7c2232465f5c7af1478098babbea2af9778",
+      "evidence_locator": "Board of Directors, printed pages 14-15",
+      "review_status": "primary_verified_current",
+      "is_fallback": false,
+      "staleness_reason": null
     }
   ],
   "unresolved_candidates": [
@@ -26058,79 +27421,7 @@
       "source_id": "SRC_BOARD_ICICIBANK_20250331",
       "reason": "Mentioned by the reporting issuer but not independently verified against the candidate company's primary filing; excluded from appointments and graph edges.",
       "status": "requires_primary_source_verification"
-    },
-    {
-      "company_key": "NSE:HAL",
-      "coverage_status": "research_pending",
-      "reason": "Official leadership page located but roster content was not machine-readable enough to verify every row in this pass.",
-      "candidate_url": "https://hal-india.co.in/leadership"
-    },
-    {
-      "company_key": "NSE:ONGC",
-      "coverage_status": "research_pending",
-      "reason": "Official exchange disclosures verify recent functional-director appointments, but a complete current issuer board roster was not accessible; partial appointments were not published as a roster.",
-      "candidate_url": "https://ongcindia.com"
-    },
-    {
-      "company_key": "NSE:JINDALSTEL",
-      "coverage_status": "research_pending",
-      "reason": "The issuer's current committee page verifies several directors but does not expose a complete board roster; no rows were inferred from committee membership alone.",
-      "candidate_url": "https://www.jindalsteel.in/board-and-committee-constitution"
-    },
-    {
-      "company_key": "NSE:MARUTI",
-      "coverage_status": "research_pending",
-      "reason": "Official reports index located; current governance attachment was not extracted in this pass.",
-      "candidate_url": "https://www.marutisuzuki.com/corporate/investors/company-reports"
-    },
-    {
-      "company_key": "NSE:RECLTD",
-      "reason": "No complete governance roster located in indexed primary sources during this pass."
-    },
-    {
-      "company_key": "NSE:TMCV",
-      "reason": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass."
-    },
-    {
-      "company_key": "NSE:TMPV",
-      "reason": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass."
     }
   ],
-  "exceptions": [
-    {
-      "company_key": "NSE:HAL",
-      "exception_type": "research_pending",
-      "note": "Official leadership page located but roster content was not machine-readable enough to verify every row in this pass."
-    },
-    {
-      "company_key": "NSE:JINDALSTEL",
-      "exception_type": "research_pending",
-      "note": "The issuer's current committee page verifies several directors but does not expose a complete board roster; no rows were inferred from committee membership alone."
-    },
-    {
-      "company_key": "NSE:MARUTI",
-      "exception_type": "research_pending",
-      "note": "Official reports index located; current governance attachment was not extracted in this pass."
-    },
-    {
-      "company_key": "NSE:ONGC",
-      "exception_type": "research_pending",
-      "note": "Official exchange disclosures verify recent functional-director appointments, but a complete current issuer board roster was not accessible; partial appointments were not published as a roster."
-    },
-    {
-      "company_key": "NSE:RECLTD",
-      "exception_type": "research_pending",
-      "note": "No complete governance roster located in indexed primary sources during this pass."
-    },
-    {
-      "company_key": "NSE:TMCV",
-      "exception_type": "research_pending",
-      "note": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass."
-    },
-    {
-      "company_key": "NSE:TMPV",
-      "exception_type": "research_pending",
-      "note": "Post-demerger symbol/entity; no complete governance roster located in indexed primary sources during this pass."
-    }
-  ]
+  "exceptions": []
 }

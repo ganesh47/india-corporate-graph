@@ -1,0 +1,168 @@
+{
+  "snapshot_date": "2026-08-09",
+  "batch": "completion: final seven NIFTY 100 rosters",
+  "schema_note": "Compact reviewed roster tuples are [name, DIN or null, raw designation, appointment date or null, reappointment date or null, cessation date or null]. Missing DINs remain company-scoped provisional identities and are never merged by name.",
+  "companies": [
+    {
+      "company_key": "NSE:HAL",
+      "coverage_status": "reviewed_current",
+      "source_id": "SRC_HAL_LEADERSHIP_20260809",
+      "source_url": "https://hal-india.co.in/leadership",
+      "source_type": "issuer_board_page",
+      "reporting_period": "Current issuer leadership page retrieved 2026-08-09",
+      "period_end_date": "2026-08-09",
+      "evidence_locator": "Leadership page, Board of Directors section",
+      "coverage_note": "Complete current board roster reviewed on the issuer leadership page.",
+      "roster": [
+        ["Ravi K", "10807781", "Chairman and Managing Director; additional charge Director (Operations)"],
+        ["Dr. Barenya Senapati", "08525943", "Director (Finance) and Chief Financial Officer"],
+        ["M. G. Balasubrahmanya", null, "Director (Human Resources)"],
+        ["Ajay Kumar Shrivastava", null, "Director (Engineering and R&D)"],
+        ["Dr. Rajalakshmi Menon", "10776165", "Non-Executive Government Nominee Director"],
+        ["Manisha Chandra", null, "Non-Executive Government Nominee Director"],
+        ["CA Rakesh Bhawsar", null, "Independent Director"]
+      ]
+    },
+    {
+      "company_key": "NSE:JINDALSTEL",
+      "coverage_status": "reviewed_fallback",
+      "source_id": "SRC_JINDALSTEL_AR_2025",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/b945c787-ab25-48e3-b56f-28d4a39a2927.pdf",
+      "source_type": "official_exchange_annual_report",
+      "reporting_period": "FY 2024-25, adjusted for disclosed cessations through 2025-07-29",
+      "period_end_date": "2025-07-29",
+      "document_sha256": "d320ff29d4f2418de914c6e13b9a5d683a1ec1f2bac2b5b563763e302e82b48f",
+      "evidence_locator": "Corporate Governance Report, Board composition table, printed pages 95-96",
+      "coverage_note": "Complete primary-source roster at FY2024-25 year-end, adjusted only for two cessations explicitly disclosed by the same report; published as fallback.",
+      "staleness_reason": "No unambiguous complete board roster nearer the 2026-08-09 snapshot was available in the reviewed primary sources.",
+      "roster": [
+        ["Naveen Jindal", "00001523", "Promoter Director; Non-Executive Chairman", "1998-05-09"],
+        ["Shivani Wazir Pasrich", "00602863", "Independent Director", "2021-07-29"],
+        ["Kanika Agnihotri", "09259913", "Independent Director", "2021-07-29"],
+        ["Rohit Kumar", "01059459", "Independent Director", "2022-09-20"],
+        ["Damodar Mittal", "00171650", "Whole-time Director", "2023-03-28"],
+        ["Sabyasachi Bandyopadhyay", "10087103", "Whole-time Director", "2023-03-28"]
+      ],
+      "former_current_period": [
+        ["Bhaskar Chatterjee", "05169883", "Independent Director", null, null, "2025-07-29"],
+        ["Sunjay Kapur", "00145529", "Independent Director", null, null, "2025-06-12"]
+      ]
+    },
+    {
+      "company_key": "NSE:MARUTI",
+      "coverage_status": "reviewed_fallback",
+      "source_id": "SRC_MARUTI_NSE_GOV_20250331",
+      "source_url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_GOVERNANCE_88366_30042025110715_iXBRL_WEB.html",
+      "source_type": "official_exchange_integrated_governance_xbrl",
+      "reporting_period": "Quarter ended 2025-03-31",
+      "period_end_date": "2025-03-31",
+      "evidence_locator": "Annexure I, Composition of Board of Directors",
+      "coverage_note": "Complete official Integrated Filing-Governance roster published as fallback.",
+      "staleness_reason": "A complete preferred-quarter filing nearer 2026-06-30 was not available in the reviewed official records.",
+      "roster": [
+        ["Ravindra Chandra Bhargava", "00007620", "Non-Executive Non-Independent Chairperson", "2003-07-07", "2003-07-07"],
+        ["Hisashi Takeuchi", "07806180", "Executive Director; Managing Director and CEO", "2019-07-27", "2022-04-01"],
+        ["Kazunari Yamaguchi", "07961388", "Executive Director", "2024-01-02", "2024-02-01"],
+        ["Kenichiro Toyofuku", "08619076", "Executive Director", "2019-12-05", "2022-12-05"],
+        ["Toshihiro Suzuki", "06709846", "Non-Executive Non-Independent Director", "2013-10-28", "2015-09-04"],
+        ["Kinji Saito", "00049067", "Non-Executive Non-Independent Director", "2012-04-28", "2012-08-28"],
+        ["Kenichi Ayukawa", "02262755", "Non-Executive Non-Independent Director", "2008-07-21", "2022-10-01"],
+        ["Lira Goswami", "00114636", "Independent Director", "2019-08-28", "2024-08-28"],
+        ["Maheswar Sahu", "00034051", "Independent Director", "2020-05-14", "2020-05-14"],
+        ["Anjali Bansal", "00207746", "Independent Director", "2024-08-28", "2024-08-28"],
+        ["Ireena Vittal", "05195656", "Independent Director", "2024-08-28", "2024-08-28"]
+      ]
+    },
+    {
+      "company_key": "NSE:ONGC",
+      "coverage_status": "reviewed_fallback",
+      "source_id": "SRC_ONGC_AR_2025",
+      "source_url": "https://www.ongcindia.com/documents/77751/2660534/ar2024-25.pdf/04196cd3-81f6-e831-c7e8-40d9e40eb4a8",
+      "source_type": "issuer_annual_report",
+      "reporting_period": "FY 2024-25 with disclosed appointments through 2025-07-14",
+      "period_end_date": "2025-07-14",
+      "document_sha256": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+      "evidence_locator": "Board of Directors profiles, printed pages 16-22",
+      "coverage_note": "Complete issuer annual-report board roster incorporating post-year appointments disclosed in the same report; published as fallback.",
+      "staleness_reason": "No unambiguous complete 2026 board roster was available in the reviewed issuer source.",
+      "roster": [
+        ["Arun Kumar Singh", "06646894", "Chairman and Chief Executive Officer", "2022-12-07"],
+        ["Pankaj Kumar", "09252235", "Director (Production)", "2021-09-04"],
+        ["Manish Patil", "10139350", "Director (Human Resources)", "2023-05-05"],
+        ["Vivek C. Tongaonkar", "10143854", "Director (Finance) and Chief Financial Officer", "2024-07-02"],
+        ["Arunangshu Sarkar", "10777112", "Director (Strategy and Corporate Affairs)", "2024-09-15"],
+        ["Vikram Saxena", "10892368", "Director (Technology and Field Services)", "2025-03-06"],
+        ["Om Prakash Sinha", null, "Director (Exploration)", "2025-07-14"],
+        ["Praveen Mal Khanooja", "09746472", "Government Nominee Director", "2022-09-23"],
+        ["Bhagchand Agarwal", "00431182", "Independent Director", "2025-03-28"],
+        ["Manish Pareek", "09396501", "Independent Director", null, "2025-03-28"],
+        ["Reena Jaitly", "06853063", "Independent Director", null, "2025-03-28"]
+      ]
+    },
+    {
+      "company_key": "NSE:RECLTD",
+      "coverage_status": "reviewed_current",
+      "source_id": "SRC_RECLTD_LEADERSHIP_20260809",
+      "source_url": "https://recindia.nic.in/our-leadership",
+      "source_type": "issuer_board_page",
+      "reporting_period": "Current issuer leadership page, updated 2026-07-17",
+      "period_end_date": "2026-07-17",
+      "evidence_locator": "Our Leadership, Board of Directors",
+      "coverage_note": "Complete current board roster reviewed on the issuer leadership page.",
+      "roster": [
+        ["Jitendra Srivastava", "06817799", "Chairman and Managing Director"],
+        ["Thangarajan Subash Chandra Bose", null, "Director (Projects)"],
+        ["Rajesh Kumar", "06941428", "Director (Finance) and Chief Financial Officer"],
+        ["Shashank Misra", "08364288", "Government Nominee Director"],
+        ["Rajesh Kumar Agrawal", null, "PFC Nominee Director"],
+        ["Dr. Anil Kumar Gupta", "00442146", "Independent Director"],
+        ["Dr. K. Gayatri Devi", null, "Independent Director"]
+      ]
+    },
+    {
+      "company_key": "NSE:TMCV",
+      "coverage_status": "reviewed_current",
+      "source_id": "SRC_TMCV_AR_2026",
+      "source_url": "https://cv.tatamotors.com/assets/cv/files/AnnualReportFY26.pdf",
+      "source_type": "issuer_annual_report",
+      "reporting_period": "FY 2025-26",
+      "period_end_date": "2026-03-31",
+      "document_sha256": "c80cadfc0f64442a9feadc3fcb3ce9d1cfe4d177fafd47229d16ff4e306db592",
+      "evidence_locator": "Board of Directors, printed pages 16-17",
+      "coverage_note": "Complete FY2025-26 board roster for the post-demerger commercial-vehicles legal entity.",
+      "roster": [
+        ["N. Chandrasekaran", "00121863", "Non-Executive Director and Chairman", "2025-09-26"],
+        ["Varsha Purandare", "05288076", "Independent Director"],
+        ["Kosaraju V. Chowdary", "08485334", "Independent Director"],
+        ["Al-Noor Ramji", "00230865", "Independent Director"],
+        ["Guenter Butschek", "07427375", "Independent Director"],
+        ["P. B. Balaji", "02762983", "Non-Executive Director", "2025-07-29"],
+        ["Bharat Puri", "02173566", "Independent Director"],
+        ["Girish Wagh", "03119361", "Managing Director and Chief Executive Officer", "2025-07-29", "2025-10-01"]
+      ]
+    },
+    {
+      "company_key": "NSE:TMPV",
+      "coverage_status": "reviewed_current",
+      "source_id": "SRC_TMPV_AR_2026",
+      "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_29395_TMPV_2025_2026_A_21445169_15062026215933.pdf",
+      "source_type": "official_exchange_annual_report",
+      "reporting_period": "FY 2025-26",
+      "period_end_date": "2026-03-31",
+      "document_sha256": "88bf67991efaa3f1e5330c67fffde7c2232465f5c7af1478098babbea2af9778",
+      "evidence_locator": "Board of Directors, printed pages 14-15",
+      "coverage_note": "Complete FY2025-26 board roster for the post-demerger passenger-vehicles legal entity.",
+      "roster": [
+        ["N. Chandrasekaran", "00121863", "Non-Executive Director and Chairman"],
+        ["Vedika Bhandarkar", "00033808", "Independent Director"],
+        ["Al-Noor Ramji", "00230865", "Independent Director"],
+        ["Usha Sangwan", "02609263", "Independent Director", "2023-05-15"],
+        ["Bharat Puri", "02173566", "Independent Director"],
+        ["Sudha Krishnan", "02885630", "Independent Director", "2025-10-01"],
+        ["P. B. Balaji", "02762983", "Non-Executive Director"],
+        ["Shailesh Chandra", "07593905", "Managing Director and Chief Executive Officer", "2025-10-01"]
+      ]
+    }
+  ],
+  "unresolved": []
+}

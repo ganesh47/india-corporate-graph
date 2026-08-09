@@ -78,19 +78,31 @@ def _normalize_fragment(fragment: dict[str, Any]) -> dict[str, Any]:
     if "companies" in fragment:  # Compact batch-B format.
         for company in fragment["companies"]:
             key, source_id = company["company_key"], company["source_id"]
+            is_fallback = company["coverage_status"] == "reviewed_fallback"
             normalized["company_keys"].append(key)
             normalized["company_universe_updates"].append({
                 "company_key": key, "coverage_status": company["coverage_status"],
-                "coverage_note": "Complete primary-source board roster published; preferred-quarter filing was not available, so this is labeled fallback.",
+                "coverage_note": company.get("coverage_note") or (
+                    "Complete primary-source board roster published; preferred-quarter filing was not available, so this is labeled fallback."
+                    if is_fallback else
+                    "Complete primary-source board roster published from a current issuer source."
+                ),
                 "source_id": source_id,
             })
             normalized["director_sources"].append({
                 "source_id": source_id, "company_key": key, "canonical_url": company["source_url"],
                 "source_type": company["source_type"], "reporting_period": company["reporting_period"],
-                "period_end_date": None, "retrieved_at": fragment["snapshot_date"], "verified_at": fragment["snapshot_date"],
-                "document_sha256": None, "evidence_locator": company["evidence_locator"],
-                "review_status": "primary_verified_fallback", "is_fallback": True,
-                "staleness_reason": "Preferred quarter ended 2026-06-30 was not available in the reviewed source.",
+                "period_end_date": company.get("period_end_date"),
+                "retrieved_at": company.get("retrieved_at", fragment["snapshot_date"]),
+                "verified_at": company.get("verified_at", fragment["snapshot_date"]),
+                "document_sha256": company.get("document_sha256"),
+                "evidence_locator": company["evidence_locator"],
+                "review_status": company.get("review_status") or ("primary_verified_fallback" if is_fallback else "primary_verified_current"),
+                "is_fallback": is_fallback,
+                "staleness_reason": company.get("staleness_reason") or (
+                    "Preferred quarter ended 2026-06-30 was not available in the reviewed source."
+                    if is_fallback else None
+                ),
             })
             for row in company.get("roster", []):
                 director, appointment = _appointment(key, source_id, row)
