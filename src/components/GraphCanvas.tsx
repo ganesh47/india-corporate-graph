@@ -60,7 +60,7 @@ const EDGE_COLORS: Record<string, string> = {
   insider_trade: '#fb923c',
 }
 
-const PALETTE = [
+export const PALETTE = [
   '#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
   '#0ea5e9', '#f97316', '#14b8a6', '#ec4899', '#84cc16',
   '#a78bfa', '#34d399', '#fbbf24', '#f87171', '#60a5fa',
@@ -107,7 +107,7 @@ function computeNodeVal(n: GraphNode, metric: GraphMetric | undefined, sizeBy: S
   return Math.max(2, Math.sqrt(frac) * 26)
 }
 
-function logoUrl(node: GraphNode): string | null {
+export function logoUrl(node: GraphNode): string | null {
   const ticker = node.node_id.replace(/\.NS$/, '')
   if (!LOGO_TICKERS.has(ticker)) return null
   return `${import.meta.env.BASE_URL}logos/${ticker}.png`
