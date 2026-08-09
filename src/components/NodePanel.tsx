@@ -89,6 +89,7 @@ export function NodePanel({ node, metric, edges, allNodes, onClose }: NodePanelP
                   <span className={`w-2 h-2 rounded-full shrink-0 ${
                     e.edge_type === 'subsidiary' ? 'bg-amber-400'
                     : e.edge_type === 'same_auditor' ? 'bg-teal-400'
+                    : e.edge_type === 'board_member' ? 'bg-indigo-400'
                     : 'bg-violet-400'
                   }`} />
                   <span className="text-slate-600 truncate">{other?.name ?? otherId}</span>

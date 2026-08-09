@@ -21,8 +21,8 @@ const TOOLS = [
   },
   {
     to: '/board-interlocks',
-    title: 'Board Interlocks (pending)',
-    desc: 'Temporarily removed — real board membership data requires MCA/BSE filings unreachable from this build environment. See the page for details.',
+    title: 'Board Interlocks',
+    desc: 'A verified, if partial, real dataset of directors and their disclosed other-directorships, sourced from each company’s own Corporate Governance Report.',
     color: 'violet',
     icon: '⛏',
   },
@@ -182,9 +182,9 @@ export function Home() {
       <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-xs text-emerald-900">
         <strong>Real data:</strong> Company financials, employee counts, and promoter/insider holding % come from
         Yahoo Finance. Bank advances and NPA ratios come from each bank's own FY2025 results. Subsidiary structure
-        and disclosed audit firm assignments come from public filings. Board membership data was removed rather
-        than kept as a placeholder — it was previously randomly generated, which misrepresented real board
-        composition; see the Board Interlocks page for what real sources would replace it.
+        and disclosed audit firm assignments come from public filings. Board membership was manually rebuilt from
+        each company's own SEBI-mandated Corporate Governance Report — verified but partial (a curated subset of
+        companies, not an exhaustive scan of all 83); see the Board Interlocks page for sources and coverage.
       </div>
     </div>
   )

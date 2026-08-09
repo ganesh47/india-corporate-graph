@@ -1,0 +1,84 @@
+{
+  "TATAPOWER.NS": {
+    "source_url": "https://www.tatapower.com/investor-resource-centre-corporate-governance-pdfs/corporate-governance-report/corporate-governance-report-2024-2025.pdf",
+    "as_of": "FY2024-25 (as on March 31, 2025)",
+    "directors": [
+      {"name": "N. Chandrasekaran", "din": "00121863", "category": "NINED(C)", "other_directorships": ["Tata Consultancy Services Limited", "Tata Steel Limited", "Tata Motors Limited", "The Indian Hotels Company Limited", "Tata Consumer Products Limited", "Tata Chemicals Limited"]},
+      {"name": "Anjali Bansal", "din": "00207746", "category": "ID", "other_directorships": ["Piramal Enterprises Limited", "Nestle India Limited", "Maruti Suzuki India Limited"]},
+      {"name": "Vibha Padalkar", "din": "01682810", "category": "ID", "other_directorships": ["HDFC Life Insurance Company Limited (MD & CEO)"]},
+      {"name": "Sanjay V. Bhandarkar", "din": "01260274", "category": "ID", "other_directorships": ["HDFC Asset Management Company Limited", "Chemplast Sanmar Limited", "Tata Projects Limited", "Tata Consultancy Services Limited"]},
+      {"name": "Saurabh Agrawal", "din": "02144558", "category": "NINED", "other_directorships": ["Tata Steel Limited", "Voltas Limited", "Tata AIG General Insurance Company Limited", "Tata Capital Limited", "Tata Power Renewable Energy Limited"]},
+      {"name": "Ashok Sinha", "din": "00070477", "category": "ID", "other_directorships": ["J.K. Cement Limited", "Navin Fluorine International Limited", "Tata Communications Limited"]},
+      {"name": "Rajiv Mehrishi", "din": "00208189", "category": "ID", "other_directorships": ["Piramal Enterprises Limited", "Dabur India Limited", "Tata Power Renewable Energy Limited", "Jio Financial Services Limited"]},
+      {"name": "Tarun Bajaj", "din": "02026219", "category": "ID", "other_directorships": ["Tech Mahindra Limited", "Hindustan Unilever Limited", "Bajaj Finance Limited"]},
+      {"name": "Praveer Sinha", "din": "01785164", "category": "Executive, CEO & MD", "other_directorships": ["Tata Power Renewable Energy Limited", "Tata Projects Limited", "Tata Realty and Infrastructure Limited"]}
+    ]
+  },
+  "ADANIENT.NS": {
+    "source_url": "https://connect.adani.com/annual_report/2025/ael/pdf/corporate-governance-space.pdf",
+    "as_of": "FY2024-25 (as on March 31, 2025)",
+    "directors": [
+      {"name": "Gautam S. Adani", "din": "00006273", "category": "Executive Promoter", "other_directorships": ["Adani Ports and Special Economic Zone Limited", "Adani Energy Solutions Limited", "Adani Total Gas Limited", "Adani Power Limited", "Adani Green Energy Limited", "Ambuja Cements Limited"]},
+      {"name": "Rajesh S. Adani", "din": "00006322", "category": "Executive Promoter", "other_directorships": ["Adani Ports and Special Economic Zone Limited", "Adani Energy Solutions Limited", "Adani Power Limited", "Adani Green Energy Limited"]},
+      {"name": "Pranav V. Adani", "din": "00008457", "category": "Executive", "other_directorships": ["Adani Total Gas Limited"]},
+      {"name": "Vinay Prakash", "din": "03634648", "category": "Executive", "other_directorships": ["ACC Limited"]},
+      {"name": "Hemant Nerurkar", "din": "00265887", "category": "Independent", "other_directorships": []},
+      {"name": "Vijaylaxmi Joshi", "din": "00032055", "category": "Independent", "other_directorships": ["GHCL Limited", "HDFC Securities Limited"]},
+      {"name": "Omkar Goswami", "din": "00004258", "category": "Independent", "other_directorships": []},
+      {"name": "V. Subramanian", "din": "00357727", "category": "Independent", "other_directorships": []}
+    ]
+  },
+  "GRASIM.NS": {
+    "source_url": "https://www.grasim.com/fy24-integrated-annual-report/pdf/report-on-corporate-governance.pdf",
+    "as_of": "FY2023-24 (as on March 31, 2024)",
+    "directors": [
+      {"name": "Kumar Mangalam Birla", "din": "00012813", "category": "Chairman, NINED", "other_directorships": ["Aditya Birla Capital Limited", "Aditya Birla Fashion and Retail Limited", "Century Textiles and Industries Limited", "Hindalco Industries Limited", "UltraTech Cement Limited", "Vodafone Idea Limited"]},
+      {"name": "Rajashree Birla", "din": "00022995", "category": "NINED", "other_directorships": ["Century Enka Limited", "Century Textiles and Industries Limited", "Hindalco Industries Limited", "Pilani Investment and Industries Corporation Limited", "UltraTech Cement Limited"]},
+      {"name": "Ananyashree Birla", "din": "06625036", "category": "NINED", "other_directorships": ["Aditya Birla Fashion and Retail Limited"]},
+      {"name": "Aryaman Vikram Birla", "din": "08456879", "category": "NINED", "other_directorships": ["Aditya Birla Fashion and Retail Limited"]},
+      {"name": "Anita Ramachandran", "din": "00118188", "category": "Independent", "other_directorships": ["Blue Star Limited", "FSN E-Commerce Ventures Limited", "Happiest Minds Technologies Limited", "Metropolis Healthcare Limited", "Ujjivan Small Finance Bank Limited"]},
+      {"name": "N Mohan Raj", "din": "00181969", "category": "Independent", "other_directorships": []},
+      {"name": "Yazdi Piroj Dandiwala", "din": "01055000", "category": "Independent", "other_directorships": ["Century Textiles and Industries Limited", "Hindalco Industries Limited", "Pilani Investment and Industries Corporation Limited", "Rashi Peripherals Limited"]},
+      {"name": "Thomas M Connelly Jr", "din": "03083495", "category": "Independent", "other_directorships": []},
+      {"name": "V Chandrasekaran", "din": "03126243", "category": "Independent", "other_directorships": ["CARE Ratings Limited", "Tata Investment Corporation Limited"]},
+      {"name": "Adesh Kumar Gupta", "din": "00020403", "category": "Independent", "other_directorships": ["CARE Ratings Limited", "India Pesticides Limited", "Krsnaa Diagnostics Limited", "Vinati Organics Limited"]},
+      {"name": "Cyril Shroff", "din": "00018979", "category": "Independent", "other_directorships": []},
+      {"name": "Raj Kumar", "din": "06627311", "category": "NINED", "other_directorships": ["IDBI Bank Limited"]}
+    ]
+  },
+  "RELIANCE.NS": {
+    "source_url": "https://www.ril.com/ar2024-25/pdf/Corporate-Governance.pdf",
+    "as_of": "FY2024-25 (as on March 31, 2025)",
+    "directors": [
+      {"name": "Mukesh D. Ambani", "din": "00001695", "category": "Promoter Director (Chairman & MD)", "other_directorships": []},
+      {"name": "Raminder Singh Gujral", "din": "07175393", "category": "Independent", "other_directorships": ["Adani Green Energy Limited"]},
+      {"name": "Dr. Shumeet Banerji", "din": "02787784", "category": "Independent", "other_directorships": []},
+      {"name": "Arundhati Bhattacharya", "din": "02011213", "category": "Independent", "other_directorships": []},
+      {"name": "His Excellency Yasir Othman H. Al Rumayyan", "din": "09245977", "category": "Independent", "other_directorships": []},
+      {"name": "K. V. Chowdary", "din": "08485334", "category": "Independent", "other_directorships": ["CCL Products (India) Limited", "Divi's Laboratories Limited", "Tata Motors Limited", "Anant Raj Limited"]},
+      {"name": "K. V. Kamath", "din": "00043501", "category": "Independent", "other_directorships": ["Jio Financial Services Limited"]},
+      {"name": "Haigreve Khaitan", "din": "00005290", "category": "Independent", "other_directorships": ["Grasim Industries Limited", "Tech Mahindra Limited", "Dalmia Bharat Limited", "JSW Steel Limited"]},
+      {"name": "Isha M. Ambani", "din": "06984175", "category": "Promoter Director (Non-Executive)", "other_directorships": ["Jio Financial Services Limited"]},
+      {"name": "Akash M. Ambani", "din": "06984194", "category": "Promoter Director (Non-Executive)", "other_directorships": []},
+      {"name": "Anant M. Ambani", "din": "07945702", "category": "Promoter Director (Non-Executive)", "other_directorships": []},
+      {"name": "Nikhil R. Meswani", "din": "00001620", "category": "Executive", "other_directorships": []},
+      {"name": "Hital R. Meswani", "din": "00001623", "category": "Executive", "other_directorships": []},
+      {"name": "P.M.S. Prasad", "din": "00012144", "category": "Executive", "other_directorships": ["Network18 Media & Investments Limited"]}
+    ]
+  },
+  "ICICIBANK.NS": {
+    "source_url": "https://www.icici.bank.in/ms/aboutus/annual-reports/2024-25/html/board-report.html",
+    "as_of": "FY2024-25 (as on March 31, 2025)",
+    "directors": [
+      {"name": "Pradeep Kumar Sinha", "din": "00145126", "category": "Independent", "other_directorships": ["Glenmark Pharmaceuticals Limited"]},
+      {"name": "Neelam Dhawan", "din": "00871445", "category": "Independent", "other_directorships": ["Hindustan Unilever Limited", "Tech Mahindra Limited"]},
+      {"name": "Radhakrishnan Nair", "din": "07225354", "category": "Independent", "other_directorships": ["ICICI Prudential Life Insurance Company Limited", "ICICI Securities Primary Dealership Limited", "Geojit Financial Services Limited", "Inditrade Capital Limited"]},
+      {"name": "B. Sriram", "din": "02993708", "category": "Independent", "other_directorships": ["Nippon Life India Asset Management Limited", "TVS Motor Company Limited", "TVS Supply Chain Solutions Limited"]},
+      {"name": "S. Madhavan", "din": "06451889", "category": "Independent", "other_directorships": ["Sterlite Technologies Limited", "Procter & Gamble Health Limited", "Eicher Motors Limited", "Welspun Enterprises Limited"]},
+      {"name": "Vibha Paul Rishi", "din": "05180796", "category": "Independent", "other_directorships": ["ICICI Prudential Life Insurance Company Limited", "Piramal Pharma Limited"]},
+      {"name": "Rohit Bhasin", "din": "02478962", "category": "Independent", "other_directorships": ["Yatra Online Limited", "Star Health and Allied Insurance Company Limited", "Dr Lal PathLabs Limited"]},
+      {"name": "Sandeep Batra", "din": "03620913", "category": "Executive", "other_directorships": ["ICICI Lombard General Insurance Company Limited", "ICICI Prudential Life Insurance Company Limited"]},
+      {"name": "Rakesh Jha", "din": "00042075", "category": "Executive", "other_directorships": ["ICICI Home Finance Company Limited", "ICICI Lombard General Insurance Company Limited"]}
+    ]
+  }
+}

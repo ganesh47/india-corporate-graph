@@ -1,12 +1,13 @@
 import type { FilterState } from '../types'
 
 const EDGE_TYPES = [
+  { value: 'board_member', label: 'Board Member', color: 'bg-indigo-400' },
   { value: 'subsidiary', label: 'Subsidiary', color: 'bg-amber-400' },
   { value: 'promoter_holding', label: 'Promoter', color: 'bg-violet-400' },
   { value: 'same_auditor', label: 'Auditor', color: 'bg-teal-400' },
 ]
 
-const NODE_TYPES = ['company', 'bank', 'promoter_group', 'audit_firm']
+const NODE_TYPES = ['company', 'bank', 'director', 'promoter_group', 'audit_firm']
 
 interface EdgeFilterBarProps {
   filters: FilterState

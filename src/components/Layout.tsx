@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 const NAV = [
   { to: '/', label: 'Home' },
   { to: '/network', label: 'Network Explorer' },
-  { to: '/board-interlocks', label: 'Board Interlocks (pending)' },
+  { to: '/board-interlocks', label: 'Board Interlocks' },
   { to: '/financial-flows', label: 'Financial Flows' },
   { to: '/groups', label: 'Group Lens' },
   { to: '/centrality', label: 'Centrality' },
@@ -69,12 +69,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </a>
         ; bank advances/NPA figures from each bank's own FY2025 results; company logos from
         each company's own site; subsidiary structure and disclosed audit firm assignments
-        from public filings. Board membership data removed pending real-source integration
-        (see{' '}
+        from public filings. Board membership: a verified but partial set of directors and
+        directorships manually sourced from each company's own SEBI-mandated Corporate
+        Governance Report (see{' '}
         <a href="https://github.com/ganesh47/india-corporate-graph" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-300 underline">
           GitHub
         </a>
-        ) — not fabricated. ·{' '}
+        {' '}for per-director sources) — not fabricated. ·{' '}
         <a
           href="https://ganesh47.github.io/blog/"
           target="_blank"

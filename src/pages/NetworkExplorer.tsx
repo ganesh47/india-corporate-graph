@@ -6,12 +6,12 @@ import { EdgeFilterBar } from '../components/EdgeFilterBar'
 import type { GraphNode, GraphEdge, GraphMetric, FilterState } from '../types'
 
 const DEFAULT_FILTERS: FilterState = {
-  edgeTypes: ['subsidiary', 'promoter_holding'],
+  edgeTypes: ['board_member', 'subsidiary', 'promoter_holding'],
   yearMin: 2021,
   yearMax: 2025,
   sectors: [],
   groupNames: [],
-  nodeTypes: ['company', 'bank', 'promoter_group'],
+  nodeTypes: ['company', 'bank', 'director', 'promoter_group'],
 }
 
 const AUDIT_FILTERS: FilterState = {

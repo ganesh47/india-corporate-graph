@@ -123,6 +123,7 @@ export function PathFinder() {
   }
 
   const EDGE_COLOR: Record<string, string> = {
+    board_member: 'text-indigo-600',
     subsidiary: 'text-amber-600',
     promoter_holding: 'text-violet-600',
     same_auditor: 'text-teal-600',
@@ -133,7 +134,7 @@ export function PathFinder() {
       <h1 className="text-xl font-bold text-slate-800">Path Finder</h1>
       <p className="text-sm text-slate-600">
         Find the shortest connection between any two entities in the Indian corporate network,
-        via real subsidiary structures, promoter holdings, and shared audit firms.
+        via real subsidiary structures, promoter holdings, shared audit firms, and shared directors.
       </p>
 
       <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
