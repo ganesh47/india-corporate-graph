@@ -13,26 +13,24 @@ Builds the graph entirely from real, sourced data:
                                      edges. Requires internet access.
   5. generate_bank_aggregates.py  — hardcoded real FY2025 bank advances/NPA
                                      figures (see file for per-bank sources)
-  6. generate_communities.py + generate_metrics.py — recomputed on the
+  6. publish_directors.py        — deterministic reviewed director datasets,
+                                     board graph rows, and board-only metrics
+  7. generate_communities.py + generate_metrics.py — recomputed on the
                                      resulting real edge set
 
-Board membership and bank-to-specific-company lending amounts are NOT
-generated here — the real sources (MCA/BSE filings; bank counterparty
-disclosures) are either unreachable from typical build environments or
-don't exist in public structured form. See fetch_mca_directors.py and
-fetch_sebi_shp.py for the (locally-run-only) real board/shareholding
-fetchers; pass --with-shp / --with-board to merge their output if you've
-run them yourself against a residential IP.
+Board membership is published from checked-in, manually reviewed research;
+this orchestrator never scrapes exchange sites. Bank-to-specific-company
+lending amounts remain unavailable in public structured form.
 
 Usage:
     python generate_graph.py
     python generate_graph.py --with-shp     # merge live_data/promoter_holdings.parquet if present
-    python generate_graph.py --with-board   # merge live_data/board_edges.parquet if present
 """
 import argparse
 import os
 import sys
 import logging
+from pathlib import Path
 
 log = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -59,9 +57,6 @@ def main():
     parser.add_argument("--with-shp", action="store_true",
                         help="Merge real SHP parquet (live_data/promoter_holdings.parquet) if present, "
                              "overriding the Yahoo-Finance-derived promoter edges with per-category SEBI data")
-    parser.add_argument("--with-board", action="store_true",
-                        help="Merge real board membership parquet (live_data/board_edges.parquet) if present "
-                             "— see fetch_mca_directors.py / fetch_sebi_shp.py for how to produce it")
     args = parser.parse_args()
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -79,11 +74,11 @@ def main():
     print("India Corporate Graph — Real Data Pipeline")
     print("=" * 60)
 
-    print("\n[1/6] Generating nodes (real tickers/sectors/groups) and subsidiary edges…")
+    print("\n[1/7] Generating nodes (real tickers/sectors/groups) and subsidiary edges…")
     nodes_df = generate_nodes(OUTPUT_DIR)
     edges_df = generate_edges(nodes_df, OUTPUT_DIR)
 
-    print("\n[2/6] Adding real, disclosed audit firm assignments…")
+    print("\n[2/7] Adding real, disclosed audit firm assignments…")
     audit_nodes_df, audit_edges_df = build_audit_data(nodes_df, year=2025)
     base_cols = list(nodes_df.columns)
     audit_slim = pd.DataFrame([
@@ -95,7 +90,7 @@ def main():
     edges_df.to_parquet(f"{OUTPUT_DIR}/edges.parquet", index=False)
     print(f"  Audit firms: {len(audit_nodes_df)} | same_auditor edges: {len(audit_edges_df)}")
 
-    print("\n[3/6] Fetching live fundamentals + real promoter holdings from Yahoo Finance…")
+    print("\n[3/7] Fetching live fundamentals + real promoter holdings from Yahoo Finance…")
     fetch_real_fundamentals()  # updates nodes.parquet market cap, writes fundamentals.parquet + promoter edges
 
     shp_parquet = os.path.join(LIVE_DATA_DIR, "promoter_holdings.parquet")
@@ -114,39 +109,20 @@ def main():
     elif args.with_shp:
         print(f"  --with-shp passed but {shp_parquet} not found — keeping Yahoo Finance promoter edges")
 
-    board_parquet = os.path.join(LIVE_DATA_DIR, "board_edges.parquet")
-    if args.with_board and os.path.exists(board_parquet):
-        print(f"\n  Merging real board membership data from {board_parquet}…")
-        nodes_df = pd.read_parquet(f"{OUTPUT_DIR}/nodes.parquet")
-        edges_df = pd.read_parquet(f"{OUTPUT_DIR}/edges.parquet")
-        board_df = pd.read_parquet(board_parquet)
-        node_ids = set(nodes_df["node_id"])
-        director_ids = set(board_df["source_id"]) - node_ids
-        if director_ids:
-            director_rows = pd.DataFrame([
-                {"node_id": d, "node_type": "director", "name": d, "sector": "",
-                 "market_cap_cr": 0.0, "exchange": "", "listing_status": "person",
-                 "group_name": "", "description": "Real director, from MCA/BSE filings"}
-                for d in director_ids
-            ])
-            nodes_df = pd.concat([nodes_df, director_rows], ignore_index=True)
-            nodes_df.to_parquet(f"{OUTPUT_DIR}/nodes.parquet", index=False)
-        edges_df = pd.concat([edges_df, board_df], ignore_index=True)
-        edges_df.to_parquet(f"{OUTPUT_DIR}/edges.parquet", index=False)
-        print(f"  Added {len(board_df)} real board_member edges — re-enable Board Interlocks in the app manually")
-    elif args.with_board:
-        print(f"  --with-board passed but {board_parquet} not found")
-
-    print("\n[4/6] Writing real bank FY2025 advances/NPA aggregates…")
+    print("\n[4/7] Writing real bank FY2025 advances/NPA aggregates…")
     generate_bank_aggregates(OUTPUT_DIR)
 
-    print("\n[5/6] Recomputing communities and graph metrics on the real edge set…")
+    print("\n[5/7] Publishing reviewed director data and deriving board graph rows…")
+    from publish_directors import DEFAULT_INPUT, publish as publish_directors
+    publish_directors(output_dir=Path(OUTPUT_DIR), require_complete=DEFAULT_INPUT.exists())
+
+    print("\n[6/7] Recomputing communities and graph metrics on the real edge set…")
     nodes_df = pd.read_parquet(f"{OUTPUT_DIR}/nodes.parquet")
     edges_df = pd.read_parquet(f"{OUTPUT_DIR}/edges.parquet")
     node_comm = generate_communities(nodes_df, edges_df, OUTPUT_DIR)
     generate_metrics(nodes_df, edges_df, node_comm, OUTPUT_DIR)
 
-    print("\n[6/6] Run fetch_logos.py separately to refresh logos from logo_domains.json.")
+    print("\n[7/7] Run fetch_logos.py separately to refresh logos from logo_domains.json.")
 
     print("\n" + "=" * 60)
     print("Pipeline complete. Parquets written to:", OUTPUT_DIR)

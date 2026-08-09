@@ -69,13 +69,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </a>
         ; bank advances/NPA figures from each bank's own FY2025 results; company logos from
         each company's own site; subsidiary structure and disclosed audit firm assignments
-        from public filings. Board membership: a verified but partial set of directors and
-        directorships manually sourced from each company's own SEBI-mandated Corporate
-        Governance Report (see{' '}
+        from public filings. The directors database pins the official 9 Aug 2026 NIFTY 100
+        universe and publishes only evidence-backed appointments; stale sources and missing
+        current rosters remain explicit coverage exceptions (see{' '}
         <a href="https://github.com/ganesh47/india-corporate-graph" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-300 underline">
           GitHub
         </a>
-        {' '}for per-director sources) — not fabricated. ·{' '}
+        {' '}for the reviewed source manifest) — no inferred appointments. ·{' '}
         <a
           href="https://ganesh47.github.io/blog/"
           target="_blank"

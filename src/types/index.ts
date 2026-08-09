@@ -1,6 +1,6 @@
 export interface GraphNode {
   node_id: string
-  node_type: 'company' | 'director' | 'bank' | 'promoter_group' | 'fund' | 'audit_firm'
+  node_type: 'company' | 'external_company' | 'director' | 'bank' | 'promoter_group' | 'fund' | 'audit_firm'
   name: string
   sector: string
   market_cap_cr: number
@@ -12,6 +12,87 @@ export interface GraphNode {
   revenue_cr?: number
   book_value_cr?: number
   total_debt_cr?: number
+}
+
+export interface CompanyUniverseRow {
+  company_key: string
+  cin: string
+  nse_symbol: string
+  bse_code: string
+  isin: string
+  legal_name: string
+  display_name: string
+  aliases_json: string
+  node_id: string
+  in_nifty100: boolean
+  is_external: boolean
+  snapshot_date: string
+  coverage_status: string
+  coverage_note: string
+  source_id: string
+}
+
+export interface DirectorRecord {
+  director_key: string
+  din: string
+  canonical_name: string
+  aliases_json: string
+  identity_status: string
+  is_provisional: boolean
+  snapshot_date: string
+}
+
+export interface BoardAppointment {
+  appointment_key: string
+  company_key: string
+  director_key: string
+  raw_designation: string
+  is_executive: boolean
+  is_independent: boolean
+  is_promoter: boolean
+  is_chairperson: boolean
+  appointment_status: string
+  appointment_date: string | null
+  appointment_date_reason: string | null
+  reappointment_date: string | null
+  reappointment_date_reason: string | null
+  cessation_date: string | null
+  cessation_date_reason: string | null
+  snapshot_date: string
+  source_id: string
+  evidence_locator: string
+  verification_status: string
+}
+
+export interface BoardCommitteeMembership {
+  committee_membership_key: string
+  company_key: string
+  director_key: string
+  committee_name: string
+  committee_role: string
+  appointment_date: string | null
+  appointment_date_reason: string | null
+  cessation_date: string | null
+  cessation_date_reason: string | null
+  source_id: string
+  evidence_locator: string
+  verification_status: string
+}
+
+export interface DirectorSource {
+  source_id: string
+  company_key: string
+  canonical_url: string
+  reporting_period: string
+  retrieved_at: string
+  verified_at: string
+  source_type: string
+  period_end_date: string
+  evidence_locator: string
+  document_sha256: string
+  review_status: string
+  is_fallback: boolean
+  staleness_reason: string
 }
 
 export interface GraphEdge {

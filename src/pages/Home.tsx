@@ -9,6 +9,9 @@ interface NetStats {
   community_count: number
   promoter_group_count: number
   company_count: number
+  director_count: number
+  covered_board_count: number
+  nifty_company_count: number
 }
 
 const TOOLS = [
@@ -22,7 +25,7 @@ const TOOLS = [
   {
     to: '/board-interlocks',
     title: 'Board Interlocks',
-    desc: 'A verified, if partial, real dataset of directors and their disclosed other-directorships, sourced from each company’s own Corporate Governance Report.',
+    desc: 'Search the reviewed NIFTY 100 director snapshot, inspect company rosters and evidence, and trace shared-board relationships.',
     color: 'violet',
     icon: '⛏',
   },
@@ -98,12 +101,34 @@ export function Home() {
             ['communities.parquet'],
           ),
         ])
+        let director_count = 0
+        let covered_board_count = 0
+        let nifty_company_count = 0
+        try {
+          const [directors, coverage] = await Promise.all([
+            query<{ count: number }>(`SELECT COUNT(*) AS count FROM parquet_scan('directors.parquet')`, ['directors.parquet']),
+            query<{ total: number; complete: number }>(
+              `SELECT COUNT(*) FILTER (WHERE in_nifty100) AS total,
+                      COUNT(*) FILTER (WHERE in_nifty100 AND lower(coverage_status) = 'reviewed_complete') AS complete
+               FROM parquet_scan('company_universe.parquet')`,
+              ['company_universe.parquet'],
+            ),
+          ])
+          director_count = Number(directors[0]?.count ?? 0)
+          covered_board_count = Number(coverage[0]?.complete ?? 0)
+          nifty_company_count = Number(coverage[0]?.total ?? 0)
+        } catch {
+          // The graph remains usable with the legacy board datasets.
+        }
         setStats({
           node_count: Number(nc[0]?.node_count ?? 0),
           promoter_group_count: Number(nc[0]?.promoter_group_count ?? 0),
-          company_count: Number(nc[0]?.company_count ?? 0),
+          company_count: nifty_company_count || Number(nc[0]?.company_count ?? 0),
           edge_count: Number(ec[0]?.edge_count ?? 0),
           community_count: Number(cc[0]?.community_count ?? 0),
+          director_count,
+          covered_board_count,
+          nifty_company_count,
         })
       } catch {
         // stats are non-critical; page still loads
@@ -151,10 +176,18 @@ export function Home() {
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <StatsCard label="Total Entities" value={stats.node_count} color="indigo" />
-          <StatsCard label="Companies & Banks" value={stats.company_count} color="emerald" />
+          <StatsCard label="NIFTY 100 Companies" value={stats.company_count} color="emerald" />
           <StatsCard label="Promoter Groups" value={stats.promoter_group_count} color="violet" />
           <StatsCard label="Relationships" value={stats.edge_count} color="amber" />
           <StatsCard label="Communities" value={stats.community_count} sub="Louvain-detected" color="rose" />
+        </div>
+      )}
+
+      {stats && stats.director_count > 0 && (
+        <div className="rounded-lg border border-violet-200 bg-violet-50 p-4 text-sm text-violet-900">
+          The directors database currently contains <strong>{stats.director_count.toLocaleString('en-IN')} directors</strong>{' '}
+          with <strong>{stats.covered_board_count}/{stats.nifty_company_count || 100} complete reviewed NIFTY 100 boards</strong>. Open Board Interlocks to
+          search by name or DIN and inspect the primary evidence behind each appointment.
         </div>
       )}
 
@@ -182,9 +215,9 @@ export function Home() {
       <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-xs text-emerald-900">
         <strong>Real data:</strong> Company financials, employee counts, and promoter/insider holding % come from
         Yahoo Finance. Bank advances and NPA ratios come from each bank's own FY2025 results. Subsidiary structure
-        and disclosed audit firm assignments come from public filings. Board membership was manually rebuilt from
-        each company's own SEBI-mandated Corporate Governance Report — verified but partial (a curated subset of
-        companies, not an exhaustive scan of all 83); see the Board Interlocks page for sources and coverage.
+        and disclosed audit firm assignments come from public filings. Board membership is a reviewed snapshot built
+        from company disclosures and official governance filings; each published appointment carries a source link
+        and review status on the Board Interlocks page.
       </div>
     </div>
   )
