@@ -107,8 +107,8 @@ function computeNodeVal(n: GraphNode, metric: GraphMetric | undefined, sizeBy: S
   return Math.max(2, Math.sqrt(frac) * 26)
 }
 
-export function logoUrl(node: GraphNode): string | null {
-  const ticker = node.node_id.replace(/\.NS$/, '')
+export function logoUrl(nodeId: string): string | null {
+  const ticker = nodeId.replace(/\.NS$/, '')
   if (!LOGO_TICKERS.has(ticker)) return null
   return `${import.meta.env.BASE_URL}logos/${ticker}.png`
 }
@@ -208,7 +208,7 @@ export function GraphCanvas({
   useEffect(() => {
     let cancelled = false
     for (const n of nodes) {
-      const url = logoUrl(n)
+      const url = logoUrl(n.node_id)
       if (!url || requestedLogoUrls.current.has(url)) continue
       requestedLogoUrls.current.add(url)
       loaderRef.current.load(url, texture => {
@@ -282,11 +282,11 @@ export function GraphCanvas({
           nodeOpacity={0.95}
           nodeResolution={10}
           nodeThreeObjectExtend={n => {
-            const url = logoUrl(n)
+            const url = logoUrl(n.node_id)
             return !(url && logoTextures.has(url))
           }}
           nodeThreeObject={n => {
-            const url = logoUrl(n)
+            const url = logoUrl(n.node_id)
             const texture = url ? logoTextures.get(url) : undefined
             const isSelected = n.id === selectedNodeId
             const val = computeNodeVal(n, metrics[n.id], sizeBy, maxSizeValue)

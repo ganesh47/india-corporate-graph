@@ -155,7 +155,7 @@ export function BoardInterlocks() {
         },
       })),
       ...shownCompanies.map((c, i) => {
-        const logo = logoUrl(c)
+        const logo = logoUrl(c.node_id)
         const isHighlighted = highlightCompanyIds.has(c.node_id)
         return {
           id: c.node_id,
