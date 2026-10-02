@@ -3,7 +3,7 @@ export interface GraphNode {
   node_type: 'company' | 'external_company' | 'director' | 'bank' | 'promoter_group' | 'fund' | 'audit_firm'
   name: string
   sector: string
-  market_cap_cr: number
+  market_cap_cr: number | null
   exchange: string
   listing_status: string
   group_name: string
@@ -13,6 +13,9 @@ export interface GraphNode {
   revenue_cr?: number
   book_value_cr?: number
   total_debt_cr?: number
+  metadata_json?: string
+  classification_metadata_json?: string
+  din?: string
 }
 
 export interface CompanyUniverseRow {
@@ -115,6 +118,40 @@ export interface GraphMetric {
   pagerank: number
   clustering_coefficient: number
   community_id: number
+}
+
+export interface BoardMetric {
+  node_id: string
+  board_degree: number
+  board_betweenness_centrality: number
+}
+
+export interface DisplayMetric {
+  node_id: string
+  scope: 'board' | 'combined'
+  degree: number
+  betweenness_centrality: number
+  pagerank?: number
+  clustering_coefficient?: number
+  community_id?: number
+}
+
+export interface EvidenceSource extends DirectorSource {
+  publication_date?: string | null
+  observed_as_of?: string | null
+  archive_status?: string
+  archive_path?: string | null
+}
+
+export interface OwnershipSummary {
+  ownership_summary_key: string
+  company_node_id: string
+  category: string
+  holding_pct: number
+  observed_as_of: string
+  source_id: string
+  evidence_locator: string
+  verification_status: string
 }
 
 export interface Community {

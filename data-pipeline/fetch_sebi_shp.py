@@ -103,44 +103,8 @@ def shp_to_promoter_edges(
     nodes_df: pd.DataFrame,
     year: int = 2025,
 ) -> pd.DataFrame:
-    """
-    Convert SHP aggregate data into promoter_holding edges.
-    Source: company node_id; target: synthetic promoter_group node.
-    Weight: promoter_pct from latest quarter.
-    """
-    if aggregate_df.empty:
-        return pd.DataFrame()
-
-    latest = (
-        aggregate_df
-        .sort_values("quarter", ascending=False)
-        .drop_duplicates("symbol")
-        .reset_index(drop=True)
-    )
-    node_ids = set(nodes_df["node_id"].tolist())
-    edges = []
-    for _, row in latest.iterrows():
-        sym = row["symbol"]
-        if sym not in node_ids:
-            continue
-        # Promoter group node: use group_name from nodes_df to find or create
-        node_row = nodes_df[nodes_df["node_id"] == sym]
-        group = node_row.iloc[0]["group_name"] if len(node_row) else "Unknown"
-        promoter_node_id = f"PROMO_{group.upper().replace(' ', '_')}"
-        edges.append({
-            "source_id": promoter_node_id,
-            "target_id": sym,
-            "edge_type": "promoter_holding",
-            "weight": row["promoter_pct"],
-            "year": year,
-            "metadata_json": json.dumps({
-                "promoter_pct": row["promoter_pct"],
-                "public_pct": row["public_pct"],
-                "quarter": row["quarter"],
-                "data_source": "NSE_SHP_LIVE",
-            }),
-        })
-    return pd.DataFrame(edges)
+    """Retired: a category aggregate cannot identify an individual owner."""
+    raise RuntimeError("Aggregate SHP cannot create family ownership edges. Stage and review category observations for ownership_summaries.parquet; named shareholders require separate reviewed evidence.")
 
 
 def main():
@@ -153,6 +117,10 @@ def main():
     parser.add_argument("--out", default="./shp_output",
                         help="Output directory for parquets")
     args = parser.parse_args()
+    public = Path(__file__).resolve().parent.parent / "public"
+    destination = Path(args.out).resolve()
+    if destination == public or public in destination.parents:
+        parser.error("Live acquisition must write outside public; review staged inputs before offline publication.")
 
     Path(args.out).mkdir(parents=True, exist_ok=True)
 

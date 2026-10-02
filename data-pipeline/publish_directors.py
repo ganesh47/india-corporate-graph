@@ -47,7 +47,7 @@ SCHEMAS: dict[str, list[str]] = {
         "appointment_status", "appointment_date", "appointment_date_reason",
         "reappointment_date", "reappointment_date_reason", "cessation_date",
         "cessation_date_reason", "snapshot_date", "source_id", "evidence_locator",
-        "verification_status",
+        "verification_status", "role_classification_json",
     ],
     "board_committees": [
         "committee_membership_key", "company_key", "director_key", "committee_name",
@@ -121,14 +121,28 @@ def _date(value: Any) -> str:
 
 
 def normalize_role(raw: str) -> dict[str, bool]:
-    role = _text(raw).lower().replace("–", "-")
+    role = re.sub(r"[‐‑‒–—]", "-", _text(raw).lower())
     non_executive = bool(re.search(r"\bnon[ -]?executive\b|\bnined\b", role))
+    non_independent = bool(re.search(r"\bnon[ -]?independent\b|\bnined\b", role))
     return {
         "is_executive": bool(re.search(r"\bexecutive\b|\bmd\b|managing director|whole[ -]?time", role)) and not non_executive,
-        "is_independent": "independent" in role or bool(re.search(r"\bid\b", role)),
-        "is_promoter": "promoter" in role,
+        "is_independent": ("independent" in role or bool(re.search(r"\bid\b", role))) and not non_independent,
+        "is_promoter": "promoter" in role and not bool(re.search(r"non[ -]?promoter|related to promoter", role)),
         "is_chairperson": bool(re.search(r"chair(man|person|woman)?|\(c\)", role)),
     }
+
+
+def role_classification(raw: str) -> dict[str, str]:
+    """Keep unspecified titles distinguishable from an explicit negative category."""
+    role = re.sub(r"[‐‑‒–—]", "-", _text(raw).lower())
+    flags = normalize_role(raw)
+    negatives = {
+        "is_independent": bool(re.search(r"\bnon[ -]?independent\b|\bnined\b", role)),
+        "is_executive": bool(re.search(r"\bnon[ -]?executive\b|\bnined\b", role)),
+        "is_promoter": bool(re.search(r"\bnon[ -]?promoter\b", role)),
+        "is_chairperson": False,
+    }
+    return {key: "confirmed_positive" if value else "confirmed_negative" if negatives[key] else "not_disclosed" for key, value in flags.items()}
 
 
 def _records(raw: dict[str, Any], key: str) -> list[dict[str, Any]]:
@@ -241,7 +255,7 @@ def canonicalize(bundle: dict[str, Any]) -> dict[str, pd.DataFrame]:
             **item, "director_key": key, "din": "" if provisional else din,
             "canonical_name": _text(item.get("canonical_name") or item.get("name")),
             "aliases_json": _json_list(item.get("aliases", item.get("aliases_json", []))),
-            "identity_status": _text(item.get("identity_status")) or ("provisional" if provisional else "verified_din"),
+            "identity_status": "company_scoped_provisional_no_din" if provisional else (_text(item.get("identity_status")) or "verified_din"),
             "is_provisional": provisional, "snapshot_date": snapshot_date,
         })
 
@@ -251,6 +265,12 @@ def canonicalize(bundle: dict[str, Any]) -> dict[str, pd.DataFrame]:
         director_key = director_alias.get(_text(item.get("director_key")), _text(item.get("director_key")))
         status = _text(item.get("appointment_status")) or "current"
         role = normalize_role(_text(item.get("raw_designation")))
+        classifications = role_classification(_text(item.get("raw_designation")))
+        for flag in role:
+            # An explicit textual negation must win over stale parser booleans.
+            if isinstance(item.get(flag), bool) and classifications[flag] != "confirmed_negative":
+                role[flag] = item[flag]
+                classifications[flag] = "confirmed_positive" if item[flag] else "confirmed_negative"
         appointment_date = _date(item.get("appointment_date"))
         reappointment_date = _date(item.get("reappointment_date"))
         cessation_date = _date(item.get("cessation_date"))
@@ -258,6 +278,7 @@ def canonicalize(bundle: dict[str, Any]) -> dict[str, pd.DataFrame]:
             **item, **role, "company_key": company_key, "director_key": director_key,
             "appointment_key": _text(item.get("appointment_key")) or _stable_key("APPT", company_key, director_key, status, appointment_date, cessation_date),
             "appointment_status": status, "snapshot_date": snapshot_date,
+            "role_classification_json": json.dumps(classifications, sort_keys=True),
             "appointment_date": appointment_date, "reappointment_date": reappointment_date, "cessation_date": cessation_date,
             "appointment_date_reason": _text(item.get("appointment_date_reason")) or ("" if appointment_date else "not_disclosed"),
             "reappointment_date_reason": _text(item.get("reappointment_date_reason")) or ("" if reappointment_date else "not_disclosed"),
@@ -319,6 +340,21 @@ def validation_errors(frames: dict[str, pd.DataFrame], require_complete: bool = 
         if missing_sources: errors.append(f"{label} reference missing sources: {sorted(missing_sources)}")
     bad_urls = sources[~sources.canonical_url.str.match(r"^https://", na=False)]
     if not bad_urls.empty: errors.append("director_sources contains blank or non-HTTPS canonical_url")
+    if (directors.is_provisional & directors.din.notna()).any(): errors.append("provisional director contains a DIN")
+    if (directors.is_provisional & directors.identity_status.str.contains("verified_din", na=False)).any(): errors.append("provisional director claims verified DIN")
+    if ((~directors.is_provisional) & ~directors.din.str.match(r"^\d{8}$", na=False)).any(): errors.append("verified director requires an eight-character DIN")
+    if directors.din.dropna().duplicated().any(): errors.append("director DIN is assigned to multiple identities")
+    source_company = dict(zip(sources.source_id, sources.company_key))
+    for label, frame in (("appointments", appointments), ("committees", committees)):
+        mismatches = frame[frame.apply(lambda row: source_company.get(row.source_id) not in {row.company_key, ""}, axis=1)] if not frame.empty else frame
+        if not mismatches.empty: errors.append(f"{label} source belongs to another company")
+    normalized_roles = appointments.raw_designation.str.replace(r"[‐‑‒–—]", "-", regex=True)
+    non_independent = normalized_roles.str.contains(r"non[ -]?independent|\bnined\b", case=False, regex=True, na=False)
+    if (non_independent & appointments.is_independent).any(): errors.append("non-independent role is marked independent")
+    if (~appointments.appointment_status.isin({"current", "former"})).any(): errors.append("unsupported appointment_status")
+    if ((appointments.appointment_status == "current") & appointments.cessation_date.notna()).any(): errors.append("current appointment has a cessation date")
+    for field in ("appointment_date", "reappointment_date", "cessation_date"):
+        if (appointments[field].fillna("") > appointments.snapshot_date).any(): errors.append(f"{field} is after the pinned snapshot")
     required_appointment_fields = ["company_key", "director_key", "raw_designation", "appointment_status", "source_id", "verification_status"]
     for field in required_appointment_fields:
         if appointments[field].isna().any() or appointments[field].eq("").fillna(False).any():
@@ -357,6 +393,7 @@ def derive_graph(frames: dict[str, pd.DataFrame], output_dir: Path) -> None:
     nodes = nodes[~nodes.node_type.isin(["director", "external_company"])].copy()
     edges = edges[edges.edge_type != "board_member"].copy()
     companies, directors, appointments = frames["company_universe"], frames["directors"], frames["board_appointments"]
+    source_records = frames["director_sources"].set_index("source_id").to_dict("index")
     company_nodes = dict(zip(companies.company_key, companies.node_id))
     existing_ids = set(nodes.node_id)
     # The reviewed crosswalk, not the old seed list, defines the complete snapshot.
@@ -371,7 +408,7 @@ def derive_graph(frames: dict[str, pd.DataFrame], output_dir: Path) -> None:
         row.update({
             "node_id": item.node_id,
             "node_type": "external_company" if item.is_external else "company",
-            "name": item.display_name, "market_cap_cr": 0.0,
+            "name": item.display_name, "market_cap_cr": None,
             "exchange": "NSE" if item.nse_symbol else "",
             "listing_status": "listed_external" if item.is_external else "listed",
             "description": "Verified external listed company; outside NIFTY 100 snapshot" if item.is_external else "NIFTY 100 constituent from reviewed snapshot crosswalk",
@@ -387,11 +424,14 @@ def derive_graph(frames: dict[str, pd.DataFrame], output_dir: Path) -> None:
     board_rows = []
     for _, item in appointments.iterrows():
         target = company_nodes.get(item.company_key, "")
+        source = source_records.get(item.source_id, {})
+        metadata = {k: _text(item[k]) or None for k in ("appointment_key", "raw_designation", "appointment_status", "appointment_date", "cessation_date", "source_id", "evidence_locator", "verification_status")}
+        metadata.update({"snapshot_date": item.snapshot_date, "observed_as_of": _text(source.get("period_end_date")) or None, "is_fallback": _bool(source.get("is_fallback")), "unit": "relationship", "role_classification": json.loads(item.role_classification_json)})
         board_rows.append({
             "edge_id": f"bm_{item.appointment_key}", "source_id": item.director_key,
             "target_id": target, "edge_type": "board_member", "weight": 1.0,
             "year": int(item.snapshot_date[:4]),
-            "metadata_json": json.dumps({k: _text(item[k]) or None for k in ("appointment_key", "raw_designation", "appointment_status", "appointment_date", "cessation_date", "source_id")}, sort_keys=True),
+            "metadata_json": json.dumps(metadata, sort_keys=True),
         })
     if board_rows:
         edges = pd.concat([edges, pd.DataFrame(board_rows, columns=edges.columns)], ignore_index=True)
@@ -412,19 +452,12 @@ def derive_graph(frames: dict[str, pd.DataFrame], output_dir: Path) -> None:
 
 
 def _write_board_metrics(nodes: pd.DataFrame, edges: pd.DataFrame, path: Path) -> None:
-    graph = nx.Graph()
-    board = edges[edges.edge_type == "board_member"].copy()
-    board = board[
-        board.metadata_json.map(
-            lambda value: (json.loads(value).get("appointment_status") or "current") == "current"
-        )
-    ].drop_duplicates(["source_id", "target_id"])
-    graph.add_nodes_from(nodes.node_id)
-    graph.add_edges_from(board[["source_id", "target_id"]].itertuples(index=False, name=None))
+    from graph_utils import topology
+    graph = topology(nodes, edges[edges.edge_type == "board_member"])
     between = nx.betweenness_centrality(graph, normalized=True) if len(graph) else {}
     pd.DataFrame([{
         "node_id": node_id, "board_degree": int(graph.degree(node_id)),
-        "board_betweenness_centrality": float(between.get(node_id, 0.0)),
+        "board_betweenness_centrality": round(float(between.get(node_id, 0.0)), 12),
     } for node_id in sorted(graph.nodes)]).to_parquet(path, index=False)
 
 

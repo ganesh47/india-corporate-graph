@@ -1,0 +1,44 @@
+{
+  "board_membership_not_inferred": true,
+  "capture_kind": "board_only_identity_evidence_extract",
+  "document_sha256": "5d8bd27a8807297a5aab5ee0d5b311082980d41d48db10a008bae373b66c14de",
+  "evidence_locator": "PDFpage110printed154:non-disqualification certificateMay2,2025; manually textandvisually reviewed",
+  "identity_assertions": [
+    {
+      "company_key": "NSE:SOLARINDS",
+      "din": "00713547",
+      "name": "Satyanarayan Nuwal"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "din": "00164388",
+      "name": "Manish Nuwal"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "din": "07104090",
+      "name": "Suresh Menon"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "din": "09256690",
+      "name": "Milind Deshmukh"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "din": "08644877",
+      "name": "Jagdish Belwal"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "din": "10329445",
+      "name": "Rashmi Prasad"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "din": "08773363",
+      "name": "Dinesh Kumar Batra"
+    }
+  ],
+  "source_url": "https://nsearchives.nseindia.com/corporate/SOLARINDS_27062025221237_signedSolarIA.pdf"
+}

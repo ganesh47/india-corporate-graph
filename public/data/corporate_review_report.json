@@ -1,0 +1,1573 @@
+{
+  "accepted_relationship_count": 40,
+  "claim_reviews": [
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_ADANI:ADANIENSOL.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ADANIENSOL.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ADANIENSOL issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 69.94% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adanienergysolutions.com/-/media/project/transmission/investor/documents/credit-investors-presentation/aesl-fy25-credit--result-summary.pdf"
+      ],
+      "subject_node_id": "PROMO_ADANI"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_ADANI:ADANIENT.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ADANIENT.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ADANIENT issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 73.97% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adanienterprises.com/-/media/Project/Enterprises/Investors/Investor-Downloads/Annual-Report/AEL-FY25.pdf"
+      ],
+      "subject_node_id": "PROMO_ADANI"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_ADANI:ADANIGREEN.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ADANIGREEN.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ADANIGREEN issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 62.43% at 2026-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adanigreenenergy.com/-/media/project/greenenergy/investor-downloads/annual-reports/fy26.pdf"
+      ],
+      "subject_node_id": "PROMO_ADANI"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_ADANI:ADANIPORTS.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ADANIPORTS.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ADANIPORTS issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 65.89% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adaniports.com/-/media/Project/Ports/Investor/Investor-Downloads/Annual-Report/FY25.pdf"
+      ],
+      "subject_node_id": "PROMO_ADANI"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_ADANI:ADANIPOWER.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ADANIPOWER.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ADANIPOWER issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 74.96% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adanigreenenergy.com/-/media/Project/GreenEnergy/Investor-Downloads/Adani-Portfolio-Updates/Adani-Portfolio-FY25-Credit-Summary.pdf"
+      ],
+      "subject_node_id": "PROMO_ADANI"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_ADANI:ATGL.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ATGL.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ATGL issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 74.80% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://connect.adani.com/annual_report/2025/atgl/pdf/Statutory%20Reports.pdf"
+      ],
+      "subject_node_id": "PROMO_ADANI"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_ADANI:NDTV.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "NDTV.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "NDTV issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The FY2026 annual report was found, but the reviewed indexed passage concerned a rights issue and did not establish the exact aggregate at 31 March 2026. News reports of later holdings were not substituted for the dated primary filing. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.ndtv.com/convergence/ndtv/corporatepage/images/NDTVAnnualReport2025-26.pdf"
+      ],
+      "subject_node_id": "PROMO_ADANI"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BAJAJ:BAJAJ-AUTO.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "BAJAJ-AUTO.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "BAJAJ-AUTO issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 55.04% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://investors.bajajauto.com/ar25/general-shareholder-information/"
+      ],
+      "subject_node_id": "PROMO_BAJAJ"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BAJAJ:BAJAJFINSV.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "BAJAJFINSV.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "BAJAJFINSV issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 60.64% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q4-fy25-international-investor-Presentationpdf?fmt=pdf&scl=1"
+      ],
+      "subject_node_id": "PROMO_BAJAJ"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BAJAJ:BAJAJHLDNG.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "BAJAJHLDNG.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "BAJAJHLDNG issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official shareholding index lists 31 March 2025, but the exact promoter aggregate was not exposed in the reviewed index. Direct percentages in BHIL investees do not establish the shareholder category aggregate of BHIL. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.bhil.in/investors.html"
+      ],
+      "subject_node_id": "PROMO_BAJAJ"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BAJAJ:BAJFINANCE.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "BAJFINANCE.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "BAJFINANCE issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 54.73% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.bajajfinserv.in/finance-digital-annual-report-fy25/bajaj-finance-ltd-ar-2024-25-assets/pdf/annual-report-fy2025.pdf"
+      ],
+      "subject_node_id": "PROMO_BAJAJ"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BIRLA:ABCAPITAL.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ABCAPITAL.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ABCAPITAL issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 68.85% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adityabirlacapital.com/-/media/ABCL/pdf/Quarterly-compliances/FY-2024-25/150525_Q4-SHP-Final.ashx"
+      ],
+      "subject_node_id": "PROMO_BIRLA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BIRLA:ABFRL.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ABFRL.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ABFRL issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The targeted issuer-domain shareholding search did not expose an adequate dated aggregate filing. The demerger and legal entity period require separate primary review. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.abfrl.com/"
+      ],
+      "subject_node_id": "PROMO_BIRLA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BIRLA:ABSLAMC.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ABSLAMC.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ABSLAMC issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 74.90% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/shareholdersannualreport/2024-25/annual-report-for-fy-2024-25.pdf"
+      ],
+      "subject_node_id": "PROMO_BIRLA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BIRLA:GRASIM.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "GRASIM.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "GRASIM issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 43.11% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.grasim.com/fy25-annualreport/grasim-integrated-annual-report-2024-25.pdf"
+      ],
+      "subject_node_id": "PROMO_BIRLA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BIRLA:HINDALCO.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "HINDALCO.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "HINDALCO issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The FY2025 official report shareholder information was reviewed. The indexed tables exposed holder-size and dematerialisation distributions rather than the exact promoter category aggregate. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.hindalco.com/flip-book-IR-2024-25/assets/pdf/hindalco-annualreport-2024-25.pdf"
+      ],
+      "subject_node_id": "PROMO_BIRLA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_BIRLA:ULTRACEMCO.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "ULTRACEMCO.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "ULTRACEMCO issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 58.30% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/annual-reports/ultratech-integrated-and-sustainability-report-2024-25-double-page.pdf"
+      ],
+      "subject_node_id": "PROMO_BIRLA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_RELIANCE:JIOFIN.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "JIOFIN.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "JIOFIN issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official shareholder information landing page was found. The targeted 31 March 2025 search did not establish the exact promoter aggregate; the demerged issuer requires its own category filing. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.jfs.in/shareholders-information/"
+      ],
+      "subject_node_id": "PROMO_RELIANCE"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_RELIANCE:NETWORK18.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "NETWORK18.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "NETWORK18 issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official FY2025 report was found, but the indexed passage concerned related parties rather than exact category shareholding. The original provider aggregate does not identify named family holdings. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.nw18.com/reports/NW18_Annual_Report_2024-25.pdf"
+      ],
+      "subject_node_id": "PROMO_RELIANCE"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_RELIANCE:RELIANCE.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "RELIANCE.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "RELIANCE issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official shareholding index and 31 March 2025 filing lead were reviewed. The available table was partial, with complex denominator columns; the exact aggregate was not established. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.ril.com/investors/shareholders-information"
+      ],
+      "subject_node_id": "PROMO_RELIANCE"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:INDHOTEL.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "INDHOTEL.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "INDHOTEL issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The primary 31 March 2025 filing text gives 38.12%, while the issuer HTML gives a promoter total of 38.10%. Neither value is published without resolving the denominator or rounding difference. Tata Sons at 35.66% does not establish a family aggregate. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://investor.ihcltata.com/ir_download/PPN_Corp_Announcements/IHCL_SHP_Q4_Mar_FY-2024-25.pdf"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:TATACOMM.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "TATACOMM.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "TATACOMM issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 58.87% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://gamma.tatacommunications.com/assets/wp-content/uploads/2025/06/integrated-annual-report-fy2024-25.pdf"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:TATACONSUM.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "TATACONSUM.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "TATACONSUM issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official Q4 FY2025 index and earnings presentation were found. The chart gives a rounded 34%, while the exact category aggregate was not reviewed; no extra decimal precision is inferred. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tataconsumer.com/investors/investor-relations/shareholding-pattern"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:TATAPOWER.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "TATAPOWER.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "TATAPOWER issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 46.86% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tatapower.com/stock-exchange-compliance/shareholding-pattern/fy-2024---2025/shareholding-pattern-as-on-march-31-2025.pdf"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:TATASTEEL.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "TATASTEEL.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "TATASTEEL issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 33.19% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tatasteel.com/media/23973/fy25-integratedreport.pdf"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:TCS.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "TCS.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "TCS issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official 31 March 2025 filing was found. The indexed result exposed general information and declarations rather than the exact aggregate category cell. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2024-25/q4/Shareholding%20Pattern%20%26%20Capital%20Structure/Shareholding%20Pattern%20as%20on%20Mar%2031%2C%202025.pdf"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:TITAN.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "TITAN.NS",
+      "original_record_count": 1,
+      "outcome": "aggregate_reclassified",
+      "research_topics": [
+        "TITAN issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The issuer reports a promoter and promoter group category aggregate of 52.90% at 2025-03-31. The category includes multiple legal shareholders. It is published as an ownership summary without a family graph edge; the legacy Yahoo insider percentage does not identify individual family ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.titancompany.in/sites/default/files/2025-05/Q4FY25%20-%20Earnings%20presentation%20Uploaded.pdf"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:TMPV.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "TMPV.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "TMPV issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official Tata Motors archive and shareholding index were found. Name and legal entity changes following the demerger require a dated crosswalk before assigning the FY2025 predecessor value to TMPV. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tatamotors.com/archive-investor/"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:TRENT.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "TRENT.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "TRENT issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official shareholding index lists Q4 FY2025. The exact aggregate category cell was not reviewed. An earlier index ending in 2023 was not represented as FY2025. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://trentlimited.com/pages/shareholding-pattern-1"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "promoter_holding:PROMO_TATA:VOLTAS.NS",
+      "edge_type": "promoter_holding",
+      "object_node_id": "VOLTAS.NS",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "VOLTAS issuer shareholding pattern promoter and promoter group at 31 March 2025"
+      ],
+      "review_note": "The official investor index was found. The targeted 31 March 2025 query did not expose the category aggregate, and the Tata brand does not establish named family ownership. The legacy Yahoo insider aggregate has neither a measure date nor named holders and remains quarantined.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.voltas.com/pages/investors"
+      ],
+      "subject_node_id": "PROMO_TATA"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_76c6967fa87e7900a944"
+      ],
+      "claim_key": "same_auditor:ADANIENT.NS:AUDIT_BDO",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_BDO",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "ADANIENT issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Issuer explicitly identifies Shah Dhandharia & Co. LLP statutory auditors of FY2025 standalone and consolidated financial results. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adanienterprises.com/-/media/Project/Enterprises/Investors/Investor%20Downloads/Financial/OutcomeAELBM01052025.pdf"
+      ],
+      "subject_node_id": "ADANIENT.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:ADANIGREEN.NS:AUDIT_BDO",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_BDO",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ADANIGREEN issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "FY2025 report found; indexed secondary text names two joint firms, but targeted issuer-only query did not expose full appointment/signature passage. No legal firm mapping promoted from secondary copies.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adanigreenenergy.com/-/media/Project/GreenEnergy/Investor-Downloads/Annual-Reports/FY25.pdf"
+      ],
+      "subject_node_id": "ADANIGREEN.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_2c62294a05ec06194d79"
+      ],
+      "claim_key": "same_auditor:ADANIPORTS.NS:AUDIT_BDO",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_BDO",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "ADANIPORTS issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "MSKA & Associates is appointed statutory auditor through 30th AGM in 2029. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adaniports.com/-/media/Project/Ports/Investor/Investor-Downloads/Annual-Report/FY25.pdf"
+      ],
+      "subject_node_id": "ADANIPORTS.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_1ec032bd894923af19fd"
+      ],
+      "claim_key": "same_auditor:ADANIPOWER.NS:AUDIT_BDO",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_BDO",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "ADANIPOWER issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "S R B C & Co. LLP signs consolidated financial statements for year ended 31 March 2025. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://connect.adani.com/annual_report/2025/gas/pdf/Adani-Power-Limited-FY25.pdf"
+      ],
+      "subject_node_id": "ADANIPOWER.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:ASIANPAINT.NS:AUDIT_PwC",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_PwC",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ASIANPAINT issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Dated FY2025 board report found, but indexed passage concerned secretarial compliance. Current investor page now names SRBC while historical secondary copies name Deloitte; date-specific appointment not established.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.asianpaints.com/content/dam/asianpaints/website/secondary-navigation/investors/annual-reports/2024-2025/Boards_Report.pdf"
+      ],
+      "subject_node_id": "ASIANPAINT.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:BAJAJFINSV.NS:AUDIT_KPMG",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_KPMG",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "BAJAJFINSV issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "FY2025 report found; targeted query for joint statutory auditors returned subsidiary Bajaj Finance information. Parent legal firm assignment remains unverified.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.bajajfinserv.in/finserv-digital-annual-report-fy25/Bajaj%20Finserv%20AR%202024-25.pdf"
+      ],
+      "subject_node_id": "BAJAJFINSV.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_cac07fca3c5e98923ce1",
+        "REL_f5cca5a933118866dc10"
+      ],
+      "claim_key": "same_auditor:BAJFINANCE.NS:AUDIT_KPMG",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_KPMG",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "BAJFINANCE issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Price Waterhouse LLP and Kirtane & Pandit LLP jointly appointed 23 July 2024 for FY2025 through FY2027. A single KPMG network assignment is rejected. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.bajajfinserv.in/finance-digital-annual-report-fy25/bajaj-finance-ltd-ar-2024-25-assets/pdf/annual-report-fy2025.pdf"
+      ],
+      "subject_node_id": "BAJFINANCE.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_6bdc91059c7fda0fe4e0"
+      ],
+      "claim_key": "same_auditor:BHARTIARTL.NS:AUDIT_KPMG",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_KPMG",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "BHARTIARTL issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Deloitte Haskins & Sells LLP signs independent auditor report for FY2025 financial statements. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.airtel.in/airtel-annual-report-2024-25/pdf/30_Airtel_IAR_2024-25_Financial%20Statements.pdf"
+      ],
+      "subject_node_id": "BHARTIARTL.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_d71348f20378eff6d022"
+      ],
+      "claim_key": "same_auditor:BRITANNIA.NS:AUDIT_PwC",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_PwC",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "BRITANNIA issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Walker Chandiok & Co. LLP completed first five-year statutory term at the 106th AGM, recommended second term. BDO described as internal auditor, not statutory. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://media.britannia.co.in/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf"
+      ],
+      "subject_node_id": "BRITANNIA.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:COALINDIA.NS:AUDIT_GrantThornton",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_GrantThornton",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "COALINDIA issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Targeted issuer-domain query yielded secondary FY2025 copy naming Lodha & Co. LLP, but no retrievable primary signature/name passage. Grant Thornton cannot be promoted; secondary lead retained as research note.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.coalindia.in/"
+      ],
+      "subject_node_id": "COALINDIA.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_8b9313ea01e305a1deaf"
+      ],
+      "claim_key": "same_auditor:DIVISLAB.NS:AUDIT_Deloitte",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_Deloitte",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "DIVISLAB issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Price Waterhouse Chartered Accountants LLP (FRN012754N/N500016) signs FY2025 financial statements; legal firm identity retained. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.divislabs.com/wp-content/uploads/2025/08/Annual-Report-2024-25.pdf"
+      ],
+      "subject_node_id": "DIVISLAB.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_29a62ba4ba93fb43a21f"
+      ],
+      "claim_key": "same_auditor:DRREDDY.NS:AUDIT_Deloitte",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_Deloitte",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "DRREDDY issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Indian statutory auditor S. R. Batliboi & Associates LLP, distinct from international financial reporting audit/network identity. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://api.drreddys.com/images/Integrated-Annual-Report-2024-25.pdf"
+      ],
+      "subject_node_id": "DRREDDY.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:HCLTECH.NS:AUDIT_Deloitte",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_Deloitte",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "HCLTECH issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Primary FY2025 annual report found and statutory independence/fees passage reviewed; exact legal firm name absent from indexed passage. Follow-up BSR query yielded no adequate issuer passage.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.hcltech.com/sites/default/files/documents/resources/pdf-landing-page/files/2025/08/02/Annual-Report-2024-25.pdf"
+      ],
+      "subject_node_id": "HCLTECH.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_8d6e27b2aa5b1ab391ef",
+        "REL_ef876475c3ea0586b798"
+      ],
+      "claim_key": "same_auditor:HDFCLIFE.NS:AUDIT_EY",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_EY",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "HDFCLIFE issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "G. M. Kapadia & Co. and B S R & Co. LLP jointly audited FY2025 financial statements; prior PwC assignment superseded. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/about-us/pdf/investor-relations/Bulletin-board/Outcome-of-board-meetings/Board-meeting-April-17-2025.pdf"
+      ],
+      "subject_node_id": "HDFCLIFE.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_a8579ba5dcc9a0dd7faf"
+      ],
+      "claim_key": "same_auditor:HINDUNILVR.NS:AUDIT_Deloitte",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_Deloitte",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "HINDUNILVR issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "B S R tenure concluded 21 June 2024; Walker Chandiok & Co. LLP appointed at the 91st AGM and audited FY2025. Original auditor endpoint rejected. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.hul.co.in/files/92ui5egz/production/305d43cf4116947db351424d57dee7426208dfea.pdf"
+      ],
+      "subject_node_id": "HINDUNILVR.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_800600626fbda751411f"
+      ],
+      "claim_key": "same_auditor:INFY.NS:AUDIT_EY",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_EY",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "INFY issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Statutory auditor is Deloitte Haskins & Sells LLP. Ernst & Young LLP performs internal audit; original EY statutory assignment is rejected. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/2024-25/managements-discussion-and-analysis.pdf"
+      ],
+      "subject_node_id": "INFY.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:ITC.NS:AUDIT_Deloitte",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_Deloitte",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ITC issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Official annual report index found; follow-up Deloitte query returned ITC Infotech subsidiary signatures rather than ITC Ltd. appointment. Parent auditor assignment not inferred from subsidiary.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://itcportal.com/investors/itc-report-and-accounts.html"
+      ],
+      "subject_node_id": "ITC.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_8f78d79f9a1333e84ff0"
+      ],
+      "claim_key": "same_auditor:LT.NS:AUDIT_GrantThornton",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_GrantThornton",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "LT issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Deloitte Haskins & Sells LLP signs issuer corporate governance certificate as statutory auditors for year ended 31 March 2025. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://investors.larsentoubro.com/pdf/2025/Board%20Report%20Annexures/BoardReportAnnexures.pdf"
+      ],
+      "subject_node_id": "LT.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_1df76f52a238337bc489"
+      ],
+      "claim_key": "same_auditor:M&M.NS:AUDIT_Deloitte",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_Deloitte",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "M&M issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Issuer corporate information explicitly lists statutory auditor B S R & Co. LLP. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.mahindra.com/annual-report-FY2025/86/"
+      ],
+      "subject_node_id": "M&M.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_c8c69c41d1b705146086"
+      ],
+      "claim_key": "same_auditor:MARICO.NS:AUDIT_PwC",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_PwC",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "MARICO issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "B S R & Co. LLP reappointed 5 August 2022 through the 39th AGM in 2027; FY2025 report forms annual report. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://sustainability.marico.com/uploads/Marico_Annual_Report_FY25.pdf"
+      ],
+      "subject_node_id": "MARICO.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:MARUTI.NS:AUDIT_Deloitte",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_Deloitte",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "MARUTI issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Primary FY2025 report scope names Deloitte assurance, but secondary text reports 12 May 2025 resignation and successor Price Waterhouse. Exact dated statutory turnover passage not established; no blended current assignment.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://marutistoragenew.blob.core.windows.net/msilintiwebpdf/MSIL_IR_2024_25_HR.pdf"
+      ],
+      "subject_node_id": "MARUTI.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_627eae447eacff1f09b8",
+        "REL_c2cdca1e5478d10df93a"
+      ],
+      "claim_key": "same_auditor:MUTHOOTFIN.NS:AUDIT_KPMG",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_KPMG",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "MUTHOOTFIN issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "27thAGM appointed Krishnamoorthy & Krishnamoorthy and PSDY & Associates joint statutory auditors through the 30th AGM in 2027. The original generic KPMG endpoint is rejected. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://cdn.muthootfinance.com/sites/default/files/files/2025-07/ANNUALREPORTFORFY2024-25.pdf"
+      ],
+      "subject_node_id": "MUTHOOTFIN.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:NESTLEIND.NS:AUDIT_PwC",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_PwC",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "NESTLEIND issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Primary 31 January 2025 limited review identifies S. R. Batliboi & Co. LLP for 31 December 2024 statements. This establishes an earlier quarter lead but not the FY2025 year-end assignment; original network edge unverified.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.nestle.in/media/specialannouncements/outcome-board-meeting-held-31st-january-2025-i-regulation-33-sebi-listing-obligations-disclosure"
+      ],
+      "subject_node_id": "NESTLEIND.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_259f32bc6d964a537914",
+        "REL_e0c29a2f20280c85362e",
+        "REL_1313f98d166a8caf27c4",
+        "REL_3846a8747be6afd73c0b",
+        "REL_d9ec46fdb0cd4d822a13",
+        "REL_9b9214b88607039a6ed2"
+      ],
+      "claim_key": "same_auditor:NTPC.NS:AUDIT_GrantThornton",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_GrantThornton",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "NTPC issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "CAG appointed six individually named joint statutory firms for FY2025 standalone and consolidated statements. Grant Thornton network endpoint rejected. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://ntpc.co.in/investors/announcement/2024-25"
+      ],
+      "subject_node_id": "NTPC.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:NYKAA.NS:AUDIT_EY",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_EY",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "NYKAA issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Primary FY2025 annual report found; indexed passage names the secretarial auditor, secondary copy names material subsidiary auditors. Exact parent statutory appointment not established.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.nykaa.com/media/wysiwyg/uiTools/2025-8/Integrated-Annual-Report-2024-25.pdf"
+      ],
+      "subject_node_id": "NYKAA.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:ONGC.NS:AUDIT_GrantThornton",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_GrantThornton",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ONGC issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "The targeted issuer-domain FY2025 statutory auditor search returned no adequate primary appointment passage. OriginalGrant Thornton assignment has no evidence, annual report/CAG appointment require manual retrieval.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://ongcindia.com/"
+      ],
+      "subject_node_id": "ONGC.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_f999312a251ed52c45ff"
+      ],
+      "claim_key": "same_auditor:PAYTM.NS:AUDIT_EY",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_EY",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "PAYTM issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "S. R. Batliboi & Associates LLP appointed 12 September 2023 for five consecutive statutory years, includes the FY2025 report. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://paytm.com/document/ir/annual-reports/fy2024-25/Paytm_Annual_Report_2024---25.pdf"
+      ],
+      "subject_node_id": "PAYTM.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_41286152b5dcada46259"
+      ],
+      "claim_key": "same_auditor:PIDILITIND.NS:AUDIT_PwC",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_PwC",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "PIDILITIND issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Issuer identifies B S R & Co. LLP statutory auditor; original PwC network endpoint rejected. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://annual-reports.pidilite.com/Annual-Report-2024-25/pdf/Governance_Report_2025.pdf"
+      ],
+      "subject_node_id": "PIDILITIND.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_117b771a97595d6102ab",
+        "REL_ce3c5693754ebf91d15b",
+        "REL_be3c7c88fabf54cdf298",
+        "REL_dc1f8ae4e21e63821129"
+      ],
+      "claim_key": "same_auditor:POWERGRID.NS:AUDIT_GrantThornton",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_GrantThornton",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "POWERGRID issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "CAG appointed four named joint statutory firms for FY2025; original Grant Thornton network endpoint rejected. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.powergrid.in/sites/default/files/annual_reports/Powergrid_Annual_Report_2024-25-1.pdf"
+      ],
+      "subject_node_id": "POWERGRID.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:RELIANCE.NS:AUDIT_EY",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_EY",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "RELIANCE issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "The official FY2025 annual report index was found; indexed results mixed Reliance Industrial Infrastructure Ltd. with RIL. Exact RIL joint statutory legal firms were not promoted from a mismatched issuer.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.ril.com/investors/financial-reporting"
+      ],
+      "subject_node_id": "RELIANCE.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "same_auditor:SUNPHARMA.NS:AUDIT_Deloitte",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_Deloitte",
+      "original_record_count": 1,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "SUNPHARMA issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "The targeted issuer-domain FY2025 statutory auditor search returned a secondary directors report and Sun Pharma Advanced Research rather than an exact primary SPIL appointment. No assignment is inferred from a related issuer.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://sunpharma.com/"
+      ],
+      "subject_node_id": "SUNPHARMA.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_6079c8e109c0fb403a46"
+      ],
+      "claim_key": "same_auditor:TATACONSUM.NS:AUDIT_EY",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_EY",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "TATACONSUM issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Deloitte Haskins & Sells LLP appointed 27 June 2022 through 2027 AGM; original EY network endpoint is unsupported. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2025-06/Tata_Consumer_IAR_2024_25.pdf"
+      ],
+      "subject_node_id": "TATACONSUM.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_593bcbdf9a2c2e821f70"
+      ],
+      "claim_key": "same_auditor:TATASTEEL.NS:AUDIT_BDO",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_BDO",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "TATASTEEL issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "The FY2025 report, printed page 216, explicitly identifies Price Waterhouse & Co Chartered Accountants LLP as statutory auditor and records its reappointment. The original BDO endpoint is rejected. This is one dated observation rather than an invented annual history.",
+      "reviewed_at": "2026-10-02T11:23:40Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tatasteel.com/media/23973/fy25-integratedreport.pdf"
+      ],
+      "subject_node_id": "TATASTEEL.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_5a9b9ea9ac3dfe242dd2"
+      ],
+      "claim_key": "same_auditor:TCS.NS:AUDIT_KPMG",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_KPMG",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "TCS issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "B S R & Co. LLP signs consolidated independent financial audit report for FY2025. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2024-25/ar/annual-report-2024-2025.pdf"
+      ],
+      "subject_node_id": "TCS.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_5ad6cac60ae5e22aa5e6"
+      ],
+      "claim_key": "same_auditor:TITAN.NS:AUDIT_PwC",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_PwC",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "TITAN issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "FY2025 annual report identifies B S R & Co. LLP as statutory auditors attending audit committee meetings. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.titancompany.in/sites/default/files/2025-06/Titan%20AR%202024-25%20%281%29.pdf"
+      ],
+      "subject_node_id": "TITAN.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_0740eb73aa83e368a6c4"
+      ],
+      "claim_key": "same_auditor:WIPRO.NS:AUDIT_KPMG",
+      "edge_type": "same_auditor",
+      "object_node_id": "AUDIT_KPMG",
+      "original_record_count": 1,
+      "outcome": "replaced_verified",
+      "research_topics": [
+        "WIPRO issuer annual report 2024-25 statutory auditors"
+      ],
+      "review_note": "Deloitte Haskins & Sells LLP statutory appointment renewed 19 July 2022 for second five-year term; FY2025 auditor report described. Replaces undated/network seed with one dated observation; no invented annual history.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2024-2025/Integrated-Annual-report-2024-2025.pdf"
+      ],
+      "subject_node_id": "WIPRO.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:ADANIENT.NS:ADANIENSOL.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "ADANIENSOL.NS",
+      "original_record_count": 5,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ADANIENT.NS ADANIENSOL.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "The FY2025 shareholding structure identifies the Adani family at 69.9% and the public at 30.1%. The targeted primary search did not establish direct AEL parentage. Group affiliation does not support the original direct 100% subsidiary claim.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adanienergysolutions.com/-/media/Project/Transmission/Investor/documents/Annual-Report/AESL--Annual-Report-FY25.pdf"
+      ],
+      "subject_node_id": "ADANIENT.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:ADANIENT.NS:ADANIGREEN.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "ADANIGREEN.NS",
+      "original_record_count": 5,
+      "outcome": "contradicted_primary",
+      "research_topics": [
+        "ADANIENT.NS ADANIGREEN.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "The FY2025 report, printed page 594, related party note 39, identifies S. B. Adani Family Trust as the controlling entity and AEL under common control or significant influence. The original AEL 100% subsidiary claim confuses group affiliation with direct ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adanigreenenergy.com/-/media/Project/GreenEnergy/Investor-Downloads/Annual-Reports/FY25.pdf"
+      ],
+      "subject_node_id": "ADANIENT.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:ADANIENT.NS:ADANIPORTS.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "ADANIPORTS.NS",
+      "original_record_count": 5,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ADANIENT.NS ADANIPORTS.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "The FY2025 report describes AEL and APSEZ as separate portfolio companies and reports a promoter group aggregate of 65.89%. The targeted primary search did not establish direct AEL parentage or 100% ownership.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.adaniports.com/-/media/Project/Ports/Investor/Investor-Downloads/Annual-Report/FY25.pdf"
+      ],
+      "subject_node_id": "ADANIENT.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:ADANIENT.NS:ATGL.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "ATGL.NS",
+      "original_record_count": 5,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ADANIENT.NS ATGL.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "The FY2025 promoter group aggregate of 74.80% includes multiple owners. The portfolio Adani holding of 37.40% is not evidence of direct AEL ownership. The targeted primary search did not establish AEL parentage.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://connect.adani.com/annual_report/2025/atgl/pdf/Statutory%20Reports.pdf"
+      ],
+      "subject_node_id": "ADANIENT.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:ADANIENT.NS:NDTV.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "NDTV.NS",
+      "original_record_count": 5,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "ADANIENT.NS NDTV.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "The FY2025 report identifies AMG Media Networks Limited as the immediate parent, corroborated by the AEL media page. Direct AEL to NDTV ownership of 100% is not established. A separate indirect chain requires AMG ownership evidence and an additional endpoint.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.ndtv.com/convergence/ndtv/corporatepage/images/NDTVAnnualReport2024-25.pdf"
+      ],
+      "subject_node_id": "ADANIENT.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_bac3075b066c10be643b"
+      ],
+      "claim_key": "subsidiary:BAJAJFINSV.NS:BAJFINANCE.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "BAJFINANCE.NS",
+      "original_record_count": 5,
+      "outcome": "verified_observation",
+      "research_topics": [
+        "BAJAJFINSV.NS BAJFINANCE.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "Bajaj Finance is explicitly a listed subsidiary with 51.39% ownership at 31 March 2025. Five annual seed records are replaced by one dated observation; no continuous annual history is claimed.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.bajajfinserv.in/finserv-digital-annual-report-fy25/Bajaj%20Finserv%20AR%202024-25.pdf"
+      ],
+      "subject_node_id": "BAJAJFINSV.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:BAJAJHLDNG.NS:BAJAJ-AUTO.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "BAJAJ-AUTO.NS",
+      "original_record_count": 5,
+      "outcome": "contradicted_primary",
+      "research_topics": [
+        "BAJAJHLDNG.NS BAJAJ-AUTO.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "BHIL FY2026 standalone note 5, printed page 123, identifies Bajaj Auto as an associate with 34.19% direct ownership. The consolidated 36.66% includes other holdings and is not the direct BHIL percentage. The subsidiary taxonomy is rejected; the associate observation remains in reviewed_facts.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [
+        {
+          "evidence_locator": "Printed p.123, PDF page125: standaloneNote5 investments",
+          "object_node_id": "BAJAJ-AUTO.NS",
+          "observed_as_of": "2026-03-31",
+          "relationship_subtype": "associate",
+          "source_url": "https://www.bhil.in/pdf/Annual%20Report%20for%20FY2026.pdf",
+          "statement_scope": "direct standalone holding",
+          "subject_node_id": "BAJAJHLDNG.NS",
+          "unit": "percent",
+          "value": 34.19
+        }
+      ],
+      "reviewed_source_urls": [
+        "https://www.bhil.in/pdf/Annual%20Report%20for%20FY2026.pdf"
+      ],
+      "subject_node_id": "BAJAJHLDNG.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_358385b264a6824762ba"
+      ],
+      "claim_key": "subsidiary:GRASIM.NS:ABCAPITAL.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "ABCAPITAL.NS",
+      "original_record_count": 5,
+      "outcome": "verified_observation",
+      "research_topics": [
+        "GRASIM.NS ABCAPITAL.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "Aditya Birla Capital is explicitly listed under Key Listed Subsidiaries, corroborated by the primary FY2025 landing page. The exact direct ownership percentage was not reviewed. Five annual seed records are replaced by one dated observation.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.grasim.com/fy25-annualreport/grasim-integrated-annual-report-2024-25.pdf"
+      ],
+      "subject_node_id": "GRASIM.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:GRASIM.NS:ABFRL.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "ABFRL.NS",
+      "original_record_count": 5,
+      "outcome": "contradicted_primary",
+      "research_topics": [
+        "GRASIM.NS ABFRL.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "Printed page 125 places ABFRL under Other Listed Investments, separately from Key Listed Subsidiaries. This does not support classification as a Grasim subsidiary.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.grasim.com/fy25-annualreport/grasim-integrated-annual-report-2024-25.pdf"
+      ],
+      "subject_node_id": "GRASIM.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_9996ddb6178b5659520e"
+      ],
+      "claim_key": "subsidiary:GRASIM.NS:ULTRACEMCO.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "ULTRACEMCO.NS",
+      "original_record_count": 5,
+      "outcome": "verified_observation",
+      "research_topics": [
+        "GRASIM.NS ULTRACEMCO.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "UltraTech is explicitly listed under Key Listed Subsidiaries, corroborated by the primary FY2025 landing page. The exact direct ownership percentage was not reviewed. Five annual seed records are replaced by one dated observation.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.grasim.com/fy25-annualreport/grasim-integrated-annual-report-2024-25.pdf"
+      ],
+      "subject_node_id": "GRASIM.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_36aed9b686584fcbe5bd"
+      ],
+      "claim_key": "subsidiary:HDFCBANK.NS:HDFCAMC.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "HDFCAMC.NS",
+      "original_record_count": 5,
+      "outcome": "verified_observation",
+      "research_topics": [
+        "HDFCBANK.NS HDFCAMC.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "HDFC AMC is explicitly a subsidiary with 52.37% ownership at 31 March 2026. The FY2025 comparative percentage is 52.47%. Five annual seed records are replaced by one dated observation; no continuous history is implied.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2025-26/reports/HDFC_Bank_IR26.pdf"
+      ],
+      "subject_node_id": "HDFCBANK.NS"
+    },
+    {
+      "accepted_relationship_keys": [
+        "REL_208100091a9208f7d461"
+      ],
+      "claim_key": "subsidiary:HDFCBANK.NS:HDFCLIFE.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "HDFCLIFE.NS",
+      "original_record_count": 5,
+      "outcome": "verified_observation",
+      "research_topics": [
+        "HDFCBANK.NS HDFCLIFE.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "HDFC Life is explicitly a subsidiary with 50.21% ownership at 31 March 2026. The FY2025 comparative percentage is 50.32%. Five annual seed records are replaced by one dated observation; the ownership percentage is not used as graph distance.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2025-26/reports/HDFC_Bank_IR26.pdf"
+      ],
+      "subject_node_id": "HDFCBANK.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:M&M.NS:EICHERMOT.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "EICHERMOT.NS",
+      "original_record_count": 5,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "M&M.NS EICHERMOT.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "The official Eicher annual report index and FY2024 annual return were reviewed. Promoter Lal trust records do not support Mahindra ownership. The targeted joint issuer search gave no exact subsidiary evidence. The claim remains unsupported pending a dated direct ownership document.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.eicher.in/investors-overview/financial_and_reports/annual-reports"
+      ],
+      "subject_node_id": "M&M.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:RELIANCE.NS:JIOFIN.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "JIOFIN.NS",
+      "original_record_count": 5,
+      "outcome": "contradicted_primary",
+      "research_topics": [
+        "RELIANCE.NS JIOFIN.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "The financial services demerger became effective on 1 July 2023. The copied 2024 and 2025 subsidiary claims contradict the issuer demerger disclosure. Earlier years are not backfilled without separate evidence.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.ril.com/ar2023-24/pdf/RIL_IAR_2024.pdf"
+      ],
+      "subject_node_id": "RELIANCE.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:RELIANCE.NS:NETWORK18.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "NETWORK18.NS",
+      "original_record_count": 5,
+      "outcome": "insufficient_primary_evidence",
+      "research_topics": [
+        "RELIANCE.NS NETWORK18.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "FY2025 Network18 related parties and the RIL media report were reviewed. The RIL subsidiary index lists Network18, but does not establish direct 100% ownership or the immediate holding entity. An annual 100% series is not published without evidence of its basis.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.nw18.com/reports/NW18_Annual_Report_2024-25.pdf"
+      ],
+      "subject_node_id": "RELIANCE.NS"
+    },
+    {
+      "accepted_relationship_keys": [],
+      "claim_key": "subsidiary:TCS.NS:TATACOMM.NS",
+      "edge_type": "subsidiary",
+      "object_node_id": "TATACOMM.NS",
+      "original_record_count": 5,
+      "outcome": "contradicted_primary",
+      "research_topics": [
+        "TCS.NS TATACOMM.NS issuer annual report 2024-25 subsidiary ownership"
+      ],
+      "review_note": "The FY2026 promoter table identifies Panatone Finvest at 44.80% and Tata Sons at 14.07%; it does not establish TCS parentage. The FY2025 related party report identifies TCS as an affiliate. Shared Tata affiliation does not establish a subsidiary relationship.",
+      "reviewed_at": "2026-10-02T11:04:58Z",
+      "reviewed_facts": [],
+      "reviewed_source_urls": [
+        "https://www.tatacommunications.com/hubfs/library/documents/integrated-annual-report-fy2025-26.pdf"
+      ],
+      "subject_node_id": "TCS.NS"
+    }
+  ],
+  "original_record_count": 146,
+  "ownership_summary_count": 17,
+  "research_outcome_counts": {
+    "aggregate_reclassified": 17,
+    "contradicted_primary": 5,
+    "insufficient_primary_evidence": 31,
+    "replaced_verified": 24,
+    "verified_observation": 5
+  },
+  "snapshot_date": "2026-08-09",
+  "underlying_claim_count": 82
+}

@@ -2,8 +2,8 @@ import { useCallback, useState } from 'react'
 import { useDuckDBContext } from './DuckDBProvider'
 
 export function useDuckDB() {
-  const { db, loading: dbLoading, error: dbError, registerParquet } = useDuckDBContext()
-  const [queryLoading, setQueryLoading] = useState(false)
+  const { db, loading: dbLoading, error: dbError, retry, registerParquet } = useDuckDBContext()
+  const [pending, setPending] = useState(0)
   const [queryError, setQueryError] = useState<string | null>(null)
 
   const query = useCallback(
@@ -12,7 +12,7 @@ export function useDuckDB() {
       parquets: string[] = [],
     ): Promise<T[]> => {
       if (!db) throw new Error('DuckDB not ready')
-      setQueryLoading(true)
+      setPending(value => value + 1)
       setQueryError(null)
       try {
         await Promise.all(parquets.map(registerParquet))
@@ -28,7 +28,7 @@ export function useDuckDB() {
         setQueryError(msg)
         throw new Error(msg)
       } finally {
-        setQueryLoading(false)
+        setPending(value => value - 1)
       }
     },
     [db, registerParquet],
@@ -36,7 +36,10 @@ export function useDuckDB() {
 
   return {
     query,
-    loading: dbLoading || queryLoading,
+    loading: dbLoading || pending > 0,
+    dbLoading,
+    dbError,
+    retryDB: retry,
     error: dbError ?? queryError,
     ready: !dbLoading && !dbError && db !== null,
   }

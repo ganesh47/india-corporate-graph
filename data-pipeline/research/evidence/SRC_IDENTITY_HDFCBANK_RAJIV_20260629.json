@@ -1,0 +1,14 @@
+{
+  "board_membership_not_inferred": true,
+  "capture_kind": "board_only_identity_evidence_extract",
+  "document_sha256": null,
+  "evidence_locator": "Issuer filing June29,2026: RajivKumar DIN08049696, appointment effectiveJune30",
+  "identity_assertions": [
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "08049696",
+      "name": "Rajiv Kumar"
+    }
+  ],
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1144967/000095015726000762/ex-99.htm"
+}

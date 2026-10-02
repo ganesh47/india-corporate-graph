@@ -7,7 +7,7 @@ const EDGE_TYPES = [
   { value: 'same_auditor', label: 'Auditor', color: 'bg-teal-400' },
 ]
 
-const NODE_TYPES = ['company', 'bank', 'director', 'promoter_group', 'audit_firm']
+const NODE_TYPES = ['company', 'bank', 'external_company', 'director', 'promoter_group', 'audit_firm']
 
 interface EdgeFilterBarProps {
   filters: FilterState
@@ -33,6 +33,7 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
               return (
                 <button
                   key={value}
+                  aria-pressed={active}
                   onClick={() => onChange({ ...filters, edgeTypes: toggleArr(filters.edgeTypes, value) })}
                   className={`flex items-center gap-1 text-xs px-2 py-1 rounded-full border transition-colors ${
                     active ? 'border-transparent text-white bg-slate-700' : 'border-slate-200 text-slate-500 bg-slate-50 hover:bg-slate-100'
@@ -48,15 +49,15 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
 
         {/* Year range */}
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-1.5">Evidence year: {filters.yearMin}–{filters.yearMax}</p>
+          <p className="text-xs font-semibold text-slate-500 mb-1.5">Relationship year: {filters.yearMin}–{filters.yearMax}</p>
           <div className="flex items-center gap-2">
             <input
-              type="range" min={2021} max={2026} value={filters.yearMin}
+              aria-label="Earliest relationship year" type="range" min={2021} max={2026} value={filters.yearMin}
               onChange={e => onChange({ ...filters, yearMin: Math.min(Number(e.target.value), filters.yearMax) })}
               className="w-24 accent-indigo-600"
             />
             <input
-              type="range" min={2021} max={2026} value={filters.yearMax}
+              aria-label="Latest relationship year" type="range" min={2021} max={2026} value={filters.yearMax}
               onChange={e => onChange({ ...filters, yearMax: Math.max(Number(e.target.value), filters.yearMin) })}
               className="w-24 accent-indigo-600"
             />
@@ -72,6 +73,7 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
               return (
                 <button
                   key={nt}
+                  aria-pressed={active}
                   onClick={() => onChange({ ...filters, nodeTypes: toggleArr(filters.nodeTypes, nt) })}
                   className={`text-xs px-2 py-0.5 rounded border transition-colors ${
                     active ? 'border-indigo-400 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-400 hover:bg-slate-50'
@@ -87,9 +89,9 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
         {/* Group filter */}
         {groups.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-1.5">Group</p>
+            <p className="text-xs font-semibold text-slate-500 mb-1.5">Company group</p>
             <select
-              value={filters.groupNames[0] ?? ''}
+              aria-label="Company group" value={filters.groupNames[0] ?? ''}
               onChange={e => onChange({ ...filters, groupNames: e.target.value ? [e.target.value] : [] })}
               className="text-xs border border-slate-200 rounded px-2 py-1 text-slate-600"
             >
@@ -102,9 +104,9 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
         {/* Sector filter */}
         {sectors.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-1.5">Sector</p>
+            <p className="text-xs font-semibold text-slate-500 mb-1.5">Company sector</p>
             <select
-              value={filters.sectors[0] ?? ''}
+              aria-label="Company sector" value={filters.sectors[0] ?? ''}
               onChange={e => onChange({ ...filters, sectors: e.target.value ? [e.target.value] : [] })}
               className="text-xs border border-slate-200 rounded px-2 py-1 text-slate-600"
             >
@@ -119,7 +121,7 @@ export function EdgeFilterBar({ filters, sectors, groups, onChange }: EdgeFilter
             edgeTypes: EDGE_TYPES.map(e => e.value),
             yearMin: 2021, yearMax: 2026,
             sectors: [], groupNames: [],
-            nodeTypes: NODE_TYPES.filter(n => n !== 'audit_firm'),
+            nodeTypes: [...NODE_TYPES],
           })}
           className="text-xs text-slate-400 hover:text-slate-600 underline self-end"
         >

@@ -1,8 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDuckDB } from '../db/useDuckDB'
 import { GraphCanvas, SIZE_BY_OPTIONS, type SizeBy } from '../components/GraphCanvas'
 import { NodePanel } from '../components/NodePanel'
-import type { GraphNode, GraphEdge, GraphMetric } from '../types'
+import { useAsyncData } from '../db/useAsyncData'
+import { DataStatus } from '../components/DataStatus'
+import { currentBoardEdge, metricMap as buildMetricMap, numericNode } from '../lib/graph'
+import type { GraphNode, GraphEdge, GraphMetric, BoardMetric, EvidenceSource } from '../types'
 
 interface GroupSummary {
   companyCount: number
@@ -10,54 +13,32 @@ interface GroupSummary {
   bridgeDirectorCount: number
   connectedCompanyCount: number
   totalMarketCap: number
-}
-
-function currentBoardEdge(edge: GraphEdge) {
-  return edge.edge_type !== 'board_member' || edge.metadata_json.includes('"appointment_status": "current"')
+  marketCapKnownCount: number
 }
 
 export function GroupLens() {
-  const { query, ready, loading } = useDuckDB()
+  const { query, ready, dbLoading, dbError, retryDB } = useDuckDB()
   const [selectedGroup, setSelectedGroup] = useState('Tata')
-  const [allNodes, setAllNodes] = useState<GraphNode[]>([])
-  const [allEdges, setAllEdges] = useState<GraphEdge[]>([])
-  const [metrics, setMetrics] = useState<GraphMetric[]>([])
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
   const [sizeBy, setSizeBy] = useState<SizeBy>('degree')
   const [showCorporate, setShowCorporate] = useState(true)
 
-  useEffect(() => {
-    if (!ready) return
-    let cancelled = false
-    async function load() {
-      const [nodes, edges, metricRows] = await Promise.all([
-        query<GraphNode>(
-          `SELECT n.*, f.employees, f.revenue_cr, f.book_value_cr, f.total_debt_cr
-           FROM parquet_scan('nodes.parquet') n
-           LEFT JOIN parquet_scan('fundamentals.parquet') f ON n.node_id = f.node_id`,
-          ['nodes.parquet', 'fundamentals.parquet'],
-        ),
-        query<GraphEdge>(`SELECT * FROM parquet_scan('edges.parquet')`, ['edges.parquet']),
-        query<GraphMetric>(`SELECT * FROM parquet_scan('graph_metrics.parquet')`, ['graph_metrics.parquet']),
-      ])
-      if (cancelled) return
-      setAllNodes(nodes.map(node => ({
-        ...node, market_cap_cr: Number(node.market_cap_cr),
-        employees: node.employees != null ? Number(node.employees) : undefined,
-        revenue_cr: node.revenue_cr != null ? Number(node.revenue_cr) : undefined,
-        book_value_cr: node.book_value_cr != null ? Number(node.book_value_cr) : undefined,
-        total_debt_cr: node.total_debt_cr != null ? Number(node.total_debt_cr) : undefined,
-      })))
-      setAllEdges(edges.map(edge => ({ ...edge, weight: Number(edge.weight), year: Number(edge.year) })).filter(currentBoardEdge))
-      setMetrics(metricRows.map(metric => ({
-        ...metric, degree: Number(metric.degree), in_degree: Number(metric.in_degree), out_degree: Number(metric.out_degree),
-        betweenness_centrality: Number(metric.betweenness_centrality), pagerank: Number(metric.pagerank),
-        clustering_coefficient: Number(metric.clustering_coefficient), community_id: Number(metric.community_id),
-      })))
-    }
-    load()
-    return () => { cancelled = true }
-  }, [ready, query])
+  const load = useCallback(async () => {
+    const [nodes, edges, combined, board, sources] = await Promise.all([
+      query<GraphNode>(`SELECT n.*, f.employees, f.revenue_cr, f.book_value_cr, f.total_debt_cr, f.metadata_json
+        FROM parquet_scan('nodes.parquet') n LEFT JOIN parquet_scan('fundamentals.parquet') f ON n.node_id = f.node_id`, ['nodes.parquet', 'fundamentals.parquet']),
+      query<GraphEdge>(`SELECT * FROM parquet_scan('edges.parquet')`, ['edges.parquet']),
+      query<GraphMetric>(`SELECT * FROM parquet_scan('graph_metrics.parquet')`, ['graph_metrics.parquet']),
+      query<BoardMetric>(`SELECT * FROM parquet_scan('board_metrics.parquet')`, ['board_metrics.parquet']),
+      query<EvidenceSource>(`SELECT * FROM parquet_scan('sources.parquet')`, ['sources.parquet']),
+    ])
+    return { nodes: nodes.map(numericNode), edges: edges.map(edge => ({ ...edge, weight: Number(edge.weight), year: Number(edge.year) })).filter(currentBoardEdge), combined, board, sources }
+  }, [query])
+  const resource = useAsyncData(ready, load, { nodes: [] as GraphNode[], edges: [] as GraphEdge[], combined: [] as GraphMetric[], board: [] as BoardMetric[], sources: [] as EvidenceSource[] })
+  const { nodes: allNodes, edges: allEdges, combined, board, sources } = resource.data
+  const scope = showCorporate ? 'combined' : 'board'
+  const sizeOptions = SIZE_BY_OPTIONS.filter(option => scope !== 'board' || !['pagerank', 'clustering'].includes(option.value))
+  useEffect(() => { if (scope === 'board' && ['pagerank', 'clustering'].includes(sizeBy)) setSizeBy('degree') }, [scope, sizeBy])
 
   const groupOptions = useMemo(() => {
     const counts = new Map<string, number>()
@@ -109,12 +90,14 @@ export function GroupLens() {
       directorCount: directorIds.size,
       bridgeDirectorCount: [...boardCounts.values()].filter(count => count > 1).length,
       connectedCompanyCount: outsideCompanyIds.size,
-      totalMarketCap: groupCompanies.reduce((sum, node) => sum + node.market_cap_cr, 0),
+      marketCapKnownCount: groupCompanies.filter(node => node.market_cap_cr != null).length,
+      totalMarketCap: groupCompanies.reduce((sum, node) => sum + (node.market_cap_cr ?? 0), 0),
     }
     return { nodes, edges, summary }
   }, [allNodes, allEdges, selectedGroup, showCorporate])
 
-  const metricsMap = useMemo(() => Object.fromEntries(metrics.map(metric => [metric.node_id, metric])), [metrics])
+  const metricsMap = useMemo(() => buildMetricMap(combined, board, scope), [combined, board, scope])
+  const sourceMap = useMemo(() => new Map(sources.map(source => [source.source_id, source])), [sources])
   const nodesMap = useMemo(() => new Map(view.nodes.map(node => [node.node_id, node])), [view.nodes])
   const selectedNode = selectedNodeId ? nodesMap.get(selectedNodeId) ?? null : null
   const selectedMetric = selectedNodeId ? metricsMap[selectedNodeId] ?? null : null
@@ -123,7 +106,7 @@ export function GroupLens() {
     <div className="space-y-4">
       <div>
         <h1 className="text-xl font-bold text-slate-800">Group Lens</h1>
-        <p className="mt-1 text-sm text-slate-600">Follow a business group’s NIFTY 100 companies through their current directors, cross-board bridges, ownership and auditors.</p>
+        <p className="mt-1 text-sm text-slate-600">Follow a business group’s NIFTY 100 companies through reviewed roster directors, cross-board bridges, ownership and auditors. Dated or undated fallback rosters do not establish current membership at the cutoff.</p>
       </div>
 
       <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row sm:items-end">
@@ -138,27 +121,30 @@ export function GroupLens() {
         </label>
         <label className="text-xs text-slate-500">Size nodes by
           <select value={sizeBy} onChange={event => setSizeBy(event.target.value as SizeBy)} className="mt-1 block rounded border border-slate-200 bg-white px-2 py-2 text-slate-600">
-            {SIZE_BY_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+            {sizeOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
         </label>
       </div>
 
+      <p className="text-xs text-slate-500">{allNodes.filter(node => node.in_nifty100 && node.group_name).length}/{allNodes.filter(node => node.in_nifty100).length || 100} companies have published group classifications. An unclassified company has not been resolved here; it is not evidence of independence.</p>
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
         {[
           ['In-scope companies', view.summary.companyCount.toLocaleString('en-IN')],
-          ['Current directors', view.summary.directorCount.toLocaleString('en-IN')],
+          ['Roster directors', view.summary.directorCount.toLocaleString('en-IN')],
           ['Cross-board directors', view.summary.bridgeDirectorCount.toLocaleString('en-IN')],
           ['Connected companies', view.summary.connectedCompanyCount.toLocaleString('en-IN')],
-          ['Combined market cap', `₹${(view.summary.totalMarketCap / 100000).toFixed(1)}L cr`],
+          ['Known market cap', view.summary.marketCapKnownCount ? `₹${(view.summary.totalMarketCap / 100000).toFixed(1)}L cr (${view.summary.marketCapKnownCount}/${view.summary.companyCount})` : 'Unavailable'],
         ].map(([label, value]) => <div key={label} className="rounded-lg border border-slate-200 bg-white p-3"><div className="text-lg font-bold text-slate-800">{value}</div><div className="text-[11px] text-slate-500">{label}</div></div>)}
       </div>
 
-      {loading && <p className="py-6 text-center text-sm text-slate-400">Loading group data…</p>}
+      <p className="text-xs text-slate-500">{scope === 'board' ? 'Board snapshot' : 'Combined graph'} metrics use the full verified unweighted topology; displayed group connections are a subset. Market cap coverage is shown separately and observations retain their own dates.</p>
+      {showCorporate && !allEdges.some(edge => edge.edge_type !== 'board_member') && !dbLoading && !dbError && !resource.loading && !resource.error && <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">No verified ownership or auditor relationships are published. This view currently uses the reviewed board connections.</p>}
+      <DataStatus loading={dbLoading || resource.loading} error={dbError ?? resource.error} retry={dbError ? retryDB : resource.retry} label="group data" />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
           <GraphCanvas nodes={view.nodes} edges={view.edges} metrics={metricsMap} colorBy="node_type" sizeBy={sizeBy} onNodeClick={setSelectedNodeId} selectedNodeId={selectedNodeId} height={540} />
         </div>
-        <NodePanel node={selectedNode} metric={selectedMetric} edges={view.edges} allNodes={nodesMap} onClose={() => setSelectedNodeId(null)} />
+        <NodePanel node={selectedNode} metric={selectedMetric} edges={view.edges} allNodes={nodesMap} sources={sourceMap} onClose={() => setSelectedNodeId(null)} />
       </div>
     </div>
   )

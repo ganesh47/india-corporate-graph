@@ -62,20 +62,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       <footer className="bg-slate-900 text-slate-400 text-xs py-3 text-center px-4 leading-relaxed">
-        NIFTY 100 universe · Real data: financials, employee counts, and promoter/insider
-        holding % from{' '}
-        <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-300 underline">
-          Yahoo Finance
-        </a>
-        ; bank advances/NPA figures from each bank's own FY2025 results; company logos from
-        each company's own site; subsidiary structure and disclosed audit firm assignments
-        from public filings. The directors database pins the official 9 Aug 2026 NIFTY 100
-        universe and publishes only evidence-backed appointments. All 100 boards have reviewed
-        rosters; 60 older sources remain explicitly labeled fallback rather than current (see{' '}
-        <a href="https://github.com/ganesh47/india-corporate-graph" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-300 underline">
-          GitHub
-        </a>
-        {' '}for the reviewed source manifest) — no inferred appointments. ·{' '}
+        NIFTY 100 universe and board cutoff: 9 August 2026. Reviewed board sources distinguish current-period
+        filings from fallback evidence. “Current” means current in the cited roster; dated or undated fallback sources do not establish membership at the cutoff. Corporate relationships require primary evidence; unsupported claims are
+        withheld. Financial observations retain separate source dates and missing values. Aggregate promoter
+        categories are shown separately from named ownership relationships. ·{' '}
         <a
           href="https://ganesh47.github.io/blog/"
           target="_blank"

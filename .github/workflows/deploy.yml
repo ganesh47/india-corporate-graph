@@ -33,15 +33,23 @@ jobs:
           python-version: '3.12'
 
       - name: Install data validation dependencies
-        run: pip install pandas pyarrow networkx scipy pytest
+        run: pip install -r data-pipeline/requirements-ci.txt
 
       - name: Validate checked-in director data
         run: |
           PYTHONPATH=data-pipeline pytest -q data-pipeline/tests
           python data-pipeline/validate_director_data.py --require-complete-if-reviewed
 
+      - name: Rebuild and validate the evidence snapshot offline
+        run: |
+          python data-pipeline/generate_graph.py --offline --output-dir "$RUNNER_TEMP/offline-data" --compare-with public/data
+          python data-pipeline/validate_published_data.py --output-dir "$RUNNER_TEMP/offline-data"
+
       - name: Install dependencies
         run: npm ci
+
+      - name: Test application regressions
+        run: npm test
 
       - name: Build
         run: npm run build

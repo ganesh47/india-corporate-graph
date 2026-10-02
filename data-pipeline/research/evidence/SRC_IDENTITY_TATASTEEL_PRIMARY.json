@@ -1,0 +1,49 @@
+{
+  "board_membership_not_inferred": true,
+  "capture_kind": "board_only_identity_evidence_extract",
+  "document_sha256": "6cc3e65ac9d045e2d64831305d178d8ad30602b03040be4ad58a2ef38c47fea5",
+  "evidence_locator": "PDFpage164printed230:boardDINtable; report15May2026, manually reviewed by root",
+  "identity_assertions": [
+    {
+      "company_key": "NSE:TATASTEEL",
+      "din": "00162957",
+      "name": "Deepak Kapoor"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "din": "00356188",
+      "name": "Bharti Gupta Ramola"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "din": "02449088",
+      "name": "V. K. Sharma"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "din": "10083454",
+      "name": "Shekhar C. Mande"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "din": "00279727",
+      "name": "Pramod Agrawal"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "din": "02144558",
+      "name": "Saurabh Agrawal"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "din": "03083605",
+      "name": "T. V. Narendran"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "din": "00004989",
+      "name": "Koushik Chatterjee"
+    }
+  ],
+  "source_url": "https://www.tatasteel.com/media/25904/tatasteel-iar-2025-26.pdf"
+}

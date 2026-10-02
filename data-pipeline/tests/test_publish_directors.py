@@ -125,3 +125,35 @@ def test_board_metrics_exclude_ceased_appointments(tmp_path: Path):
     assert metrics.at["COMPANY", "board_degree"] == 1
     assert metrics.at["CURRENT", "board_degree"] == 1
     assert metrics.at["FORMER", "board_degree"] == 0
+
+
+@pytest.mark.parametrize("role", ["Non-Executive Non-Independent Director", "Non–Executive Non–Independent Director", "NINED(C)"])
+def test_role_negation_overrides_stale_boolean_flags(role):
+    bundle = fixture_bundle()
+    bundle["board_appointments"][0].update(raw_designation=role, is_independent=True, is_executive=True)
+    row = canonicalize(bundle)["board_appointments"].iloc[0]
+    assert not row.is_independent and not row.is_executive
+    assert json.loads(row.role_classification_json)["is_independent"] == "confirmed_negative"
+
+
+def test_unicode_negation_is_enforced_by_validator():
+    bundle = fixture_bundle()
+    bundle["board_appointments"][0]["raw_designation"] = "Non‑Independent Director"
+    frames = canonicalize(bundle)
+    frames["board_appointments"].loc[0, "is_independent"] = True
+    assert "non-independent role is marked independent" in validation_errors(frames)
+
+
+def test_undisclosed_role_is_distinct_from_confirmed_negative():
+    bundle = fixture_bundle()
+    bundle["board_appointments"][0]["raw_designation"] = "Director"
+    row = canonicalize(bundle)["board_appointments"].iloc[0]
+    assert json.loads(row.role_classification_json)["is_independent"] == "not_disclosed"
+
+
+def test_dummy_din_cannot_claim_verified_identity():
+    bundle = fixture_bundle()
+    bundle["directors"][1].update(din="00000000", identity_status="verified_din_primary_source")
+    row = canonicalize(bundle)["directors"].query("is_provisional").iloc[0]
+    assert pd.isna(row.din)
+    assert row.identity_status == "company_scoped_provisional_no_din"

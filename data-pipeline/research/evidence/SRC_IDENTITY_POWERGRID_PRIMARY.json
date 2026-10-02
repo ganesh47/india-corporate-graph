@@ -1,0 +1,44 @@
+{
+  "board_membership_not_inferred": true,
+  "capture_kind": "board_only_identity_evidence_extract",
+  "document_sha256": "f641ced15020cae8020c966054bf62f00f01d56cd1bca9d92eadce7bd1d19058",
+  "evidence_locator": "PDFpages16–19printed15–18:AGM26August2025resolutions; identityonly, terms may expire beforecutoff",
+  "identity_assertions": [
+    {
+      "company_key": "NSE:POWERGRID",
+      "din": "10301390",
+      "name": "Yatindra Dwivedi"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "din": "10158134",
+      "name": "Naveen Srivastava"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "din": "09806168",
+      "name": "Vamsi Rama Mohan Burra"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "din": "08104259",
+      "name": "Abhay Bakre"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "din": "09402663",
+      "name": "Sajal Jha"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "din": "09414240",
+      "name": "Shiv Tapasya Paswan"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "din": "00658059",
+      "name": "Rohit Vaswani"
+    }
+  ],
+  "source_url": "https://www.powergrid.in/sites/default/files/agm_egm_files/TranscriptofAGM_Final.pdf"
+}

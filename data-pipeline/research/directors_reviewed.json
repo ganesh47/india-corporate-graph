@@ -1446,7 +1446,7 @@
       "in_nifty100": true,
       "is_external": false,
       "coverage_status": "reviewed_fallback",
-      "coverage_note": "Complete ten-member Board introduced by the issuer's company secretary in the latest indexed AGM transcript; exact effective date is not stated in the extracted document metadata.",
+      "coverage_note": "Complete roster current at26August2025AGM source; stalefallback. Three independentdirector one-yearterms commencingApril/May2025 mayexpirebefore9August2026; continuation atcutoff hasnotbeenverified. DINevidence improvesidentityonly.",
       "source_id": "SRC_BOARD_POWERGRID_AGM_TRANSCRIPT"
     },
     {
@@ -2096,6 +2096,13 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_00004989",
+      "din": "00004989",
+      "canonical_name": "Koushik Chatterjee",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00005031",
       "din": "00005031",
       "canonical_name": "N.V. Ramana",
@@ -2201,6 +2208,13 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_00008064",
+      "din": "00008064",
+      "canonical_name": "Renu Sud Karnad",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00008221",
       "din": "00008221",
       "canonical_name": "Sanjay Khatau Asher",
@@ -2264,6 +2278,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_00016304",
+      "din": "00016304",
+      "canonical_name": "D. Sundaram",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00018262",
       "din": "00018262",
       "canonical_name": "Rajivnayan Rahulkumar Bajaj",
@@ -2281,6 +2302,13 @@
       "director_key": "DIN_00019325",
       "din": "00019325",
       "canonical_name": "Kumarapuram Gopalakrishnan Ananthakrishnan",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_00019437",
+      "din": "00019437",
+      "canonical_name": "Bobby Parikh",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -2348,6 +2376,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_00030248",
+      "din": "00030248",
+      "canonical_name": "V. Srinivasa Rangan",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00031034",
       "din": "00031034",
       "canonical_name": "Romesh Sobti",
@@ -2411,6 +2446,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_00041245",
+      "din": "00041245",
+      "canonical_name": "Nandan M. Nilekani",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00043265",
       "din": "00043265",
       "canonical_name": "Shikha Sharma",
@@ -2421,6 +2463,13 @@
       "director_key": "DIN_00043501",
       "din": "00043501",
       "canonical_name": "Kundapur Kamath",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_00045204",
+      "din": "00045204",
+      "canonical_name": "Nitin Paranjpe",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -2579,6 +2628,27 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_00162957",
+      "din": "00162957",
+      "canonical_name": "Deepak Kapoor",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_00164388",
+      "din": "00164388",
+      "canonical_name": "Manish Nuwal",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_00169343",
+      "din": "00169343",
+      "canonical_name": "Govind Iyer",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00171650",
       "din": "00171650",
       "canonical_name": "Damodar Mittal",
@@ -2675,6 +2745,13 @@
       "canonical_name": "Hemant Nerurkar",
       "aliases": [],
       "identity_status": "verified_din_in_issuer_filing"
+    },
+    {
+      "director_key": "DIN_00279727",
+      "din": "00279727",
+      "canonical_name": "Pramod Agrawal",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_00282877",
@@ -2845,6 +2922,20 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_00658059",
+      "din": "00658059",
+      "canonical_name": "Rohit Vaswani",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_00713547",
+      "din": "00713547",
+      "canonical_name": "Satyanarayan Nuwal",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_00770347",
       "din": "00770347",
       "canonical_name": "Pradip Manilal Kanakia",
@@ -2971,6 +3062,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_01641411",
+      "din": "01641411",
+      "canonical_name": "Sunita Maheshwari",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_01682810",
       "din": "01682810",
       "canonical_name": "Vibha Padalkar",
@@ -3002,6 +3100,13 @@
       "director_key": "DIN_01835605",
       "din": "01835605",
       "canonical_name": "Arun Misra",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_01876159",
+      "din": "01876159",
+      "canonical_name": "Salil Parekh",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3139,6 +3244,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_02449088",
+      "din": "02449088",
+      "canonical_name": "V. K. Sharma",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_02470485",
       "din": "02470485",
       "canonical_name": "Shersingh Khyalia",
@@ -3216,6 +3328,13 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_03083605",
+      "din": "03083605",
+      "canonical_name": "T. V. Narendran",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_03088095",
       "din": "03088095",
       "canonical_name": "Karan Adani",
@@ -3247,6 +3366,13 @@
       "director_key": "DIN_03213517",
       "din": "03213517",
       "canonical_name": "Anil Chaudhry",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_03268043",
+      "din": "03268043",
+      "canonical_name": "Sandeep Parekh",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3391,6 +3517,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_06417704",
+      "din": "06417704",
+      "canonical_name": "Harsh Kumar Bhanwala",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_06449636",
       "din": "06449636",
       "canonical_name": "Purvi Sheth",
@@ -3524,6 +3657,13 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_07104090",
+      "din": "07104090",
+      "canonical_name": "Suresh Menon",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_07115673",
       "din": "07115673",
       "canonical_name": "Abhijit Joshi",
@@ -3650,6 +3790,13 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_07565125",
+      "din": "07565125",
+      "canonical_name": "M. D. Ranganath",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_07574081",
       "din": "07574081",
       "canonical_name": "Amar Kaul",
@@ -3755,11 +3902,32 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_08049696",
+      "din": "08049696",
+      "canonical_name": "Rajiv Kumar",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_08073913",
       "din": "08073913",
       "canonical_name": "P M Prasad",
       "aliases": [],
       "identity_status": "verified_din_in_primary_source"
+    },
+    {
+      "director_key": "DIN_08104259",
+      "din": "08104259",
+      "canonical_name": "Abhay Bakre",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_08177291",
+      "din": "08177291",
+      "canonical_name": "Michael Gibbs",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
     },
     {
       "director_key": "DIN_08195141",
@@ -3814,6 +3982,13 @@
       "director_key": "DIN_08456879",
       "din": "08456879",
       "canonical_name": "Aryaman Vikram Birla",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_08466631",
+      "din": "08466631",
+      "canonical_name": "Santhosh Iyengar Keshavan",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3874,9 +4049,23 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_08614396",
+      "din": "08614396",
+      "canonical_name": "Sashidhar Jagdishan",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_08619076",
       "din": "08619076",
       "canonical_name": "Kenichiro Toyofuku",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_08644877",
+      "din": "08644877",
+      "canonical_name": "Jagdish Belwal",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3898,6 +4087,13 @@
       "director_key": "DIN_08756848",
       "din": "08756848",
       "canonical_name": "Bibhu Prasad Mahapatra",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_08773363",
+      "din": "08773363",
+      "canonical_name": "Dinesh Kumar Batra",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -3965,6 +4161,13 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_09101763",
+      "din": "09101763",
+      "canonical_name": "Chitra Nayak",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_09107884",
       "din": "09107884",
       "canonical_name": "Vijay Dube",
@@ -3996,6 +4199,13 @@
       "director_key": "DIN_09252235",
       "din": "09252235",
       "canonical_name": "Pankaj Kumar",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_09256690",
+      "din": "09256690",
+      "canonical_name": "Milind Deshmukh",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -4045,6 +4255,27 @@
       "director_key": "DIN_09396501",
       "din": "09396501",
       "canonical_name": "Manish Pareek",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_09400410",
+      "din": "09400410",
+      "canonical_name": "Lily Vadera",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_09402663",
+      "din": "09402663",
+      "canonical_name": "Sajal Jha",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_09414240",
+      "din": "09414240",
+      "canonical_name": "Shiv Tapasya Paswan",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -4147,9 +4378,23 @@
       "identity_status": "verified_din_in_primary_source"
     },
     {
+      "director_key": "DIN_09806168",
+      "din": "09806168",
+      "canonical_name": "Vamsi Rama Mohan Burra",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_10040521",
       "din": "10040521",
       "canonical_name": "Rajesh Kumar Dubey",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_10083454",
+      "din": "10083454",
+      "canonical_name": "Shekhar C. Mande",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -4196,6 +4441,20 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_10158134",
+      "din": "10158134",
+      "canonical_name": "Naveen Srivastava",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_10166891",
+      "din": "10166891",
+      "canonical_name": "Helene Auriol Potier",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_10174317",
       "din": "10174317",
       "canonical_name": "D Surendran",
@@ -4220,6 +4479,20 @@
       "director_key": "DIN_10255903",
       "din": "10255903",
       "canonical_name": "Amit Jhingran",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_10301390",
+      "din": "10301390",
+      "canonical_name": "Yatindra Dwivedi",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
+      "director_key": "DIN_10329445",
+      "din": "10329445",
+      "canonical_name": "Rashmi Prasad",
       "aliases": [],
       "identity_status": "verified_din_in_primary_filing"
     },
@@ -4343,6 +4616,13 @@
       "identity_status": "verified_din_in_primary_filing"
     },
     {
+      "director_key": "DIN_11585200",
+      "din": "11585200",
+      "canonical_name": "Diane Enberg Jurgens",
+      "aliases": [],
+      "identity_status": "verified_din_in_primary_filing"
+    },
+    {
       "director_key": "DIN_11690405",
       "din": "11690405",
       "canonical_name": "A. Amarnath",
@@ -4356,22 +4636,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:MAXHEALTH"
-    },
-    {
-      "director_key": "PROV_017dc3b18b5bd99ad37a",
-      "din": null,
-      "canonical_name": "Salil Parekh",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
-    },
-    {
-      "director_key": "PROV_01a3c0b09733f6ad82a9",
-      "din": null,
-      "canonical_name": "D. Sundaram",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
     },
     {
       "director_key": "PROV_01c730090582e584c4bf",
@@ -4454,14 +4718,6 @@
       "company_key": "NSE:NTPC"
     },
     {
-      "director_key": "PROV_0558f5eba0d06affb8de",
-      "din": null,
-      "canonical_name": "V. Srinivasa Rangan",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
-    },
-    {
       "director_key": "PROV_067f3013bf7a4166c7d6",
       "din": null,
       "canonical_name": "Bobby Parikh",
@@ -4492,14 +4748,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:ITC"
-    },
-    {
-      "director_key": "PROV_08a9151dcf6b5e5f1ece",
-      "din": null,
-      "canonical_name": "Deepak Kapoor",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:TATASTEEL"
     },
     {
       "director_key": "PROV_0a01be7877fd6ef0469d",
@@ -4534,14 +4782,6 @@
       "company_key": "NSE:TECHM"
     },
     {
-      "director_key": "PROV_0d66fa216761dd3fe07c",
-      "din": null,
-      "canonical_name": "Shiv Tapasya Paswan",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:POWERGRID"
-    },
-    {
       "director_key": "PROV_0da86b5ef4153d30ab98",
       "din": null,
       "canonical_name": "Puneet Chhatwal",
@@ -4574,28 +4814,12 @@
       "company_key": "NSE:HINDALCO"
     },
     {
-      "director_key": "PROV_0f1c7f10122b025468c2",
-      "din": null,
-      "canonical_name": "Sashidhar Jagdishan",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
-    },
-    {
       "director_key": "PROV_10c142bee60d85c3bd22",
       "din": null,
       "canonical_name": "Anil Agarwal",
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:VEDL"
-    },
-    {
-      "director_key": "PROV_111db195e1e6a51a6a6a",
-      "din": null,
-      "canonical_name": "Abhay Bakre",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:POWERGRID"
     },
     {
       "director_key": "PROV_1176b3b32ea78e819762",
@@ -4636,22 +4860,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:MOTHERSON"
-    },
-    {
-      "director_key": "PROV_139d13d7d413d941f64f",
-      "din": null,
-      "canonical_name": "Bharti Gupta Ramola",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:TATASTEEL"
-    },
-    {
-      "director_key": "PROV_145298150245bcb3e090",
-      "din": null,
-      "canonical_name": "Renu Sud Karnad",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
     },
     {
       "director_key": "PROV_145f7c398fe053080bb7",
@@ -4702,14 +4910,6 @@
       "company_key": "NSE:M&M"
     },
     {
-      "director_key": "PROV_171c9150f9f2ab93fc0b",
-      "din": null,
-      "canonical_name": "Yatindra Dwivedi",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:POWERGRID"
-    },
-    {
       "director_key": "PROV_172decacfd9c7d4fe12f",
       "din": null,
       "canonical_name": "James Abraham",
@@ -4732,14 +4932,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:PIDILITIND"
-    },
-    {
-      "director_key": "PROV_188dd01907cf3f095288",
-      "din": null,
-      "canonical_name": "Milind Deshmukh",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:SOLARINDS"
     },
     {
       "director_key": "PROV_192e354a7549ed04a3f9",
@@ -4772,14 +4964,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:ICICIBANK"
-    },
-    {
-      "director_key": "PROV_1ce3e8f742f107e271d2",
-      "din": null,
-      "canonical_name": "Rashmi Prasad",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:SOLARINDS"
     },
     {
       "director_key": "PROV_1d880f80743e92f1c281",
@@ -5022,14 +5206,6 @@
       "company_key": "NSE:NESTLEIND"
     },
     {
-      "director_key": "PROV_30b265043fa32b4e2917",
-      "din": null,
-      "canonical_name": "Rohit Vaswani",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:POWERGRID"
-    },
-    {
       "director_key": "PROV_32726bbaf796094012e6",
       "din": null,
       "canonical_name": "Vipul Chandra",
@@ -5116,14 +5292,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:ICICIBANK"
-    },
-    {
-      "director_key": "PROV_3a8b0e5849fbe69373b8",
-      "din": null,
-      "canonical_name": "Chitra Nayak",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
     },
     {
       "director_key": "PROV_3b108a5070ca8c26521c",
@@ -5398,14 +5566,6 @@
       "company_key": "NSE:TATACONSUM"
     },
     {
-      "director_key": "PROV_4defc072834ecfafbe00",
-      "din": null,
-      "canonical_name": "Harsh Kumar Bhanwala",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
-    },
-    {
       "director_key": "PROV_4ea3c6db90b46d38629d",
       "din": null,
       "canonical_name": "Uday Kotak",
@@ -5428,14 +5588,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:PIDILITIND"
-    },
-    {
-      "director_key": "PROV_502c42fdb02230ca35a7",
-      "din": null,
-      "canonical_name": "Vamsi Rama Mohan Burra",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:POWERGRID"
     },
     {
       "director_key": "PROV_506b6b6f1cf2019fcbf9",
@@ -5630,14 +5782,6 @@
       "company_key": "NSE:SHRIRAMFIN"
     },
     {
-      "director_key": "PROV_5a272003d3e3c9394b9f",
-      "din": null,
-      "canonical_name": "Govind Iyer",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
-    },
-    {
       "director_key": "PROV_5aad8a8c7c85d2b4c9c4",
       "din": null,
       "canonical_name": "Shinichi Fujinami",
@@ -5734,14 +5878,6 @@
       "company_key": "NSE:KOTAKBANK"
     },
     {
-      "director_key": "PROV_613ec2c16698fe8cdafa",
-      "din": null,
-      "canonical_name": "Naveen Srivastava",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:POWERGRID"
-    },
-    {
       "director_key": "PROV_6143d9cf6b14973339db",
       "din": null,
       "canonical_name": "Rajashree Birla",
@@ -5780,14 +5916,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:MOTHERSON"
-    },
-    {
-      "director_key": "PROV_63451d148ffd47206f1a",
-      "din": null,
-      "canonical_name": "Manish Nuwal",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:SOLARINDS"
     },
     {
       "director_key": "PROV_637f1b73c04f4e8a3175",
@@ -5830,14 +5958,6 @@
       "company_key": "NSE:SHRIRAMFIN"
     },
     {
-      "director_key": "PROV_6618a38214fd80b595a3",
-      "din": null,
-      "canonical_name": "Saurabh Agrawal",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:TATASTEEL"
-    },
-    {
       "director_key": "PROV_66674f20f75958714475",
       "din": null,
       "canonical_name": "Ravi Kant Jaipuria",
@@ -5868,14 +5988,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:NESTLEIND"
-    },
-    {
-      "director_key": "PROV_67dd32446c1e59c1c98d",
-      "din": null,
-      "canonical_name": "Dinesh Kumar Batra",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:SOLARINDS"
     },
     {
       "director_key": "PROV_6842cf78bd7efe3cb6fa",
@@ -6102,14 +6214,6 @@
       "company_key": "NSE:ICICIBANK"
     },
     {
-      "director_key": "PROV_7fc6be4d2ba2f98bae6b",
-      "din": null,
-      "canonical_name": "Shekhar C. Mande",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:TATASTEEL"
-    },
-    {
       "director_key": "PROV_8053b80362275441bb32",
       "din": null,
       "canonical_name": "V. K. Viswanathan",
@@ -6132,14 +6236,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:IOC"
-    },
-    {
-      "director_key": "PROV_829298b25bfc50ca8ff7",
-      "din": null,
-      "canonical_name": "Sandeep Parekh",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
     },
     {
       "director_key": "PROV_829d3041925443ddc8a3",
@@ -6262,14 +6358,6 @@
       "company_key": "NSE:TECHM"
     },
     {
-      "director_key": "PROV_8ee2b770f79e3d9c734f",
-      "din": null,
-      "canonical_name": "Nandan M. Nilekani",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
-    },
-    {
       "director_key": "PROV_8f689f82fa5cf7ce6df2",
       "din": null,
       "canonical_name": "Bhadresh Shah",
@@ -6358,14 +6446,6 @@
       "company_key": "NSE:ITC"
     },
     {
-      "director_key": "PROV_92475bda130bc0cdc8b6",
-      "din": null,
-      "canonical_name": "Pramod Agrawal",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:TATASTEEL"
-    },
-    {
       "director_key": "PROV_930930d686a7269f8291",
       "din": null,
       "canonical_name": "R. Gopalan",
@@ -6406,28 +6486,12 @@
       "company_key": "NSE:NESTLEIND"
     },
     {
-      "director_key": "PROV_99178293238d4e149216",
-      "din": null,
-      "canonical_name": "Lily Vadera",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
-    },
-    {
       "director_key": "PROV_992e8f1661141f8ca4b5",
       "din": null,
       "canonical_name": "George Alexander",
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:MUTHOOTFIN"
-    },
-    {
-      "director_key": "PROV_9973b4a04687a2c2dd7d",
-      "din": null,
-      "canonical_name": "T. V. Narendran",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:TATASTEEL"
     },
     {
       "director_key": "PROV_9afe3f21aadacb3ffc11",
@@ -7654,14 +7718,6 @@
       "company_key": "NSE:POWERGRID"
     },
     {
-      "director_key": "PROV_a2e6659304243b97659f",
-      "din": null,
-      "canonical_name": "Helene Auriol Potier",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
-    },
-    {
       "director_key": "PROV_a2fb14bc66eac9f3db92",
       "din": null,
       "canonical_name": "B. Sriram",
@@ -7780,14 +7836,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:ENRIN"
-    },
-    {
-      "director_key": "PROV_add4f6ddadb59b7fb64c",
-      "din": null,
-      "canonical_name": "Michael Gibbs",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
     },
     {
       "director_key": "PROV_ae275e8b32ee3d95427a",
@@ -7934,14 +7982,6 @@
       "company_key": "NSE:LTM"
     },
     {
-      "director_key": "PROV_b868becf3afcf41c9a26",
-      "din": null,
-      "canonical_name": "Rajiv Kumar",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
-    },
-    {
       "director_key": "PROV_b96f37d5559031e189a4",
       "din": null,
       "canonical_name": "Jaikumar Srinivasan",
@@ -7964,14 +8004,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:ITC"
-    },
-    {
-      "director_key": "PROV_bac2a66aa6bfce9409a8",
-      "din": null,
-      "canonical_name": "Santhosh Iyengar Keshavan",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
     },
     {
       "director_key": "PROV_bac7a452a22f77536468",
@@ -8190,22 +8222,6 @@
       "company_key": "NSE:ITC"
     },
     {
-      "director_key": "PROV_cb5658305aa9d0e68e54",
-      "din": null,
-      "canonical_name": "Sajal Jha",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:POWERGRID"
-    },
-    {
-      "director_key": "PROV_cc2c931a76ea2b3d307a",
-      "din": null,
-      "canonical_name": "Sunita Maheshwari",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
-    },
-    {
       "director_key": "PROV_cc43f9ec101479febb46",
       "din": null,
       "canonical_name": "Sanjay V. Bhandarkar",
@@ -8220,22 +8236,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:MAZDOCK"
-    },
-    {
-      "director_key": "PROV_ccc879ab0a6447d404d1",
-      "din": null,
-      "canonical_name": "Nitin Paranjpe",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
-    },
-    {
-      "director_key": "PROV_cdfb4493d88293f8ecb1",
-      "din": null,
-      "canonical_name": "Diane Enberg Jurgens",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
     },
     {
       "director_key": "PROV_ce3d0b21da3781f1add4",
@@ -8350,14 +8350,6 @@
       "company_key": "NSE:PIDILITIND"
     },
     {
-      "director_key": "PROV_d33ea193af00d94e31d6",
-      "din": null,
-      "canonical_name": "Kaizad M. Bharucha",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
-    },
-    {
       "director_key": "PROV_d4514c84e0c9d0f454a6",
       "din": null,
       "canonical_name": "N. Chandrasekaran",
@@ -8446,14 +8438,6 @@
       "company_key": "NSE:UNITDSPR"
     },
     {
-      "director_key": "PROV_dcb36217074323250ac5",
-      "din": null,
-      "canonical_name": "Satyanarayan Nuwal",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:SOLARINDS"
-    },
-    {
       "director_key": "PROV_dd4266366e947c3ff5d8",
       "din": null,
       "canonical_name": "Priya Agarwal",
@@ -8484,14 +8468,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:TORNTPHARM"
-    },
-    {
-      "director_key": "PROV_de3d025d603fbb199e39",
-      "din": null,
-      "canonical_name": "Keki M. Mistry",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
     },
     {
       "director_key": "PROV_de8c9fa305a9c85ba529",
@@ -8566,14 +8542,6 @@
       "company_key": "NSE:ICICIBANK"
     },
     {
-      "director_key": "PROV_e5917d56919cc07eb0cf",
-      "din": null,
-      "canonical_name": "M. D. Ranganath",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:HDFCBANK"
-    },
-    {
       "director_key": "PROV_e680a52c2586bbd831da",
       "din": null,
       "canonical_name": "Varun Jaipuria",
@@ -8590,28 +8558,12 @@
       "company_key": "NSE:IOC"
     },
     {
-      "director_key": "PROV_e7099c5843f38348319c",
-      "din": null,
-      "canonical_name": "Koushik Chatterjee",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:TATASTEEL"
-    },
-    {
       "director_key": "PROV_e73b79d40cd4820c8aa4",
       "din": null,
       "canonical_name": "Kavinder Singh",
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:PIDILITIND"
-    },
-    {
-      "director_key": "PROV_e84b87b8a2307f05b6bb",
-      "din": null,
-      "canonical_name": "Bobby Parikh",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:INFY"
     },
     {
       "director_key": "PROV_e86722358b5d0d612cfc",
@@ -8694,14 +8646,6 @@
       "company_key": "NSE:JIOFIN"
     },
     {
-      "director_key": "PROV_efb2fbefbec83747398c",
-      "din": null,
-      "canonical_name": "Suresh Menon",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:SOLARINDS"
-    },
-    {
       "director_key": "PROV_efe489e7d4737ca8f68b",
       "din": null,
       "canonical_name": "K. K. Maheshwari",
@@ -8740,14 +8684,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:INDHOTEL"
-    },
-    {
-      "director_key": "PROV_f368deb1025dd5b91370",
-      "din": null,
-      "canonical_name": "V. K. Sharma",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:TATASTEEL"
     },
     {
       "director_key": "PROV_f3acab54576262599836",
@@ -8884,14 +8820,6 @@
       "aliases": [],
       "identity_status": "company_scoped_provisional_no_din",
       "company_key": "NSE:JSWSTEEL"
-    },
-    {
-      "director_key": "PROV_fc5929c66f5a8bb12058",
-      "din": null,
-      "canonical_name": "Jagdish Belwal",
-      "aliases": [],
-      "identity_status": "company_scoped_provisional_no_din",
-      "company_key": "NSE:SOLARINDS"
     },
     {
       "director_key": "PROV_fc62768905289f4f042c",
@@ -14414,7 +14342,37 @@
     },
     {
       "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_0558f5eba0d06affb8de",
+      "director_key": "DIN_00008064",
+      "raw_designation": "Non-Executive (Non-Independent) Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "director_key": "DIN_00008886",
+      "raw_designation": "Non-Executive (Non-Independent) Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "director_key": "DIN_00030248",
       "raw_designation": "Executive Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -14429,37 +14387,7 @@
     },
     {
       "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_0f1c7f10122b025468c2",
-      "raw_designation": "Managing Director & Chief Executive Officer",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_145298150245bcb3e090",
-      "raw_designation": "Non-Executive (Non-Independent) Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_4defc072834ecfafbe00",
+      "director_key": "DIN_01641411",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -14474,82 +14402,7 @@
     },
     {
       "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_829298b25bfc50ca8ff7",
-      "raw_designation": "Independent Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_99178293238d4e149216",
-      "raw_designation": "Independent Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_b868becf3afcf41c9a26",
-      "raw_designation": "Part-Time Chairman and Additional (Independent) Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_bac2a66aa6bfce9409a8",
-      "raw_designation": "Independent Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_cc2c931a76ea2b3d307a",
-      "raw_designation": "Independent Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_d33ea193af00d94e31d6",
+      "director_key": "DIN_02490648",
       "raw_designation": "Deputy Managing Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -14564,8 +14417,8 @@
     },
     {
       "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_de3d025d603fbb199e39",
-      "raw_designation": "Non-Executive (Non-Independent) Director",
+      "director_key": "DIN_03268043",
+      "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
       "appointment_date_reason": "not_disclosed_in_reviewed_source",
@@ -14579,7 +14432,82 @@
     },
     {
       "company_key": "NSE:HDFCBANK",
-      "director_key": "PROV_e5917d56919cc07eb0cf",
+      "director_key": "DIN_06417704",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "director_key": "DIN_07565125",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "director_key": "DIN_08049696",
+      "raw_designation": "Part-Time Chairman and Additional (Independent) Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "director_key": "DIN_08466631",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "director_key": "DIN_08614396",
+      "raw_designation": "Managing Director & Chief Executive Officer",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_HDFCBANK_WEB_20260809",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "director_key": "DIN_09400410",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -15719,22 +15647,7 @@
     },
     {
       "company_key": "NSE:INFY",
-      "director_key": "PROV_017dc3b18b5bd99ad37a",
-      "raw_designation": "Chief Executive Officer and Managing Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_INFY_20260423",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:INFY",
-      "director_key": "PROV_01a3c0b09733f6ad82a9",
+      "director_key": "DIN_00016304",
       "raw_designation": "Lead Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -15749,7 +15662,7 @@
     },
     {
       "company_key": "NSE:INFY",
-      "director_key": "PROV_3a8b0e5849fbe69373b8",
+      "director_key": "DIN_00019437",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -15764,22 +15677,7 @@
     },
     {
       "company_key": "NSE:INFY",
-      "director_key": "PROV_5a272003d3e3c9394b9f",
-      "raw_designation": "Independent Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_INFY_20260423",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:INFY",
-      "director_key": "PROV_8ee2b770f79e3d9c734f",
+      "director_key": "DIN_00041245",
       "raw_designation": "Non-executive and Non-independent Chairman",
       "appointment_status": "current",
       "appointment_date": null,
@@ -15794,7 +15692,7 @@
     },
     {
       "company_key": "NSE:INFY",
-      "director_key": "PROV_a2e6659304243b97659f",
+      "director_key": "DIN_00045204",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -15809,7 +15707,7 @@
     },
     {
       "company_key": "NSE:INFY",
-      "director_key": "PROV_add4f6ddadb59b7fb64c",
+      "director_key": "DIN_00169343",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -15824,7 +15722,22 @@
     },
     {
       "company_key": "NSE:INFY",
-      "director_key": "PROV_ccc879ab0a6447d404d1",
+      "director_key": "DIN_01876159",
+      "raw_designation": "Chief Executive Officer and Managing Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_INFY_20260423",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "director_key": "DIN_08177291",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -15839,7 +15752,7 @@
     },
     {
       "company_key": "NSE:INFY",
-      "director_key": "PROV_cdfb4493d88293f8ecb1",
+      "director_key": "DIN_09101763",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -15854,7 +15767,22 @@
     },
     {
       "company_key": "NSE:INFY",
-      "director_key": "PROV_e84b87b8a2307f05b6bb",
+      "director_key": "DIN_10166891",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_INFY_20260423",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "director_key": "DIN_11585200",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -19379,7 +19307,7 @@
     },
     {
       "company_key": "NSE:POWERGRID",
-      "director_key": "PROV_0d66fa216761dd3fe07c",
+      "director_key": "DIN_00658059",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -19394,7 +19322,7 @@
     },
     {
       "company_key": "NSE:POWERGRID",
-      "director_key": "PROV_111db195e1e6a51a6a6a",
+      "director_key": "DIN_08104259",
       "raw_designation": "Government Nominee Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -19409,8 +19337,8 @@
     },
     {
       "company_key": "NSE:POWERGRID",
-      "director_key": "PROV_171c9150f9f2ab93fc0b",
-      "raw_designation": "Director (Personnel)",
+      "director_key": "DIN_09402663",
+      "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
       "appointment_date_reason": "not_disclosed_in_reviewed_source",
@@ -19424,8 +19352,53 @@
     },
     {
       "company_key": "NSE:POWERGRID",
-      "director_key": "PROV_30b265043fa32b4e2917",
+      "director_key": "DIN_09414240",
       "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_POWERGRID_AGM_TRANSCRIPT",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "director_key": "DIN_09806168",
+      "raw_designation": "Director (Projects)",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_POWERGRID_AGM_TRANSCRIPT",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "director_key": "DIN_10158134",
+      "raw_designation": "Director (Operations)",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_POWERGRID_AGM_TRANSCRIPT",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:POWERGRID",
+      "director_key": "DIN_10301390",
+      "raw_designation": "Director (Personnel)",
       "appointment_status": "current",
       "appointment_date": null,
       "appointment_date_reason": "not_disclosed_in_reviewed_source",
@@ -19454,53 +19427,8 @@
     },
     {
       "company_key": "NSE:POWERGRID",
-      "director_key": "PROV_502c42fdb02230ca35a7",
-      "raw_designation": "Director (Projects)",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_POWERGRID_AGM_TRANSCRIPT",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:POWERGRID",
-      "director_key": "PROV_613ec2c16698fe8cdafa",
-      "raw_designation": "Director (Operations)",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_POWERGRID_AGM_TRANSCRIPT",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:POWERGRID",
       "director_key": "PROV_a2cb7fdc69fa38dcb1ea",
       "raw_designation": "Director (Finance) & CFO",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_POWERGRID_AGM_TRANSCRIPT",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:POWERGRID",
-      "director_key": "PROV_cb5658305aa9d0e68e54",
-      "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
       "appointment_date_reason": "not_disclosed_in_reviewed_source",
@@ -20579,37 +20507,7 @@
     },
     {
       "company_key": "NSE:SOLARINDS",
-      "director_key": "PROV_188dd01907cf3f095288",
-      "raw_designation": "Executive Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_SOLARINDS_20250331",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:SOLARINDS",
-      "director_key": "PROV_1ce3e8f742f107e271d2",
-      "raw_designation": "Independent Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_SOLARINDS_20250331",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:SOLARINDS",
-      "director_key": "PROV_63451d148ffd47206f1a",
+      "director_key": "DIN_00164388",
       "raw_designation": "Managing Director and Chief Executive Officer",
       "appointment_status": "current",
       "appointment_date": null,
@@ -20624,7 +20522,82 @@
     },
     {
       "company_key": "NSE:SOLARINDS",
-      "director_key": "PROV_67dd32446c1e59c1c98d",
+      "director_key": "DIN_00713547",
+      "raw_designation": "Chairman and Non-Executive Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_SOLARINDS_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "director_key": "DIN_07104090",
+      "raw_designation": "Executive Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_SOLARINDS_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "director_key": "DIN_08644877",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_SOLARINDS_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "director_key": "DIN_08773363",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_SOLARINDS_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "director_key": "DIN_09256690",
+      "raw_designation": "Executive Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_SOLARINDS_20250331",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:SOLARINDS",
+      "director_key": "DIN_10329445",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -20640,51 +20613,6 @@
     {
       "company_key": "NSE:SOLARINDS",
       "director_key": "PROV_8198cbf8e6fa188dcf9f",
-      "raw_designation": "Independent Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_SOLARINDS_20250331",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:SOLARINDS",
-      "director_key": "PROV_dcb36217074323250ac5",
-      "raw_designation": "Chairman and Non-Executive Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_SOLARINDS_20250331",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:SOLARINDS",
-      "director_key": "PROV_efb2fbefbec83747398c",
-      "raw_designation": "Executive Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_SOLARINDS_20250331",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:SOLARINDS",
-      "director_key": "PROV_fc5929c66f5a8bb12058",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -21224,6 +21152,21 @@
     },
     {
       "company_key": "NSE:TATASTEEL",
+      "director_key": "DIN_00004989",
+      "raw_designation": "Executive Director and Chief Financial Officer",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_TATASTEEL_20260515",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
       "director_key": "DIN_00024713",
       "raw_designation": "Vice-Chairman, Non-Executive Director",
       "appointment_status": "current",
@@ -21239,7 +21182,7 @@
     },
     {
       "company_key": "NSE:TATASTEEL",
-      "director_key": "PROV_08a9151dcf6b5e5f1ece",
+      "director_key": "DIN_00162957",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -21254,7 +21197,7 @@
     },
     {
       "company_key": "NSE:TATASTEEL",
-      "director_key": "PROV_139d13d7d413d941f64f",
+      "director_key": "DIN_00279727",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -21269,7 +21212,22 @@
     },
     {
       "company_key": "NSE:TATASTEEL",
-      "director_key": "PROV_6618a38214fd80b595a3",
+      "director_key": "DIN_00356188",
+      "raw_designation": "Independent Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_TATASTEEL_20260515",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "director_key": "DIN_02144558",
       "raw_designation": "Non-Executive Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -21284,7 +21242,7 @@
     },
     {
       "company_key": "NSE:TATASTEEL",
-      "director_key": "PROV_7fc6be4d2ba2f98bae6b",
+      "director_key": "DIN_02449088",
       "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
@@ -21299,23 +21257,23 @@
     },
     {
       "company_key": "NSE:TATASTEEL",
-      "director_key": "PROV_92475bda130bc0cdc8b6",
-      "raw_designation": "Independent Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_TATASTEEL_20260515",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:TATASTEEL",
-      "director_key": "PROV_9973b4a04687a2c2dd7d",
+      "director_key": "DIN_03083605",
       "raw_designation": "CEO & Managing Director",
+      "appointment_status": "current",
+      "appointment_date": null,
+      "appointment_date_reason": "not_disclosed_in_reviewed_source",
+      "reappointment_date": null,
+      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
+      "cessation_date": null,
+      "cessation_date_reason": "not_applicable_current_at_source_period",
+      "source_id": "SRC_BOARD_TATASTEEL_20260515",
+      "evidence_locator": "Board composition table",
+      "verification_status": "verified_at_primary_source_period"
+    },
+    {
+      "company_key": "NSE:TATASTEEL",
+      "director_key": "DIN_10083454",
+      "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
       "appointment_date_reason": "not_disclosed_in_reviewed_source",
@@ -21331,36 +21289,6 @@
       "company_key": "NSE:TATASTEEL",
       "director_key": "PROV_b0753491833331420a8a",
       "raw_designation": "Chairman, Non-Executive Director",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_TATASTEEL_20260515",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:TATASTEEL",
-      "director_key": "PROV_e7099c5843f38348319c",
-      "raw_designation": "Executive Director and Chief Financial Officer",
-      "appointment_status": "current",
-      "appointment_date": null,
-      "appointment_date_reason": "not_disclosed_in_reviewed_source",
-      "reappointment_date": null,
-      "reappointment_date_reason": "not_disclosed_in_reviewed_source",
-      "cessation_date": null,
-      "cessation_date_reason": "not_applicable_current_at_source_period",
-      "source_id": "SRC_BOARD_TATASTEEL_20260515",
-      "evidence_locator": "Board composition table",
-      "verification_status": "verified_at_primary_source_period"
-    },
-    {
-      "company_key": "NSE:TATASTEEL",
-      "director_key": "PROV_f368deb1025dd5b91370",
-      "raw_designation": "Independent Director",
       "appointment_status": "current",
       "appointment_date": null,
       "appointment_date_reason": "not_disclosed_in_reviewed_source",
@@ -23915,15 +23843,15 @@
       "company_key": "NSE:POWERGRID",
       "canonical_url": "https://www.powergrid.in/sites/default/files/agm_egm_files/TranscriptofAGM_Final.pdf",
       "source_type": "issuer_agm_transcript",
-      "reporting_period": "Latest indexed issuer AGM transcript; effective date not stated in extracted metadata",
-      "period_end_date": null,
+      "reporting_period": "AGM26August2025; current atsourceperiod only",
+      "period_end_date": "2025-08-26",
       "retrieved_at": "2026-08-09T00:00:00+05:30",
       "verified_at": "2026-08-09T00:00:00+05:30",
       "document_sha256": null,
       "evidence_locator": "Opening Board introductions by Company Secretary, page 1",
       "review_status": "primary_verified_fallback",
       "is_fallback": true,
-      "staleness_reason": "Exact AGM/effective date not disclosed in indexed extraction."
+      "staleness_reason": "PredatesJune2026preferredquarter; some independentdirector one-yearterms mayexpirebeforeAugust2026 andcontinuation isunverified."
     },
     {
       "source_id": "SRC_BOARD_RELIANCE_20250331",

@@ -1,8 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import ReactECharts from 'echarts-for-react'
-import { logoUrl, PALETTE } from '../components/GraphCanvas'
+import { logoUrl, PALETTE } from '../lib/logos'
 import { useDuckDB } from '../db/useDuckDB'
-import type { GraphEdge, GraphMetric, GraphNode } from '../types'
+import { useAsyncData } from '../db/useAsyncData'
+import { DataStatus } from '../components/DataStatus'
+import { Pagination } from '../components/Pagination'
+import { cessationLabel, displayDate, displayRole } from '../lib/board'
 
 type View = 'directors' | 'companies' | 'interlocks'
 type RawRow = Record<string, unknown>
@@ -44,6 +48,9 @@ interface Appointment {
   cessationDate: string
   snapshotDate: string
   sourceId: string
+  appointmentDateReason?: string
+  reappointmentDateReason?: string
+  cessationDateReason?: string
 }
 
 interface Committee {
@@ -74,6 +81,15 @@ interface SharedPair {
   companyIds: string[]
 }
 
+interface IdentityEvidence {
+  director_key: string
+  company_key: string
+  verified_din: string
+  identity_source_id: string
+  evidence_locator: string
+  reviewed_at: string
+}
+
 interface BoardData {
   companies: Company[]
   directors: Director[]
@@ -81,10 +97,11 @@ interface BoardData {
   committees: Committee[]
   sources: Source[]
   typed: boolean
+  identityEvidence: IdentityEvidence[]
 }
 
 const EMPTY_DATA: BoardData = {
-  companies: [], directors: [], appointments: [], committees: [], sources: [], typed: false,
+  companies: [], directors: [], appointments: [], committees: [], sources: [], typed: false, identityEvidence: [],
 }
 
 const text = (row: RawRow, ...keys: string[]) => {
@@ -107,7 +124,7 @@ const currentCoverage = (status: string) => ['reviewed_complete', 'reviewed_curr
 
 function normalizeTyped(
   companyRows: RawRow[], directorRows: RawRow[], appointmentRows: RawRow[],
-  committeeRows: RawRow[], sourceRows: RawRow[], metricRows: RawRow[],
+  committeeRows: RawRow[], sourceRows: RawRow[], metricRows: RawRow[], identityEvidence: IdentityEvidence[],
 ): BoardData {
   const metrics = new Map(metricRows.map(row => [text(row, 'node_id', 'director_id', 'director_key'), row]))
   const companies = companyRows.map(row => ({
@@ -139,14 +156,17 @@ function normalizeTyped(
     companyId: text(row, 'company_id', 'company_key', 'company_node_id'),
     directorId: text(row, 'director_id', 'director_key', 'director_node_id'),
     designation: text(row, 'designation_raw', 'raw_designation', 'designation', 'role'),
-    executiveStatus: row.is_executive !== undefined ? (bool(row, 'is_executive') ? 'Executive' : 'Non-executive') : text(row, 'executive_status', 'executive_role'),
+    executiveStatus: bool(row, 'is_executive') ? 'Executive' : /non[ -]?executive/i.test(text(row, 'raw_designation', 'designation_raw')) ? 'Non-executive' : text(row, 'executive_status', 'executive_role'),
     independenceStatus: bool(row, 'is_independent') ? 'Independent' : text(row, 'independence_status', 'independence_role'),
     promoterStatus: bool(row, 'is_promoter') ? 'Promoter' : text(row, 'promoter_status', 'promoter_role'),
     chairperson: bool(row, 'is_chairperson', 'chairperson'),
     status: text(row, 'appointment_status', 'status') || 'current',
-    appointmentDate: text(row, 'appointment_date', 'appointment_date_reason') || 'Not disclosed',
-    reappointmentDate: text(row, 'reappointment_date', 'reappointment_date_reason'),
-    cessationDate: text(row, 'cessation_date', 'cessation_date_reason'),
+    appointmentDate: text(row, 'appointment_date'),
+    appointmentDateReason: text(row, 'appointment_date_reason'),
+    reappointmentDate: text(row, 'reappointment_date'),
+    reappointmentDateReason: text(row, 'reappointment_date_reason'),
+    cessationDate: text(row, 'cessation_date'),
+    cessationDateReason: text(row, 'cessation_date_reason'),
     snapshotDate: text(row, 'snapshot_date'),
     sourceId: text(row, 'source_id'),
   })).filter(row => row.companyId && row.directorId)
@@ -168,29 +188,23 @@ function normalizeTyped(
     reviewStatus: text(row, 'review_status'),
     fallback: bool(row, 'is_fallback', 'fallback'),
   })).filter(row => row.id)
-  return { companies, directors, appointments, committees, sources, typed: true }
+  return { companies, directors, appointments, committees, sources, typed: true, identityEvidence }
 }
 
 function roleLabel(appointment: Appointment) {
-  return [
+  return displayRole(appointment.designation, [
     appointment.chairperson ? 'Chairperson' : '',
     appointment.executiveStatus,
     appointment.independenceStatus,
     appointment.promoterStatus,
-  ].filter(Boolean).join(' · ') || appointment.designation || 'Director'
+  ])
 }
 
 function isProvisionalIdentity(director: Director) {
   return director.identityStatus.toLowerCase().includes('provisional')
 }
 
-function safeDate(value: string) {
-  if (!value) return '—'
-  const parsed = new Date(value)
-  return Number.isNaN(parsed.valueOf()) ? value.replaceAll('_', ' ') : parsed.toLocaleDateString('en-IN', {
-    day: '2-digit', month: 'short', year: 'numeric',
-  })
-}
+const safeDate = displayDate
 
 function Badge({ children, tone = 'slate' }: { children: React.ReactNode; tone?: 'slate' | 'violet' | 'amber' | 'emerald' | 'rose' }) {
   const colors = {
@@ -210,73 +224,32 @@ function EvidenceLink({ source }: { source?: Source }) {
 }
 
 export function BoardInterlocks() {
-  const { query, ready, loading } = useDuckDB()
-  const [data, setData] = useState<BoardData>(EMPTY_DATA)
+  const { query, ready, dbLoading, dbError, retryDB } = useDuckDB()
+  const [searchParams] = useSearchParams()
   const [view, setView] = useState<View>('directors')
   const [search, setSearch] = useState('')
   const [companyFilter, setCompanyFilter] = useState('')
   const [roleFilter, setRoleFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('current')
   const [boardFilter, setBoardFilter] = useState('all')
-  const [selectedDirector, setSelectedDirector] = useState<string | null>(null)
+  const [selectedDirector, setSelectedDirector] = useState<string | null>(searchParams.get('director'))
   const [selectedCompany, setSelectedCompany] = useState<string | null>(null)
   const [selectedPair, setSelectedPair] = useState<[string, string] | null>(null)
   const [showExternal, setShowExternal] = useState(false)
-  const [loadError, setLoadError] = useState('')
-
-  useEffect(() => {
-    if (!ready) return
-    let cancelled = false
-    async function load() {
-      try {
-        const [companies, directors, appointments, committees, sources, metrics] = await Promise.all([
-          query<RawRow>(`SELECT * FROM parquet_scan('company_universe.parquet')`, ['company_universe.parquet']),
-          query<RawRow>(`SELECT * FROM parquet_scan('directors.parquet')`, ['directors.parquet']),
-          query<RawRow>(`SELECT * FROM parquet_scan('board_appointments.parquet')`, ['board_appointments.parquet']),
-          query<RawRow>(`SELECT * FROM parquet_scan('board_committees.parquet')`, ['board_committees.parquet']),
-          query<RawRow>(`SELECT * FROM parquet_scan('director_sources.parquet')`, ['director_sources.parquet']),
-          query<RawRow>(`SELECT * FROM parquet_scan('board_metrics.parquet')`, ['board_metrics.parquet']),
-        ])
-        if (!cancelled) setData(normalizeTyped(companies, directors, appointments, committees, sources, metrics))
-      } catch (typedError) {
-        try {
-          const [directorRows, companyRows, edgeRows, metricRows] = await Promise.all([
-            query<GraphNode>(`SELECT * FROM parquet_scan('nodes.parquet') WHERE node_type = 'director'`, ['nodes.parquet']),
-            query<GraphNode>(`SELECT * FROM parquet_scan('nodes.parquet') WHERE node_type IN ('company','bank')`, ['nodes.parquet']),
-            query<GraphEdge>(`SELECT * FROM parquet_scan('edges.parquet') WHERE edge_type = 'board_member'`, ['edges.parquet']),
-            query<GraphMetric>(`SELECT * FROM parquet_scan('graph_metrics.parquet')`, ['graph_metrics.parquet']),
-          ])
-          const metrics = new Map(metricRows.map(row => [row.node_id, row]))
-          const legacy: BoardData = {
-            typed: false,
-            companies: companyRows.map(row => ({
-              id: row.node_id, name: row.name, nseSymbol: row.node_id.replace(/\.NS$/, ''), sector: row.sector,
-              groupName: row.group_name, inNifty100: true, snapshotDate: '', coverageStatus: 'legacy partial',
-              marketCapCr: Number(row.market_cap_cr),
-            })),
-            directors: directorRows.map(row => {
-              const metric = metrics.get(row.node_id)
-              return { id: row.node_id, din: row.node_id.replace(/^DIR_/, ''), name: row.name, identityStatus: 'verified',
-                degree: Number(metric?.degree ?? 0), betweenness: Number(metric?.betweenness_centrality ?? 0), pagerank: Number(metric?.pagerank ?? 0) }
-            }),
-            appointments: edgeRows.map((row, index) => ({
-              id: row.edge_id || `legacy-${index}`, companyId: row.target_id, directorId: row.source_id,
-              designation: 'Director', executiveStatus: '', independenceStatus: '', promoterStatus: '', chairperson: false,
-              status: 'current', appointmentDate: 'Not disclosed', reappointmentDate: '', cessationDate: '',
-              snapshotDate: '', sourceId: '',
-            })),
-            committees: [], sources: [],
-          }
-          if (!cancelled) setData(legacy)
-        } catch (legacyError) {
-          console.error(typedError, legacyError)
-          if (!cancelled) setLoadError('The board datasets could not be loaded. Please refresh and try again.')
-        }
-      }
-    }
-    load()
-    return () => { cancelled = true }
-  }, [ready, query])
+  const load = useCallback(async () => {
+    const [companies, directors, appointments, committees, sources, metrics, identityEvidence] = await Promise.all([
+      query<RawRow>(`SELECT * FROM parquet_scan('company_universe.parquet')`, ['company_universe.parquet']),
+      query<RawRow>(`SELECT * FROM parquet_scan('directors.parquet')`, ['directors.parquet']),
+      query<RawRow>(`SELECT * FROM parquet_scan('board_appointments.parquet')`, ['board_appointments.parquet']),
+      query<RawRow>(`SELECT * FROM parquet_scan('board_committees.parquet')`, ['board_committees.parquet']),
+      query<RawRow>(`SELECT * FROM parquet_scan('sources.parquet')`, ['sources.parquet']),
+      query<RawRow>(`SELECT * FROM parquet_scan('board_metrics.parquet')`, ['board_metrics.parquet']),
+      query<IdentityEvidence>(`SELECT * FROM parquet_scan('identity_evidence.parquet')`, ['identity_evidence.parquet']),
+    ])
+    return normalizeTyped(companies, directors, appointments, committees, sources, metrics, identityEvidence)
+  }, [query])
+  const resource = useAsyncData(ready, load, EMPTY_DATA)
+  const data = resource.data
 
   const companyMap = useMemo(() => new Map(data.companies.map(company => [company.id, company])), [data.companies])
   const directorMap = useMemo(() => new Map(data.directors.map(director => [director.id, director])), [data.directors])
@@ -338,7 +311,7 @@ export function BoardInterlocks() {
   const niftyCompanies = data.companies.filter(company => company.inNifty100)
   const coveredCompanies = niftyCompanies.filter(company => publishedCoverage(company.coverageStatus))
   const pendingCompanies = niftyCompanies.filter(company => company.coverageStatus.toLowerCase() === 'research_pending')
-  const fallbackSources = data.sources.filter(source => source.fallback).length
+  const fallbackSources = data.sources.filter(source => source.fallback && data.appointments.some(appointment => appointment.sourceId === source.id)).length
   const provisionalIdentities = directors.filter(isProvisionalIdentity).length
   const selected = selectedDirector ? directorMap.get(selectedDirector) : undefined
 
@@ -354,12 +327,7 @@ export function BoardInterlocks() {
         <span className="text-xs text-slate-500">Snapshot: {safeDate(snapshotDate)}</span>
       </div>
 
-      {!data.typed && !loadError && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-          Showing the legacy verified subset while the complete typed NIFTY 100 board snapshot is unavailable.
-        </div>
-      )}
-      {loadError && <div className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{loadError}</div>}
+      <DataStatus loading={dbLoading || resource.loading} error={dbError ?? resource.error} retry={dbError ? retryDB : resource.retry} label="board data" />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         <SummaryStat label="Published boards" value={`${coveredCompanies.length}/${niftyCompanies.length || 100}`} />
@@ -380,7 +348,6 @@ export function BoardInterlocks() {
         ))}
       </div>
 
-      {loading && !data.directors.length ? <p className="py-12 text-center text-sm text-slate-400">Loading board data…</p> : null}
       {view === 'directors' && (
         <DirectorsView directors={filteredDirectors} companies={data.companies} appointmentsByDirector={appointmentsByDirector}
           companyMap={companyMap} search={search} setSearch={setSearch} companyFilter={companyFilter}
@@ -402,7 +369,7 @@ export function BoardInterlocks() {
       {selected && view === 'directors' && (
         <DirectorDetail director={selected} appointments={appointmentsByDirector.get(selected.id) ?? []}
           committees={data.committees.filter(item => item.directorId === selected.id)} companyMap={companyMap}
-          sourceMap={sourceMap} onClose={() => setSelectedDirector(null)} />
+          sourceMap={sourceMap} identityEvidence={data.identityEvidence.filter(row => row.director_key === selected.id)} onClose={() => setSelectedDirector(null)} />
       )}
     </div>
   )
@@ -423,6 +390,8 @@ interface DirectorsViewProps {
 }
 
 function DirectorsView(props: DirectorsViewProps) {
+  const [page, setPage] = useState(0)
+  useEffect(() => setPage(0), [props.search, props.companyFilter, props.roleFilter, props.statusFilter, props.boardFilter])
   return <div className="space-y-3">
     <div className="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 sm:grid-cols-2 lg:grid-cols-5">
       <input value={props.search} onChange={e => props.setSearch(e.target.value)} placeholder="Search name or DIN…" aria-label="Search directors"
@@ -443,10 +412,10 @@ function DirectorsView(props: DirectorsViewProps) {
     <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
       <table className="w-full min-w-[720px] text-left text-xs">
         <thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2">Director</th><th className="px-3 py-2">DIN</th><th className="px-3 py-2">Published boards</th><th className="px-3 py-2">Roles</th><th className="px-3 py-2 text-right">Boards</th></tr></thead>
-        <tbody className="divide-y divide-slate-100">{props.directors.map(director => {
+        <tbody className="divide-y divide-slate-100">{props.directors.slice(page * 50, (page + 1) * 50).map(director => {
           const appointments = props.appointmentsByDirector.get(director.id) ?? []
-          return <tr key={director.id} onClick={() => props.setSelectedDirector(director.id)} className={`cursor-pointer hover:bg-indigo-50 ${props.selectedDirector === director.id ? 'bg-indigo-50' : ''}`}>
-            <td className="px-3 py-3 font-medium text-slate-800">{director.name}{isProvisionalIdentity(director) && <span className="ml-2"><Badge tone="amber">Provisional</Badge></span>}</td>
+          return <tr key={director.id} className={`cursor-pointer hover:bg-indigo-50 ${props.selectedDirector === director.id ? 'bg-indigo-50' : ''}`}>
+            <td className="px-3 py-3 font-medium text-slate-800"><button type="button" onClick={() => props.setSelectedDirector(director.id)} className="text-left hover:underline">{director.name}</button>{isProvisionalIdentity(director) && <span className="ml-2"><Badge tone="amber">Provisional</Badge></span>}</td>
             <td className="px-3 py-3 font-mono text-slate-500">{isProvisionalIdentity(director) ? 'No DIN' : director.din || 'No DIN'}</td>
             <td className="max-w-xs px-3 py-3 text-slate-600">{appointments.filter(a => a.status.toLowerCase() !== 'former').map(a => props.companyMap.get(a.companyId)?.name ?? a.companyId).join(', ')}</td>
             <td className="max-w-xs px-3 py-3 text-slate-500">{[...new Set(appointments.map(roleLabel))].join(', ')}</td>
@@ -454,18 +423,20 @@ function DirectorsView(props: DirectorsViewProps) {
           </tr>
         })}</tbody>
       </table>
+      <Pagination page={page} count={props.directors.length} pageSize={50} onChange={setPage} label="directors" />
       {!props.directors.length && <p className="p-8 text-center text-sm text-slate-400">No directors match these filters.</p>}
     </div>
   </div>
 }
 
-function DirectorDetail({ director, appointments, committees, companyMap, sourceMap, onClose }: {
+function DirectorDetail({ director, appointments, committees, companyMap, sourceMap, identityEvidence, onClose }: {
   director: Director; appointments: Appointment[]; committees: Committee[]; companyMap: Map<string, Company>;
-  sourceMap: Map<string, Source>; onClose: () => void;
+  sourceMap: Map<string, Source>; identityEvidence: IdentityEvidence[]; onClose: () => void;
 }) {
   return <aside className="fixed inset-x-3 bottom-3 z-30 max-h-[82vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 shadow-2xl sm:inset-x-auto sm:right-5 sm:top-5 sm:bottom-auto sm:w-[460px]" aria-label={`${director.name} details`}>
     <div className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-slate-900">{director.name}</h2><p className="font-mono text-xs text-slate-500">DIN {isProvisionalIdentity(director) ? 'not available' : director.din || 'not available'}</p></div><button onClick={onClose} aria-label="Close director details" className="rounded px-2 py-1 text-slate-400 hover:bg-slate-100">✕</button></div>
     <div className="mt-4 space-y-4">
+      {identityEvidence.map((evidence, index) => <section key={`${evidence.identity_source_id}:${index}`} className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs"><p className="font-medium text-emerald-900">Verified DIN {evidence.verified_din} · identity evidence</p><p className="mt-1 text-emerald-800">{companyMap.get(evidence.company_key)?.name ?? evidence.company_key} · {evidence.evidence_locator} · Reviewed {evidence.reviewed_at}</p><EvidenceLink source={sourceMap.get(evidence.identity_source_id)} /></section>)}
       {[...appointments].sort((a, b) => Number(a.status === 'former') - Number(b.status === 'former')).map(appointment => {
         const company = companyMap.get(appointment.companyId)
         const source = sourceMap.get(appointment.sourceId)
@@ -473,7 +444,7 @@ function DirectorDetail({ director, appointments, committees, companyMap, source
           <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-medium text-slate-800">{company?.name ?? appointment.companyId}</h3><div className="flex gap-1"><Badge tone={company?.inNifty100 === false ? 'amber' : 'violet'}>{company?.inNifty100 === false ? 'External listed' : 'NIFTY 100'}</Badge><Badge tone={source?.fallback ? 'amber' : appointment.status === 'former' ? 'slate' : 'emerald'}>{source?.fallback && appointment.status === 'current' ? 'current at stale source' : appointment.status}</Badge></div></div>
           <p className="mt-2 text-xs font-medium text-slate-700">{roleLabel(appointment)}</p>
           {appointment.designation && <p className="mt-1 text-xs text-slate-500">Reported as: {appointment.designation}</p>}
-          <dl className="mt-2 grid grid-cols-2 gap-2 text-xs"><div><dt className="text-slate-400">Appointed</dt><dd>{safeDate(appointment.appointmentDate)}</dd></div><div><dt className="text-slate-400">Reappointed</dt><dd>{safeDate(appointment.reappointmentDate)}</dd></div>{appointment.cessationDate && <div><dt className="text-slate-400">Ceased</dt><dd>{safeDate(appointment.cessationDate)}</dd></div>}</dl>
+          <dl className="mt-2 grid grid-cols-2 gap-2 text-xs"><div><dt className="text-slate-400">Appointed</dt><dd>{displayDate(appointment.appointmentDate, appointment.appointmentDateReason)}</dd></div><div><dt className="text-slate-400">Reappointed</dt><dd>{displayDate(appointment.reappointmentDate, appointment.reappointmentDateReason)}</dd></div>{cessationLabel(appointment.status, appointment.cessationDate) !== null && <div><dt className="text-slate-400">Ceased</dt><dd>{cessationLabel(appointment.status, appointment.cessationDate)}</dd></div>}</dl>
           {committees.filter(item => item.companyId === appointment.companyId).length > 0 && <div className="mt-3 flex flex-wrap gap-1">{committees.filter(item => item.companyId === appointment.companyId).map(item => <Badge key={item.id}>{item.name} · {item.role}</Badge>)}</div>}
           <div className="mt-3"><EvidenceLink source={source} /></div>
         </section>
@@ -492,13 +463,13 @@ function CompaniesView({ companies, appointmentsByCompany, directorMap, sourceMa
   const roster = chosen ? appointmentsByCompany.get(chosen.id) ?? [] : []
   const source = roster.map(item => sourceMap.get(item.sourceId)).find(Boolean)
   return <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
-    <div className="rounded-lg border border-slate-200 bg-white p-3"><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search companies…" className="mb-2 w-full rounded border border-slate-200 px-3 py-2 text-sm" /><div className="max-h-[620px] overflow-y-auto divide-y divide-slate-100">{visible.map(company => {
+    <div className="rounded-lg border border-slate-200 bg-white p-3"><input value={query} onChange={e => setQuery(e.target.value)} aria-label="Search company boards" placeholder="Search companies…" className="mb-2 w-full rounded border border-slate-200 px-3 py-2 text-sm" /><div className="max-h-[620px] overflow-y-auto divide-y divide-slate-100">{visible.map(company => {
       const count = (appointmentsByCompany.get(company.id) ?? []).filter(a => a.status !== 'former').length
       return <button key={company.id} onClick={() => setSelectedCompany(company.id)} className={`flex w-full items-center justify-between gap-2 px-2 py-3 text-left text-xs ${chosen?.id === company.id ? 'bg-indigo-50 text-indigo-800' : 'hover:bg-slate-50'}`}><span className="font-medium">{company.name}</span><span className={count ? 'text-slate-400' : 'text-amber-600'}>{count || (company.coverageStatus === 'research_pending' ? 'Research pending' : 'No roster')}</span></button>
     })}</div></div>
     <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-4">{chosen ? <>
       <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-slate-800">{chosen.name}</h2><p className="text-xs text-slate-500">{chosen.nseSymbol}{chosen.snapshotDate ? ` · Snapshot ${safeDate(chosen.snapshotDate)}` : ''}</p></div><div className="flex flex-wrap gap-1"><Badge tone={currentCoverage(chosen.coverageStatus) ? 'emerald' : 'amber'}>{chosen.coverageStatus.replaceAll('_', ' ')}</Badge>{roster.length > 0 && <Badge>{roster.filter(a => a.status !== 'former').length} published directors</Badge>}</div></div>
-      <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[640px] text-left text-xs"><thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2">Director</th><th className="px-3 py-2">Role</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Appointed</th></tr></thead><tbody className="divide-y divide-slate-100">{roster.map(appointment => <tr key={appointment.id}><td className="px-3 py-3"><button onClick={() => onSelectDirector(appointment.directorId)} className="font-medium text-indigo-700 hover:underline">{directorMap.get(appointment.directorId)?.name ?? appointment.directorId}</button></td><td className="px-3 py-3 text-slate-600">{roleLabel(appointment)}</td><td className="px-3 py-3"><Badge tone={appointment.status === 'former' ? 'slate' : 'emerald'}>{appointment.status}</Badge></td><td className="px-3 py-3 text-slate-500">{safeDate(appointment.appointmentDate)}</td></tr>)}</tbody></table></div>
+      <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[640px] text-left text-xs"><thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2">Director</th><th className="px-3 py-2">Role</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Appointed</th></tr></thead><tbody className="divide-y divide-slate-100">{roster.map(appointment => <tr key={appointment.id}><td className="px-3 py-3"><button onClick={() => onSelectDirector(appointment.directorId)} className="font-medium text-indigo-700 hover:underline">{directorMap.get(appointment.directorId)?.name ?? appointment.directorId}</button></td><td className="px-3 py-3 text-slate-600">{roleLabel(appointment)}</td><td className="px-3 py-3"><Badge tone={appointment.status === 'former' ? 'slate' : sourceMap.get(appointment.sourceId)?.fallback ? 'amber' : 'emerald'}>{appointment.status === 'current' && sourceMap.get(appointment.sourceId)?.fallback ? 'current at fallback source' : appointment.status}</Badge></td><td className="px-3 py-3 text-slate-500">{displayDate(appointment.appointmentDate, appointment.appointmentDateReason)}</td></tr>)}</tbody></table></div>
       {!roster.length && <p className="py-12 text-center text-sm text-amber-700">Primary-source roster research is still pending for this company.</p>}
       {source && <div className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500"><div>{source.sourceType} · {source.reportingPeriod}{source.fallback ? ' · fallback source' : ''}</div><EvidenceLink source={source} /></div>}
     </> : <p className="py-12 text-center text-sm text-slate-400">No company selected.</p>}</div>
@@ -511,7 +482,7 @@ function InterlocksView({ directors, companies, appointments, sharedPairs, compa
 }) {
   const graph = useMemo(() => {
     const eligibleAppointments = appointments.filter(a => a.status !== 'former' && (showExternal || companyMap.get(a.companyId)?.inNifty100 !== false))
-    const chosenDirectors = selectedPair ? new Set(selectedPair) : new Set(directors.filter(d => d.degree >= 2).slice(0, 30).map(d => d.id))
+    const chosenDirectors = selectedPair ? new Set(selectedPair) : new Set([...directors].filter(d => d.degree >= 2).sort((a, b) => b.degree - a.degree || a.name.localeCompare(b.name)).slice(0, 30).map(d => d.id))
     const graphAppointments = eligibleAppointments.filter(a => chosenDirectors.has(a.directorId))
     const companyIds = new Set(graphAppointments.map(a => a.companyId))
     const graphCompanies = companies.filter(company => companyIds.has(company.id))
@@ -520,7 +491,7 @@ function InterlocksView({ directors, companies, appointments, sharedPairs, compa
       ...graphCompanies.map((company, index) => ({ id: company.id, name: company.name, x: 520, y: 40 + index * (720 / Math.max(graphCompanies.length, 1)), symbol: logoUrl(company.nseSymbol || company.id) ? `image://${logoUrl(company.nseSymbol || company.id)}` : 'circle', symbolSize: 25, itemStyle: { color: PALETTE[index % PALETTE.length] }, label: { show: true, position: 'right', fontSize: 10 } })),
     ]
     const edges = graphAppointments.map(a => ({ source: a.directorId, target: a.companyId, lineStyle: { color: selectedPair && sharedPairs.find(p => p.a === selectedPair[0] && p.b === selectedPair[1])?.companyIds.includes(a.companyId) ? '#db2777' : '#c4b5fd', width: 1.5, opacity: 0.75 } }))
-    return { tooltip: { trigger: 'item' }, series: [{ type: 'graph', layout: 'none', roam: true, nodes, edges, emphasis: { focus: 'adjacency' } }] }
+    return { tooltip: { trigger: 'item' }, series: [{ type: 'graph', layout: 'none', roam: true, left: 150, right: 170, top: 24, bottom: 24, nodes, edges, emphasis: { focus: 'adjacency' } }] }
   }, [appointments, companies, companyMap, directors, selectedPair, sharedPairs, showExternal])
   return <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
     <div className="space-y-3"><label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={showExternal} onChange={e => setShowExternal(e.target.checked)} className="accent-indigo-600" />Show verified external listed companies</label>
@@ -529,7 +500,7 @@ function InterlocksView({ directors, companies, appointments, sharedPairs, compa
         return <button key={`${pair.a}|${pair.b}`} onClick={() => setSelectedPair(active ? null : [pair.a, pair.b])} className={`w-full px-3 py-3 text-left text-xs ${active ? 'bg-pink-50' : 'hover:bg-slate-50'}`}><div className="font-medium text-slate-800">{pair.aName} ↔ {pair.bName}</div><div className="mt-1 text-slate-500">{pair.companyIds.length} shared boards: {pair.companyIds.map(id => companyMap.get(id)?.name ?? id).join(', ')}</div></button>
       })}{!sharedPairs.length && <p className="p-6 text-center text-xs text-slate-400">No director pairs share two or more boards in this snapshot.</p>}</div></div>
     </div>
-    <div className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50"><ReactECharts option={graph} style={{ height: 760, width: '100%' }} notMerge /></div>
-    <p className="text-xs text-slate-500 lg:col-span-2">Only pairs with at least two shared boards are counted and ranked. External companies are hidden by default and never affect NIFTY 100 coverage.</p>
+    <div className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50"><ReactECharts option={graph} style={{ height: 760, width: '100%', minWidth: 620 }} notMerge /></div>
+    <p className="text-xs text-slate-500 lg:col-span-2">Only director pairs with at least two shared boards are counted and ranked. The overview shows up to 30 multi-board directors, ordered by board count; select a pair to inspect it. External companies are hidden by default and never affect NIFTY 100 coverage.</p>
   </div>
 }

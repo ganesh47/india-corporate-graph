@@ -1,0 +1,54 @@
+{
+  "board_membership_not_inferred": true,
+  "capture_kind": "board_only_identity_evidence_extract",
+  "document_sha256": null,
+  "evidence_locator": "PDF page52, printed81: board composition/DIN table; indexed primary PDF reviewed by root",
+  "identity_assertions": [
+    {
+      "company_key": "NSE:INFY",
+      "din": "00041245",
+      "name": "Nandan M. Nilekani"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "din": "01876159",
+      "name": "Salil Parekh"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "din": "00016304",
+      "name": "D. Sundaram"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "din": "08177291",
+      "name": "Michael Gibbs"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "din": "00019437",
+      "name": "Bobby Parikh"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "din": "09101763",
+      "name": "Chitra Nayak"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "din": "00169343",
+      "name": "Govind Iyer"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "din": "10166891",
+      "name": "Helene Auriol Potier"
+    },
+    {
+      "company_key": "NSE:INFY",
+      "din": "00045204",
+      "name": "Nitin Paranjpe"
+    }
+  ],
+  "source_url": "https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/infosys-ar-25.pdf"
+}

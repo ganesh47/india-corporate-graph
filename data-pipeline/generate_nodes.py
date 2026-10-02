@@ -1,11 +1,17 @@
-"""Generate nodes.parquet — real NIFTY 100 companies, banks, and promoter groups.
+"""Build the pinned reviewed universe before applying sourced enrichment.
 
-Tickers and corporate structure reflect actual current listings as of FY2025/26
-(e.g. Tata Motors' 2025 demerger, Zomato's 2025 rename to Eternal, HDFC Ltd's
-2023 merger into HDFC Bank). Market cap here is a rough seed value only —
-generate_real_fundamentals.py overwrites it with live Yahoo Finance data.
+The historical seed list is retained only for explicitly out-of-scope legacy
+nodes. Seed prices and group/sector labels never become published target facts.
+Missing financial values remain null; reviewed classification metadata is kept.
 """
+import json
+from pathlib import Path
+
 import pandas as pd
+
+RESEARCH_DIR = Path(__file__).resolve().parent / "research"
+DEFAULT_UNIVERSE = RESEARCH_DIR / "directors_reviewed.json"
+DEFAULT_CLASSIFICATIONS = RESEARCH_DIR / "company_enrichment.json"
 
 # ── Business groups ───────────────────────────────────────────────────────────
 
@@ -178,7 +184,7 @@ SECTOR_MAP = {
 }
 
 
-def build_nodes() -> pd.DataFrame:
+def build_seed_nodes() -> pd.DataFrame:
     rows = []
 
     for group_name, data in GROUPS.items():
@@ -211,8 +217,54 @@ def build_nodes() -> pd.DataFrame:
     return pd.DataFrame(rows).drop_duplicates(subset=["node_id"])
 
 
-def generate_nodes(output_dir: str = "../public/data") -> pd.DataFrame:
+def build_nodes(universe_path: str | Path = DEFAULT_UNIVERSE,
+                classification_path: str | Path = DEFAULT_CLASSIFICATIONS) -> pd.DataFrame:
+    """The reviewed crosswalk defines eligibility before any enrichment runs.
+
+    Seed companies outside the pinned target remain explicitly outside scope.
+    Seed market caps and classifications are never promoted to sourced facts.
+    """
+    bundle = json.loads(Path(universe_path).read_text(encoding="utf-8"))
+    companies = [row for row in bundle["company_universe"] if row.get("in_nifty100")]
+    if len(companies) != 100 or len({row["company_key"] for row in companies}) != 100:
+        raise ValueError("Expected exactly 100 unique companies in the pinned reviewed universe")
+    classifications = {}
+    path = Path(classification_path)
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        classifications = {row["company_key"]: row for row in data.get("companies", [])}
+    seed = build_seed_nodes()
+    target_ids = {row["node_id"] for row in companies}
+    rows = []
+    bank_symbols = {"AXISBANK", "BANKBARODA", "CANBK", "HDFCBANK", "ICICIBANK",
+                    "KOTAKBANK", "PNB", "SBIN", "UNIONBANK"}
+    for company in companies:
+        facts = classifications.get(company["company_key"], {})
+        sector = facts.get("sector") if facts.get("sector_status") == "verified" else None
+        group = facts.get("group_name") if facts.get("group_status") == "verified" else None
+        rows.append({
+            "node_id": company["node_id"], "company_key": company["company_key"],
+            "node_type": "bank" if company["nse_symbol"] in bank_symbols else "company",
+            "name": company.get("display_name") or company["legal_name"],
+            "sector": sector or "", "group_name": group or "", "market_cap_cr": None,
+            "exchange": "NSE", "listing_status": "listed", "in_nifty100": True,
+            "description": "Company in the pinned 9 August 2026 NIFTY 100 universe",
+            "classification_metadata_json": json.dumps(facts, sort_keys=True, ensure_ascii=False),
+        })
+    for item in seed.to_dict("records"):
+        if item["node_id"] in target_ids:
+            continue
+        item.update(in_nifty100=False, company_key="", market_cap_cr=None,
+                    classification_metadata_json=json.dumps({"status": "legacy_unreviewed"}))
+        if item["node_type"] in {"company", "bank"}:
+            item.update(sector="", group_name="", description="Legacy company outside the pinned target")
+        rows.append(item)
+    return pd.DataFrame(rows).sort_values("node_id", kind="stable").reset_index(drop=True)
+
+
+def generate_nodes(output_dir: str | Path = "../public/data") -> pd.DataFrame:
     df = build_nodes()
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
     out = f"{output_dir}/nodes.parquet"
     df.to_parquet(out, index=False)
     print(f"nodes.parquet: {len(df)} rows → {out}")

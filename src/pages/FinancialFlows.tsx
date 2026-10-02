@@ -1,462 +1,123 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDuckDB } from '../db/useDuckDB'
+import { useAsyncData } from '../db/useAsyncData'
+import { DataStatus } from '../components/DataStatus'
+import { Pagination } from '../components/Pagination'
 import ReactECharts from 'echarts-for-react'
-import { logoUrl } from '../components/GraphCanvas'
+import { logoUrl } from '../lib/logos'
+import { financialCoverage, FINANCIAL_FIELDS, observationDate, observationRatio, type FinancialObservation } from '../lib/financial'
+import { escapeHtml } from '../lib/graph'
+import type { EvidenceSource, OwnershipSummary } from '../types'
 
-interface PromoterFlowRow {
-  source_id: string
-  promoter_name: string
-  target_id: string
-  company_name: string
-  holding_pct: number
-  board_size: number
-  interlocked_directors: number
+interface CompanyRow {
+  node_id: string; name: string; sector: string; node_type: string; group_name: string
+  board_size: number; interlocked_directors: number; board_betweenness_centrality: number
 }
-
-interface BankAggRow {
-  node_id: string
-  bank_name: string
-  advances_cr: number
-  gross_npa_pct: number
-  net_npa_pct: number
-  book_value_cr: number
-  source_url: string
-  as_of: string
-  board_size: number
-  interlocked_directors: number
+interface BankRow {
+  node_id: string; bank_name: string; advances_cr: number | null; gross_npa_pct: number | null; net_npa_pct: number | null
+  source_url: string; as_of: string; period_end_date: string; currency: string; advances_basis: string; evidence_locator: string
 }
-
-interface LeverageRow {
-  node_id: string
-  name: string
-  group_name: string
-  total_debt_cr: number
-  book_value_cr: number
-  revenue_cr: number
-  leverage: number
-  board_size: number
-  interlocked_directors: number
-  board_betweenness_centrality: number | null
-}
-
-interface ValuationRow {
-  node_id: string
-  name: string
-  sector: string
-  market_cap_cr: number
-  book_value_cr: number
-  revenue_cr: number
-  price_to_book: number
-  price_to_sales: number
-}
-
-interface CoverageRow { fundamentals_count: number; board_company_count: number; snapshot_date: string }
-
-const BOARD_STATS_CTE = `
-  WITH current_appointments AS (
-    SELECT DISTINCT company_key, director_key
-    FROM parquet_scan('board_appointments.parquet')
-    WHERE appointment_status = 'current'
-  ), director_counts AS (
-    SELECT director_key, COUNT(DISTINCT company_key) AS board_count
-    FROM current_appointments GROUP BY director_key
-  ), board_stats AS (
-    SELECT a.company_key, COUNT(DISTINCT a.director_key) AS board_size,
-           COUNT(DISTINCT CASE WHEN d.board_count > 1 THEN a.director_key END) AS interlocked_directors
-    FROM current_appointments a JOIN director_counts d USING (director_key)
-    GROUP BY a.company_key
-  )`
+interface OwnershipRow extends OwnershipSummary { company_name: string }
+const BOARD_STATS_CTE = `WITH current_appointments AS (
+  SELECT DISTINCT company_key, director_key FROM parquet_scan('board_appointments.parquet') WHERE appointment_status = 'current'
+), director_counts AS (
+  SELECT director_key, COUNT(DISTINCT company_key) AS board_count FROM current_appointments GROUP BY director_key
+), board_stats AS (
+  SELECT a.company_key, COUNT(DISTINCT a.director_key) AS board_size,
+    COUNT(DISTINCT CASE WHEN d.board_count > 1 THEN a.director_key END) AS interlocked_directors
+  FROM current_appointments a JOIN director_counts d USING (director_key) GROUP BY a.company_key
+)`
 
 function NameCell({ nodeId, name }: { nodeId: string; name: string }) {
   const logo = logoUrl(nodeId)
-  return (
-    <span className="inline-flex items-center gap-1.5">
-      {logo && <img src={logo} alt="" className="w-4 h-4 object-contain shrink-0" />}
-      {name}
-    </span>
-  )
+  return <span className="inline-flex items-center gap-1.5">{logo && <img src={logo} alt="" className="h-4 w-4 shrink-0 object-contain" />}{name}</span>
+}
+function Amount({ observation }: { observation?: FinancialObservation }) {
+  return <span title={observation?.reporting_period || undefined}>{observation?.value == null ? '—' : observation.value.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
+    <span className="block text-[9px] font-normal text-slate-500">{observationDate(observation)}</span></span>
+}
+function ObservationDetails({ row, label }: { row?: FinancialObservation; label: string }) {
+  return <div className="rounded border border-slate-200 p-3 text-xs">
+    <div className="flex flex-wrap justify-between gap-2"><strong className="text-slate-700">{label}</strong><span>{row?.value == null ? 'Unavailable' : row.value.toLocaleString('en-IN', { maximumFractionDigits: 2 })} {row?.value != null ? row.unit : ''}</span></div>
+    <p className="mt-1 text-slate-500">{observationDate(row)}{row?.statement_scope ? ` · ${row.statement_scope.replaceAll('_', ' ')}` : ''}{row?.currency ? ` · ${row.currency}` : ''}</p>
+    {row?.reporting_period && <p className="mt-1 text-slate-500">{row.reporting_period}</p>}
+    <p className="mt-1 text-slate-500">{row?.value_status.replaceAll('_', ' ') || 'No observation'}{row?.missing_reason ? ` · ${row.missing_reason.replaceAll('_', ' ')}` : ''}{row?.retrieved_at ? ` · Retrieved ${row.retrieved_at}` : ''}</p>
+    {row?.source_url && <a href={row.source_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-indigo-600 hover:underline">Observation source ↗</a>}
+    {row?.fx_rate != null && <p className="mt-1 text-slate-500">Currency conversion: {row.fx_rate} · {row.fx_as_of_date || 'date unavailable'}{row.fx_source_url && <> · <a href={row.fx_source_url} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline">FX source ↗</a></>}</p>}
+  </div>
 }
 
 export function FinancialFlows() {
-  const { query, ready, loading } = useDuckDB()
-  const [promoterFlows, setPromoterFlows] = useState<PromoterFlowRow[]>([])
-  const [bankAgg, setBankAgg] = useState<BankAggRow[]>([])
-  const [leverage, setLeverage] = useState<LeverageRow[]>([])
-  const [coverage, setCoverage] = useState<CoverageRow | null>(null)
-  const [valuation, setValuation] = useState<ValuationRow[]>([])
+  const { query, ready, dbLoading, dbError, retryDB } = useDuckDB()
   const [tab, setTab] = useState<'banks' | 'promoters' | 'valuation'>('banks')
+  const [page, setPage] = useState(0)
+  const [inspectionId, setInspectionId] = useState('')
+  const load = useCallback(async () => {
+    const [companies, banks, observations, ownership, sources] = await Promise.all([
+      query<CompanyRow>(`${BOARD_STATS_CTE} SELECT n.node_id, n.name, n.sector, n.node_type, n.group_name,
+        COALESCE(bs.board_size, 0) AS board_size, COALESCE(bs.interlocked_directors, 0) AS interlocked_directors,
+        COALESCE(bm.board_betweenness_centrality, 0) AS board_betweenness_centrality
+        FROM parquet_scan('nodes.parquet') n JOIN parquet_scan('company_universe.parquet') u ON n.node_id = u.node_id AND u.in_nifty100
+        LEFT JOIN board_stats bs ON u.company_key = bs.company_key LEFT JOIN parquet_scan('board_metrics.parquet') bm ON n.node_id = bm.node_id
+        ORDER BY n.name`, ['nodes.parquet', 'company_universe.parquet', 'board_appointments.parquet', 'board_metrics.parquet']),
+      query<BankRow>(`SELECT b.*, n.name AS bank_name FROM parquet_scan('bank_aggregates.parquet') b
+        JOIN parquet_scan('nodes.parquet') n ON b.node_id = n.node_id
+        JOIN parquet_scan('company_universe.parquet') u ON b.node_id = u.node_id AND u.in_nifty100 ORDER BY b.advances_cr DESC`, ['bank_aggregates.parquet', 'nodes.parquet', 'company_universe.parquet']),
+      query<FinancialObservation>(`SELECT * FROM parquet_scan('financial_observations.parquet')`, ['financial_observations.parquet']),
+      query<OwnershipRow>(`SELECT o.*, n.name AS company_name FROM parquet_scan('ownership_summaries.parquet') o
+        JOIN parquet_scan('nodes.parquet') n ON o.company_node_id = n.node_id JOIN parquet_scan('company_universe.parquet') u ON n.node_id = u.node_id AND u.in_nifty100 ORDER BY o.holding_pct DESC`, ['ownership_summaries.parquet', 'nodes.parquet', 'company_universe.parquet']),
+      query<EvidenceSource>(`SELECT * FROM parquet_scan('sources.parquet')`, ['sources.parquet']),
+    ])
+    return { companies: companies.map(row => ({ ...row, board_size: Number(row.board_size), interlocked_directors: Number(row.interlocked_directors), board_betweenness_centrality: Number(row.board_betweenness_centrality) })),
+      banks: banks.map(row => ({ ...row, advances_cr: row.advances_cr == null ? null : Number(row.advances_cr), gross_npa_pct: row.gross_npa_pct == null ? null : Number(row.gross_npa_pct), net_npa_pct: row.net_npa_pct == null ? null : Number(row.net_npa_pct) })),
+      observations: observations.map(row => ({ ...row, value: row.value == null ? null : Number(row.value), fx_rate: row.fx_rate == null ? null : Number(row.fx_rate) })),
+      ownership: ownership.map(row => ({ ...row, holding_pct: Number(row.holding_pct) })), sources }
+  }, [query])
+  const resource = useAsyncData(ready, load, { companies: [] as CompanyRow[], banks: [] as BankRow[], observations: [] as FinancialObservation[], ownership: [] as OwnershipRow[], sources: [] as EvidenceSource[] })
+  const { companies, banks, observations, ownership, sources } = resource.data
+  const observationMap = useMemo(() => new Map(observations.map(row => [`${row.node_id}:${row.metric}`, row])), [observations])
+  const companyMap = useMemo(() => new Map(companies.map(row => [row.node_id, row])), [companies])
+  const sourceMap = useMemo(() => new Map(sources.map(row => [row.source_id, row])), [sources])
+  const coverage = useMemo(() => financialCoverage(observations), [observations])
+  const obs = (id: string, metric: string) => observationMap.get(`${id}:${metric}`)
+  const valuation = companies.map(company => ({ ...company, ratio: observationRatio(obs(company.node_id, 'market_cap_cr'), obs(company.node_id, 'book_value_cr')),
+    salesRatio: observationRatio(obs(company.node_id, 'market_cap_cr'), obs(company.node_id, 'revenue_cr')) })).filter(row => row.ratio != null).sort((a, b) => b.ratio! - a.ratio!)
+  const leverage = companies.map(company => ({ ...company, ratio: observationRatio(obs(company.node_id, 'total_debt_cr'), obs(company.node_id, 'book_value_cr'), true) }))
+    .filter(row => obs(row.node_id, 'total_debt_cr')?.value != null).sort((a, b) => (b.ratio ?? -1) - (a.ratio ?? -1) || (obs(b.node_id, 'total_debt_cr')?.value ?? 0) - (obs(a.node_id, 'total_debt_cr')?.value ?? 0)).slice(0, 10)
+  useEffect(() => setPage(0), [tab])
+  useEffect(() => { if (!inspectionId && companies.length) setInspectionId(companies[0].node_id) }, [companies, inspectionId])
+  const bankChart = { tooltip: { trigger: 'axis' }, legend: { top: 0, data: ['Gross NPA %', 'Net NPA %'], textStyle: { fontSize: 11 } },
+    grid: { left: 8, right: 35, top: 40, bottom: 25, containLabel: true }, xAxis: { type: 'value', name: '%' },
+    yAxis: { type: 'category', data: banks.map(row => row.bank_name).reverse(), axisLabel: { fontSize: 10, width: 125, overflow: 'truncate' } },
+    series: [{ name: 'Gross NPA %', type: 'bar', data: banks.map(row => row.gross_npa_pct).reverse(), itemStyle: { color: '#f87171' } },
+      { name: 'Net NPA %', type: 'bar', data: banks.map(row => row.net_npa_pct).reverse(), itemStyle: { color: '#fbbf24' } }] }
+  const ownershipChart = { tooltip: { trigger: 'axis', formatter: (items: { name: string; value: number }[]) => items.map(item => `${escapeHtml(item.name)}: ${item.value.toFixed(2)}%`).join('<br/>') },
+    grid: { left: 8, right: 40, top: 20, bottom: 25, containLabel: true }, xAxis: { type: 'value', max: 100, name: '%' },
+    yAxis: { type: 'category', data: ownership.map(row => row.company_name).reverse(), axisLabel: { fontSize: 10, width: 145, overflow: 'truncate' } },
+    series: [{ type: 'bar', data: ownership.map(row => row.holding_pct).reverse(), itemStyle: { color: '#a78bfa' } }] }
+  const unavailable = !dbLoading && !resource.loading && !dbError && !resource.error
 
-  useEffect(() => {
-    if (!ready) return
-    async function load() {
-      const [promoters, banks, lev, valuationRows, coverageRows] = await Promise.all([
-        query<PromoterFlowRow>(
-          `${BOARD_STATS_CTE}
-           SELECT e.source_id, ns.name AS promoter_name, e.target_id, nt.name AS company_name,
-                  e.weight AS holding_pct, COALESCE(bs.board_size, 0) AS board_size,
-                  COALESCE(bs.interlocked_directors, 0) AS interlocked_directors
-           FROM parquet_scan('edges.parquet') e
-           JOIN parquet_scan('nodes.parquet') ns ON e.source_id = ns.node_id
-           JOIN parquet_scan('nodes.parquet') nt ON e.target_id = nt.node_id
-           JOIN parquet_scan('company_universe.parquet') u ON e.target_id = u.node_id AND u.in_nifty100
-           LEFT JOIN board_stats bs ON u.company_key = bs.company_key
-           WHERE e.edge_type = 'promoter_holding'
-           ORDER BY e.weight DESC`,
-          ['edges.parquet', 'nodes.parquet', 'company_universe.parquet', 'board_appointments.parquet'],
-        ),
-        query<BankAggRow>(
-          `${BOARD_STATS_CTE}
-           SELECT b.node_id, n.name AS bank_name, b.advances_cr, b.gross_npa_pct, b.net_npa_pct,
-                  f.book_value_cr, b.source_url, b.as_of, COALESCE(bs.board_size, 0) AS board_size,
-                  COALESCE(bs.interlocked_directors, 0) AS interlocked_directors
-           FROM parquet_scan('bank_aggregates.parquet') b
-           JOIN parquet_scan('nodes.parquet') n ON b.node_id = n.node_id
-           JOIN parquet_scan('company_universe.parquet') u ON b.node_id = u.node_id AND u.in_nifty100
-           LEFT JOIN parquet_scan('fundamentals.parquet') f ON b.node_id = f.node_id
-           LEFT JOIN board_stats bs ON u.company_key = bs.company_key
-           ORDER BY b.advances_cr DESC`,
-          ['bank_aggregates.parquet', 'nodes.parquet', 'fundamentals.parquet', 'company_universe.parquet', 'board_appointments.parquet'],
-        ),
-        query<LeverageRow>(
-          `${BOARD_STATS_CTE}
-           SELECT n.node_id, n.name, n.group_name, f.total_debt_cr, f.book_value_cr, f.revenue_cr,
-                  (f.total_debt_cr / NULLIF(f.book_value_cr, 0)) AS leverage,
-                  COALESCE(bs.board_size, 0) AS board_size,
-                  COALESCE(bs.interlocked_directors, 0) AS interlocked_directors,
-                  bm.board_betweenness_centrality
-           FROM parquet_scan('fundamentals.parquet') f
-           JOIN parquet_scan('nodes.parquet') n ON f.node_id = n.node_id
-           JOIN parquet_scan('company_universe.parquet') u ON n.node_id = u.node_id AND u.in_nifty100
-           LEFT JOIN board_stats bs ON u.company_key = bs.company_key
-           LEFT JOIN parquet_scan('board_metrics.parquet') bm ON n.node_id = bm.node_id
-           WHERE n.node_type IN ('company','bank') AND f.total_debt_cr IS NOT NULL AND f.book_value_cr IS NOT NULL
-           ORDER BY leverage DESC
-           LIMIT 10`,
-          ['fundamentals.parquet', 'nodes.parquet', 'company_universe.parquet', 'board_appointments.parquet', 'board_metrics.parquet'],
-        ),
-        query<ValuationRow>(
-          `SELECT n.node_id, n.name, n.sector, n.market_cap_cr, f.book_value_cr, f.revenue_cr,
-                  (n.market_cap_cr / NULLIF(f.book_value_cr, 0)) AS price_to_book,
-                  (n.market_cap_cr / NULLIF(f.revenue_cr, 0)) AS price_to_sales
-           FROM parquet_scan('nodes.parquet') n
-           JOIN parquet_scan('fundamentals.parquet') f ON n.node_id = f.node_id
-           JOIN parquet_scan('company_universe.parquet') u ON n.node_id = u.node_id AND u.in_nifty100
-           WHERE n.node_type IN ('company','bank') AND n.market_cap_cr > 0
-             AND f.book_value_cr IS NOT NULL AND f.book_value_cr > 0
-           ORDER BY price_to_book DESC`,
-          ['nodes.parquet', 'fundamentals.parquet', 'company_universe.parquet'],
-        ),
-        query<CoverageRow>(
-          `SELECT COUNT(DISTINCT f.node_id) AS fundamentals_count,
-                  COUNT(DISTINCT a.company_key) AS board_company_count,
-                  MAX(u.snapshot_date) AS snapshot_date
-           FROM parquet_scan('company_universe.parquet') u
-           LEFT JOIN parquet_scan('fundamentals.parquet') f ON u.node_id = f.node_id
-           LEFT JOIN parquet_scan('board_appointments.parquet') a ON u.company_key = a.company_key AND a.appointment_status = 'current'
-           WHERE u.in_nifty100`,
-          ['company_universe.parquet', 'fundamentals.parquet', 'board_appointments.parquet'],
-        ),
-      ])
-      setPromoterFlows(promoters.map(r => ({ ...r, holding_pct: Number(r.holding_pct), board_size: Number(r.board_size), interlocked_directors: Number(r.interlocked_directors) })))
-      setBankAgg(banks.map(r => ({
-        ...r,
-        advances_cr: Number(r.advances_cr),
-        gross_npa_pct: Number(r.gross_npa_pct),
-        net_npa_pct: Number(r.net_npa_pct),
-        book_value_cr: r.book_value_cr != null ? Number(r.book_value_cr) : 0,
-        board_size: Number(r.board_size), interlocked_directors: Number(r.interlocked_directors),
-      })))
-      setLeverage(lev.map(r => ({
-        ...r,
-        total_debt_cr: Number(r.total_debt_cr),
-        book_value_cr: Number(r.book_value_cr),
-        revenue_cr: r.revenue_cr != null ? Number(r.revenue_cr) : 0,
-        leverage: Number(r.leverage),
-        board_size: Number(r.board_size), interlocked_directors: Number(r.interlocked_directors),
-        board_betweenness_centrality: r.board_betweenness_centrality != null ? Number(r.board_betweenness_centrality) : null,
-      })))
-      setValuation(valuationRows.map(r => ({
-        ...r,
-        market_cap_cr: Number(r.market_cap_cr),
-        book_value_cr: Number(r.book_value_cr),
-        revenue_cr: r.revenue_cr != null ? Number(r.revenue_cr) : 0,
-        price_to_book: Number(r.price_to_book),
-        price_to_sales: r.price_to_sales != null ? Number(r.price_to_sales) : 0,
-      })))
-      if (coverageRows[0]) setCoverage({ ...coverageRows[0], fundamentals_count: Number(coverageRows[0].fundamentals_count), board_company_count: Number(coverageRows[0].board_company_count) })
-    }
-    load()
-  }, [ready, query])
+  return <div className="space-y-4">
+    <div className="flex flex-wrap items-center justify-between gap-2"><h1 className="text-xl font-bold text-slate-800">Financial Flows</h1><div className="flex flex-wrap gap-1">
+      {(['banks', 'valuation', 'promoters'] as const).map(key => <button type="button" key={key} aria-pressed={tab === key} onClick={() => setTab(key)} className={`rounded border px-3 py-1.5 text-xs ${tab === key ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-200 text-slate-500 hover:bg-slate-50'}`}>{key === 'banks' ? 'Bank Health' : key === 'valuation' ? 'Valuation' : 'Promoter Holdings'}</button>)}
+    </div></div>
+    <p className="text-sm text-slate-600">{tab === 'banks' ? 'Source-dated asset quality and reported advances. Loan-book basis differs by bank; counterparty exposures are not inferred.' : tab === 'valuation' ? 'Price-to-book and price-to-sales use the dated market observation and the available accounting observation shown beside each value. Provider snapshots and inferred or unavailable reporting periods must be assessed in the observation details.' : 'Regulatory promoter and promoter-group category totals, supported by primary shareholding disclosures. These totals are not attributed to a named family.'}</p>
+    <DataStatus loading={dbLoading || resource.loading} error={dbError ?? resource.error} retry={dbError ? retryDB : resource.retry} label="financial observations" />
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3"><div className="rounded-lg border border-slate-200 bg-white p-3"><div className="text-lg font-bold text-slate-800">{companies.filter(row => row.board_size > 0).length}/{companies.length || 100}</div><div className="text-[11px] text-slate-500">boards linked · cutoff 9 Aug 2026</div></div><div className="rounded-lg border border-slate-200 bg-white p-3"><div className="text-lg font-bold text-slate-800">{new Set(observations.filter(row => row.value != null && row.value_status !== 'not_attempted').map(row => row.node_id)).size}/{companies.length || 100}</div><div className="text-[11px] text-slate-500">companies with at least one available financial field</div></div><div className="col-span-2 rounded-lg border border-amber-100 bg-amber-50 p-3 text-[11px] text-amber-900 sm:col-span-1">Board cutoff and financial dates are separate. Missing values remain unavailable; observation coverage below counts values, not attempted rows.</div></div>
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">{coverage.map(field => <div key={field.metric} className="rounded border border-slate-200 bg-white p-2 text-xs"><strong>{field.available}/{field.attempted || 100}</strong><p className="text-[10px] text-slate-500">{field.label} available</p></div>)}</div>
 
-  const promoterSankeyOption = useMemo(() => ({
-    tooltip: {
-      trigger: 'item',
-      formatter: (p: { name: string; value: number; data: { source: string; target: string } }) =>
-        p.data?.source
-          ? `${p.data.source} → ${p.data.target}<br/>${Number(p.value).toFixed(1)}% held`
-          : p.name,
-    },
-    series: [{
-      type: 'sankey',
-      layout: 'none',
-      emphasis: { focus: 'adjacency' },
-      data: (() => {
-        const names = new Set<string>()
-        promoterFlows.forEach(f => { names.add(f.promoter_name); names.add(f.company_name) })
-        return Array.from(names).map(name => ({ name }))
-      })(),
-      links: promoterFlows.map(f => ({
-        source: f.promoter_name,
-        target: f.company_name,
-        value: f.holding_pct,
-      })),
-      lineStyle: { color: 'gradient', curveness: 0.5, opacity: 0.45 },
-      label: { fontSize: 11 },
-    }],
-  }), [promoterFlows])
+    {tab === 'banks' && <div className="space-y-4">
+      <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="mb-2 text-xs font-semibold text-slate-600">Gross vs Net NPA by Bank · dates in source table</p>{banks.length > 0 ? <ReactECharts option={bankChart} style={{ height: Math.max(280, banks.length * 32 + 90) }} notMerge /> : unavailable && <p className="p-6 text-sm text-slate-500">No verified bank observations are available.</p>}</div>
+      <div className="grid gap-4 xl:grid-cols-2"><div className="overflow-x-auto rounded-lg border border-slate-200 bg-white"><p className="px-3 pt-3 text-xs font-semibold text-slate-600">Reported advances and provider book equity</p><table className="w-full min-w-[550px] text-xs"><thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2 text-left">Bank / basis</th><th className="px-3 py-2 text-right">Advances (cr)</th><th className="px-3 py-2 text-right">Provider book equity (cr)</th><th className="px-3 py-2 text-right">Board</th></tr></thead><tbody className="divide-y divide-slate-100">{banks.map(bank => <tr key={bank.node_id}><td className="px-3 py-2"><a href={bank.source_url} target="_blank" rel="noreferrer" className="font-medium text-indigo-700 hover:underline"><NameCell nodeId={bank.node_id} name={bank.bank_name} /></a><span className="block text-[9px] text-slate-500">{bank.advances_basis || 'Basis unavailable'} · {bank.period_end_date || bank.as_of}</span></td><td className="px-3 py-2 text-right">{bank.advances_cr?.toLocaleString('en-IN') ?? '—'}<span className="block text-[9px] text-slate-500">{bank.currency || 'INR'}</span></td><td className="px-3 py-2 text-right"><Amount observation={obs(bank.node_id, 'book_value_cr')} /></td><td className="px-3 py-2 text-right">{companyMap.get(bank.node_id)?.board_size ?? '—'}<span className="block text-[9px] text-indigo-500">{companyMap.get(bank.node_id)?.interlocked_directors ?? 0} bridges</span></td></tr>)}</tbody></table><p className="px-3 py-2 text-[10px] text-slate-500">Advances and provider book equity can have different or unknown periods and accounting bases. A ratio between them is withheld. Click a bank for its primary disclosure.</p></div>
+      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white"><p className="px-3 pt-3 text-xs font-semibold text-slate-600">Borrower leverage and board network (Debt ÷ Book Equity)</p><table className="w-full min-w-[530px] text-xs"><thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2 text-left">Company</th><th className="px-3 py-2 text-right">Revenue (cr)</th><th className="px-3 py-2 text-right">Debt (cr)</th><th className="px-3 py-2 text-right">Leverage</th><th className="px-3 py-2 text-right">Board network</th></tr></thead><tbody className="divide-y divide-slate-100">{leverage.map(row => <tr key={row.node_id}><td className="px-3 py-2 font-medium"><NameCell nodeId={row.node_id} name={row.name} /></td><td className="px-3 py-2 text-right"><Amount observation={obs(row.node_id, 'revenue_cr')} /></td><td className="px-3 py-2 text-right"><Amount observation={obs(row.node_id, 'total_debt_cr')} /></td><td className="px-3 py-2 text-right">{row.ratio == null ? '—' : `${row.ratio.toFixed(2)}×`}</td><td className="px-3 py-2 text-right">{row.board_size}<span className="block text-[9px] text-indigo-500">{row.interlocked_directors} bridges · btwn {row.board_betweenness_centrality.toFixed(4)}</span></td></tr>)}</tbody></table>{!leverage.length && unavailable && <p className="p-4 text-xs text-slate-500">No comparable debt/equity observations are available.</p>}<p className="px-3 py-2 text-[10px] text-slate-500">Up to 10 debt observations; comparable ratios rank first, then debt amount. Ratios are withheld unless debt and equity share a known period, currency and statement scope. Provider book equity may be derived from per-share book value multiplied by shares and may have no reported period. Board size, interlocks and unweighted board betweenness describe governance connections; they are not a risk score.</p></div></div>
+    </div>}
 
-  const bankChartOption = useMemo(() => ({
-    tooltip: { trigger: 'axis' },
-    legend: { data: ['Gross NPA %', 'Net NPA %'], textStyle: { fontSize: 11 } },
-    grid: { left: 100, right: 30, top: 40, bottom: 30 },
-    xAxis: { type: 'value', name: '%' },
-    yAxis: { type: 'category', data: bankAgg.map(b => b.bank_name).reverse(), axisLabel: { fontSize: 11 } },
-    series: [
-      {
-        name: 'Gross NPA %', type: 'bar', data: bankAgg.map(b => b.gross_npa_pct).reverse(),
-        itemStyle: { color: '#f87171' },
-      },
-      {
-        name: 'Net NPA %', type: 'bar', data: bankAgg.map(b => b.net_npa_pct).reverse(),
-        itemStyle: { color: '#fbbf24' },
-      },
-    ],
-  }), [bankAgg])
+    {tab === 'valuation' && <div className="space-y-4"><p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">Indicative provider-derived comparisons: quote dates and accounting periods can differ or be unknown. Provider book equity may be derived from book value per share × shares; these multiples are not audited period-matched valuations. Inspect dates, value status and statement scope below.</p>{valuation.length > 0 && <div className="grid grid-cols-2 gap-3 sm:grid-cols-4"><div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] text-slate-500">Highest P/B</p><p className="text-sm font-semibold">{valuation[0].name}</p><strong className="text-lg text-rose-600">{valuation[0].ratio!.toFixed(2)}×</strong></div><div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-[10px] text-slate-500">Lowest P/B</p><p className="text-sm font-semibold">{valuation.at(-1)!.name}</p><strong className="text-lg text-emerald-600">{valuation.at(-1)!.ratio!.toFixed(2)}×</strong></div><div className="col-span-2 rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-[11px] text-indigo-900">P/B compares market value with accounting equity. Compare companies within a sector and inspect each observation’s period and statement scope. <a href="https://ganesh47.github.io/blog/bank-nbfc-valuation-pbv-excess-returns/" target="_blank" rel="noreferrer" className="underline">What Is a Bank Worth? ↗</a></div></div>}
+      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white"><table className="w-full min-w-[700px] text-xs"><thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2 text-left">Company</th><th className="px-3 py-2 text-left">Sector</th><th className="px-3 py-2 text-right">Market cap (cr)</th><th className="px-3 py-2 text-right">Book equity (cr)</th><th className="px-3 py-2 text-right">P/B</th><th className="px-3 py-2 text-right">P/S</th></tr></thead><tbody className="divide-y divide-slate-100">{valuation.slice(page * 25, (page + 1) * 25).map(row => <tr key={row.node_id}><td className="px-3 py-2 font-medium"><NameCell nodeId={row.node_id} name={row.name} /></td><td className="px-3 py-2 text-slate-500">{row.sector}</td><td className="px-3 py-2 text-right"><Amount observation={obs(row.node_id, 'market_cap_cr')} /></td><td className="px-3 py-2 text-right"><Amount observation={obs(row.node_id, 'book_value_cr')} /></td><td className="px-3 py-2 text-right">{row.ratio!.toFixed(2)}×</td><td className="px-3 py-2 text-right">{row.salesRatio == null ? '—' : `${row.salesRatio.toFixed(2)}×`}<span className="block text-[9px] text-slate-500">{observationDate(obs(row.node_id, 'revenue_cr'))}</span></td></tr>)}</tbody></table><Pagination page={page} count={valuation.length} pageSize={25} onChange={setPage} label="valuation observations" />{!valuation.length && unavailable && <p className="p-4 text-sm text-slate-500">No market-cap / positive-book-equity pairs are available.</p>}</div>
+    </div>}
 
-  return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-slate-800">Financial Flows</h1>
-        <div className="flex gap-1">
-          {(['banks', 'valuation', 'promoters'] as const).map(t => (
-            <button
-              key={t}
-              onClick={() => setTab(t)}
-              className={`text-xs px-3 py-1.5 rounded border transition-colors ${
-                tab === t ? 'bg-slate-800 text-white border-slate-800' : 'border-slate-200 text-slate-500 hover:bg-slate-50'
-              }`}
-            >
-              {t === 'banks' ? 'Bank Health' : t === 'valuation' ? 'Valuation' : 'Promoter Holdings'}
-            </button>
-          ))}
-        </div>
-      </div>
+    {tab === 'promoters' && <div className="space-y-4">{ownership.length > 0 ? <><div className="rounded-lg border border-slate-200 bg-white p-3"><p className="mb-2 text-xs font-semibold text-slate-600">Disclosed promoter and promoter-group category</p><ReactECharts option={ownershipChart} style={{ height: Math.max(280, ownership.length * 28 + 60) }} notMerge /></div><div className="overflow-x-auto rounded-lg border border-slate-200 bg-white"><table className="w-full min-w-[550px] text-xs"><thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2 text-left">Company</th><th className="px-3 py-2 text-right">Category holding</th><th className="px-3 py-2 text-left">Observation / evidence</th><th className="px-3 py-2 text-right">Board / bridges</th></tr></thead><tbody className="divide-y divide-slate-100">{ownership.map(row => <tr key={row.ownership_summary_key}><td className="px-3 py-2 font-medium"><NameCell nodeId={row.company_node_id} name={row.company_name} /></td><td className="px-3 py-2 text-right">{row.holding_pct.toFixed(2)}%</td><td className="px-3 py-2"><span>{row.observed_as_of}</span>{sourceMap.get(row.source_id)?.canonical_url && <a href={sourceMap.get(row.source_id)!.canonical_url} target="_blank" rel="noreferrer" className="block text-[10px] text-indigo-600 hover:underline">Primary source ↗</a>}<span className="block text-[9px] text-slate-500">{row.evidence_locator}</span></td><td className="px-3 py-2 text-right">{companyMap.get(row.company_node_id)?.board_size ?? '—'} / {companyMap.get(row.company_node_id)?.interlocked_directors ?? '—'}</td></tr>)}</tbody></table><p className="px-3 py-2 text-[10px] text-slate-500">{ownership.length}/{companies.length || 100} company category summaries. Missing summaries mean evidence has not been published here. Yahoo insider holdings are a separate observation field and are not regulatory promoter totals.</p></div></> : unavailable && <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">No verified regulatory promoter-category summaries are published. Unsupported family attribution is excluded.</div>}</div>}
 
-      <p className="text-sm text-slate-600">
-        {tab === 'banks'
-          ? "Each bank's own disclosed FY2025 asset quality — real figures, not counterparty-level lending amounts. " +
-            'Bank-to-specific-company loan exposure is not published anywhere in structured form, so it is not shown here.'
-          : tab === 'valuation'
-          ? 'Price-to-Book and Price-to-Sales from real market cap (nodes) and fundamentals (Yahoo Finance) — the same P/BV framework used in the Bank Worth valuation post.'
-          : 'Real aggregate promoter/insider holding % per company, from Yahoo Finance shareholding data.'}
-      </p>
-
-      {coverage && <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <div className="rounded-lg border border-slate-200 bg-white p-3"><div className="text-lg font-bold text-slate-800">{coverage.board_company_count}/100</div><div className="text-[11px] text-slate-500">boards linked · {coverage.snapshot_date}</div></div>
-        <div className="rounded-lg border border-slate-200 bg-white p-3"><div className="text-lg font-bold text-slate-800">{coverage.fundamentals_count}/100</div><div className="text-[11px] text-slate-500">companies with financial fundamentals</div></div>
-        <div className="col-span-2 rounded-lg border border-amber-100 bg-amber-50 p-3 text-[11px] text-amber-900 sm:col-span-1">Financial and shareholding observations have their own source dates; they are not silently treated as 2026 values.</div>
-      </div>}
-
-      {loading && <p className="text-sm text-slate-400 text-center py-8">Loading…</p>}
-
-      {tab === 'banks' && (
-        <div className="space-y-4">
-          <div className="border border-slate-200 rounded-lg bg-white p-3">
-            <p className="text-xs font-semibold text-slate-600 mb-2">Gross vs Net NPA by Bank (FY2025)</p>
-            {bankAgg.length > 0 && <ReactECharts option={bankChartOption} style={{ height: 260, width: '100%' }} notMerge />}
-          </div>
-
-          <div className="grid gap-4 xl:grid-cols-2">
-            <div className="border border-slate-200 rounded-lg overflow-hidden">
-              <p className="text-xs font-semibold text-slate-600 px-3 pt-3 pb-1">Advances vs Own Net Worth</p>
-              <table className="w-full text-xs">
-                <thead className="bg-slate-50 text-slate-500">
-                  <tr>
-                    <th className="text-left px-3 py-2 font-semibold">Bank</th>
-                    <th className="text-right px-3 py-2 font-semibold">Advances (cr)</th>
-                    <th className="text-right px-3 py-2 font-semibold">% of Net Worth</th>
-                    <th className="text-right px-3 py-2 font-semibold">Board</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {bankAgg.map(b => {
-                    const pct = b.book_value_cr > 0 ? (b.advances_cr / b.book_value_cr) * 100 : 0
-                    return (
-                      <tr key={b.node_id}>
-                        <td className="px-3 py-2 font-medium text-slate-800">
-                          <a href={b.source_url} target="_blank" rel="noreferrer" className="hover:underline">
-                            <NameCell nodeId={b.node_id} name={b.bank_name} />
-                          </a>
-                        </td>
-                        <td className="px-3 py-2 text-right text-slate-600">{b.advances_cr.toLocaleString('en-IN')}</td>
-                        <td className={`px-3 py-2 text-right font-medium ${pct >= 500 ? 'text-rose-600' : 'text-slate-600'}`}>
-                          {pct.toFixed(0)}%
-                        </td>
-                        <td className="px-3 py-2 text-right text-slate-600">{b.board_size} <span className="text-[9px] text-indigo-500">({b.interlocked_directors} bridges)</span></td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-              <p className="text-[10px] text-slate-400 px-3 pb-2 pt-1">
-                Advances are gross loan books, not risk-weighted — a bank can safely carry advances well above its net
-                worth. Source: each bank's own FY2025 results (click a bank name).
-              </p>
-            </div>
-
-            <div className="border border-slate-200 rounded-lg overflow-hidden">
-              <p className="text-xs font-semibold text-slate-600 px-3 pt-3 pb-1">Most Leveraged Borrowers (Debt ÷ Book Value)</p>
-              <table className="w-full text-xs">
-                <thead className="bg-slate-50 text-slate-500">
-                  <tr>
-                    <th className="text-left px-3 py-2 font-semibold">Company</th>
-                    <th className="text-right px-3 py-2 font-semibold">Revenue (cr)</th>
-                    <th className="text-right px-3 py-2 font-semibold">Debt (cr)</th>
-                    <th className="text-right px-3 py-2 font-semibold">Leverage</th>
-                    <th className="text-right px-3 py-2 font-semibold">Board Risk</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {leverage.map(r => (
-                    <tr key={r.node_id}>
-                      <td className="px-3 py-2 font-medium text-slate-800"><NameCell nodeId={r.node_id} name={r.name} /></td>
-                      <td className="px-3 py-2 text-right text-slate-500">{r.revenue_cr ? r.revenue_cr.toLocaleString('en-IN') : '—'}</td>
-                      <td className="px-3 py-2 text-right text-slate-600">{r.total_debt_cr.toLocaleString('en-IN')}</td>
-                      <td className={`px-3 py-2 text-right font-medium ${r.leverage >= 5 ? 'text-rose-600' : 'text-slate-600'}`}>
-                        {r.leverage.toFixed(2)}×
-                      </td>
-                      <td className="px-3 py-2 text-right text-slate-600">
-                        {r.board_size}
-                        {r.interlocked_directors > 0 && (
-                          <span className="text-[9px] text-indigo-500"> ({r.interlocked_directors} bridge{r.interlocked_directors !== 1 ? 's' : ''})</span>
-                        )}
-                        {r.board_betweenness_centrality != null && r.board_betweenness_centrality > 0 && (
-                          <span className="block text-[9px] text-slate-400">btwn {r.board_betweenness_centrality.toFixed(4)}</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-[10px] text-slate-400 px-3 pb-2 pt-1">
-                Housing financiers and NBFCs top this list by design — see the{' '}
-                <a href="https://ganesh47.github.io/blog/nbfc-liquidity-risk-ilfs-indusind-india/" className="underline hover:text-slate-600" target="_blank" rel="noreferrer">
-                  NBFC Liquidity Risk
-                </a>{' '}
-                post for why that's structural, not necessarily alarming. "Board Risk" combines board size, real
-                interlocks (directors also sitting on other boards in this dataset), and network betweenness
-                centrality — a governance-network view layered on top of the financial one. Source: Yahoo Finance.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {tab === 'valuation' && valuation.length > 0 && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-lg border border-slate-200 bg-white p-3">
-              <div className="text-[10px] text-slate-500 uppercase tracking-wide">Highest P/B</div>
-              <div className="text-sm font-semibold text-slate-800">{valuation[0]?.name}</div>
-              <div className="text-lg font-bold text-rose-600">{valuation[0]?.price_to_book.toFixed(2)}×</div>
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-white p-3">
-              <div className="text-[10px] text-slate-500 uppercase tracking-wide">Lowest P/B</div>
-              <div className="text-sm font-semibold text-slate-800">{valuation[valuation.length - 1]?.name}</div>
-              <div className="text-lg font-bold text-emerald-600">{valuation[valuation.length - 1]?.price_to_book.toFixed(2)}×</div>
-            </div>
-            <div className="col-span-2 rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-[11px] text-indigo-900 flex items-center">
-              A price-to-book above 1× means the market values the company above its accounting net worth — see{' '}
-              <a href="https://ganesh47.github.io/blog/bank-nbfc-valuation-pbv-excess-returns/" target="_blank" rel="noreferrer" className="underline ml-1">
-                What Is a Bank Worth?
-              </a>
-              &nbsp;for the excess-returns framework behind why.
-            </div>
-          </div>
-
-          <div className="border border-slate-200 rounded-lg overflow-hidden">
-            <div className="max-h-[560px] overflow-y-auto">
-              <table className="w-full text-xs">
-                <thead className="bg-slate-50 text-slate-500 sticky top-0">
-                  <tr>
-                    <th className="text-left px-3 py-2 font-semibold">Company</th>
-                    <th className="text-left px-3 py-2 font-semibold">Sector</th>
-                    <th className="text-right px-3 py-2 font-semibold">Market Cap (cr)</th>
-                    <th className="text-right px-3 py-2 font-semibold">Book Value (cr)</th>
-                    <th className="text-right px-3 py-2 font-semibold">P/B</th>
-                    <th className="text-right px-3 py-2 font-semibold">P/S</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {valuation.map(r => (
-                    <tr key={r.node_id} className="hover:bg-slate-50">
-                      <td className="px-3 py-2 font-medium text-slate-800"><NameCell nodeId={r.node_id} name={r.name} /></td>
-                      <td className="px-3 py-2 text-slate-500">{r.sector}</td>
-                      <td className="px-3 py-2 text-right text-slate-600">{r.market_cap_cr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</td>
-                      <td className="px-3 py-2 text-right text-slate-600">{r.book_value_cr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</td>
-                      <td className={`px-3 py-2 text-right font-medium ${r.price_to_book >= 5 ? 'text-rose-600' : 'text-slate-700'}`}>{r.price_to_book.toFixed(2)}×</td>
-                      <td className="px-3 py-2 text-right text-slate-600">{r.price_to_sales ? `${r.price_to_sales.toFixed(2)}×` : '—'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-[10px] text-slate-400 px-3 py-2">
-              {valuation.length} of 100 NIFTY 100 companies with a valid market cap and book value. Market cap:
-              live NSE quote (nodes.parquet); book value and revenue: Yahoo Finance fundamentals. P/B is most
-              directly comparable within a sector (a bank's book value means something different from an IT
-              services company's).
-            </p>
-          </div>
-        </div>
-      )}
-
-      {tab === 'promoters' && promoterFlows.length > 0 && (
-        <div className="space-y-4">
-          <div className="border border-slate-200 rounded-lg bg-white">
-            <ReactECharts option={promoterSankeyOption} style={{ height: 500, width: '100%' }} notMerge />
-          </div>
-
-          <div className="border border-slate-200 rounded-lg overflow-hidden">
-            <table className="w-full text-xs">
-              <thead className="bg-slate-50 text-slate-500">
-                <tr>
-                  <th className="text-left px-3 py-2 font-semibold">Promoter Group</th>
-                  <th className="text-left px-3 py-2 font-semibold">Company</th>
-                  <th className="text-right px-3 py-2 font-semibold">Holding %</th>
-                  <th className="text-right px-3 py-2 font-semibold">Board / bridges</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {promoterFlows.map((f, i) => (
-                  <tr key={i} className="hover:bg-slate-50">
-                    <td className="px-3 py-2 font-medium text-slate-800">{f.promoter_name}</td>
-                    <td className="px-3 py-2 text-slate-600"><NameCell nodeId={f.target_id} name={f.company_name} /></td>
-                    <td className="px-3 py-2 text-right text-slate-700">{f.holding_pct.toFixed(1)}%</td>
-                    <td className="px-3 py-2 text-right text-slate-600">{f.board_size} / {f.interlocked_directors}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="text-[10px] text-slate-400 px-3 pb-2 pt-2">
-              Aggregate promoter/insider holding per company, from Yahoo Finance shareholding data — attributed to
-              each group's controlling promoter entity, not to individual directors/executives. Only the five
-              family-controlled groups with a single identifiable promoter are shown; widely-held and PSU companies
-              have no equivalent single entity to attribute to.
-            </p>
-          </div>
-        </div>
-      )}
-    </div>
-  )
+    <details className="rounded-lg border border-slate-200 bg-white p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-700">Inspect financial dates, sources and missing values</summary><label className="mt-3 block text-xs text-slate-500">Company<select value={inspectionId} onChange={event => setInspectionId(event.target.value)} className="mt-1 block w-full rounded border border-slate-200 px-3 py-2 text-sm">{companies.map(row => <option key={row.node_id} value={row.node_id}>{row.name}</option>)}</select></label><div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{FINANCIAL_FIELDS.map(([metric, label]) => <ObservationDetails key={metric} label={label} row={obs(inspectionId, metric)} />)}</div></details>
+  </div>
 }

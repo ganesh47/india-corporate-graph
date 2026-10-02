@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { useDuckDB } from '../db/useDuckDB'
+import { useAsyncData } from '../db/useAsyncData'
+import { DataStatus } from '../components/DataStatus'
 import { StatsCard } from '../components/StatsCard'
 
 interface NetStats {
@@ -12,6 +14,8 @@ interface NetStats {
   director_count: number
   covered_board_count: number
   nifty_company_count: number
+  current_board_count: number
+  fallback_board_count: number
 }
 
 const TOOLS = [
@@ -32,7 +36,7 @@ const TOOLS = [
   {
     to: '/financial-flows',
     title: 'Financial Flows',
-    desc: "Compare FY2025 bank health, promoter holdings and leverage while seeing each company's current board size and cross-board directors.",
+    desc: "Compare source-dated bank health, regulatory promoter holdings and leverage while seeing each company's current board size and cross-board directors.",
     color: 'rose',
     icon: '⟶',
   },
@@ -77,65 +81,27 @@ const COLOR_MAP: Record<string, string> = {
 }
 
 export function Home() {
-  const { query, ready } = useDuckDB()
-  const [stats, setStats] = useState<NetStats | null>(null)
-
-  useEffect(() => {
-    if (!ready) return
-    async function load() {
-      try {
-        const [nc, ec, cc] = await Promise.all([
-          query<{ node_count: number; promoter_group_count: number; company_count: number }>(
-            `SELECT COUNT(*) AS node_count,
-                    COUNT(*) FILTER (WHERE node_type = 'promoter_group') AS promoter_group_count,
-                    COUNT(*) FILTER (WHERE node_type = 'company' OR node_type = 'bank') AS company_count
-             FROM parquet_scan('nodes.parquet')`,
-            ['nodes.parquet'],
-          ),
-          query<{ edge_count: number }>(
-            `SELECT COUNT(*) AS edge_count FROM parquet_scan('edges.parquet')`,
-            ['edges.parquet'],
-          ),
-          query<{ community_count: number }>(
-            `SELECT COUNT(DISTINCT community_id) AS community_count FROM parquet_scan('communities.parquet')`,
-            ['communities.parquet'],
-          ),
-        ])
-        let director_count = 0
-        let covered_board_count = 0
-        let nifty_company_count = 0
-        try {
-          const [directors, coverage] = await Promise.all([
-            query<{ count: number }>(`SELECT COUNT(*) AS count FROM parquet_scan('directors.parquet')`, ['directors.parquet']),
-            query<{ total: number; complete: number }>(
-              `SELECT COUNT(*) FILTER (WHERE in_nifty100) AS total,
-                      COUNT(*) FILTER (WHERE in_nifty100 AND lower(coverage_status) IN ('reviewed_complete', 'reviewed_current', 'reviewed_fallback')) AS complete
-               FROM parquet_scan('company_universe.parquet')`,
-              ['company_universe.parquet'],
-            ),
-          ])
-          director_count = Number(directors[0]?.count ?? 0)
-          covered_board_count = Number(coverage[0]?.complete ?? 0)
-          nifty_company_count = Number(coverage[0]?.total ?? 0)
-        } catch {
-          // The graph remains usable with the legacy board datasets.
-        }
-        setStats({
-          node_count: Number(nc[0]?.node_count ?? 0),
-          promoter_group_count: Number(nc[0]?.promoter_group_count ?? 0),
-          company_count: nifty_company_count || Number(nc[0]?.company_count ?? 0),
-          edge_count: Number(ec[0]?.edge_count ?? 0),
-          community_count: Number(cc[0]?.community_count ?? 0),
-          director_count,
-          covered_board_count,
-          nifty_company_count,
-        })
-      } catch {
-        // stats are non-critical; page still loads
-      }
-    }
-    load()
-  }, [ready, query])
+  const { query, ready, dbLoading, dbError, retryDB } = useDuckDB()
+  const load = useCallback(async (): Promise<NetStats> => {
+    const [nodes, edges, communities, directors, coverage] = await Promise.all([
+      query<{ node_count: number; promoter_group_count: number; company_count: number }>(`SELECT COUNT(*) AS node_count,
+        COUNT(*) FILTER (WHERE node_type = 'promoter_group') AS promoter_group_count,
+        COUNT(*) FILTER (WHERE in_nifty100) AS company_count FROM parquet_scan('nodes.parquet')`, ['nodes.parquet']),
+      query<{ edge_count: number }>(`SELECT COUNT(*) AS edge_count FROM parquet_scan('edges.parquet')`, ['edges.parquet']),
+      query<{ community_count: number }>(`SELECT COUNT(DISTINCT community_id) AS community_count FROM parquet_scan('communities.parquet')`, ['communities.parquet']),
+      query<{ count: number }>(`SELECT COUNT(*) AS count FROM parquet_scan('directors.parquet')`, ['directors.parquet']),
+      query<{ total: number; complete: number; current_count: number; fallback_count: number }>(`SELECT COUNT(*) FILTER (WHERE in_nifty100) AS total,
+        COUNT(*) FILTER (WHERE in_nifty100 AND coverage_status IN ('reviewed_complete', 'reviewed_current', 'reviewed_fallback')) AS complete,
+        COUNT(*) FILTER (WHERE in_nifty100 AND coverage_status IN ('reviewed_complete', 'reviewed_current')) AS current_count,
+        COUNT(*) FILTER (WHERE in_nifty100 AND coverage_status = 'reviewed_fallback') AS fallback_count
+        FROM parquet_scan('company_universe.parquet')`, ['company_universe.parquet']),
+    ])
+    return { node_count: Number(nodes[0].node_count), promoter_group_count: Number(nodes[0].promoter_group_count), company_count: Number(nodes[0].company_count),
+      edge_count: Number(edges[0].edge_count), community_count: Number(communities[0].community_count), director_count: Number(directors[0].count),
+      covered_board_count: Number(coverage[0].complete), nifty_company_count: Number(coverage[0].total), current_board_count: Number(coverage[0].current_count), fallback_board_count: Number(coverage[0].fallback_count) }
+  }, [query])
+  const resource = useAsyncData<NetStats | null>(ready, load, null)
+  const stats = resource.data
 
   return (
     <div className="space-y-8">
@@ -143,9 +109,9 @@ export function Home() {
       <div className="bg-gradient-to-br from-slate-900 to-indigo-900 rounded-xl p-8 text-white">
         <h1 className="text-3xl font-bold mb-2">India Corporate Graph</h1>
         <p className="text-slate-300 max-w-2xl">
-          The pinned NIFTY 100 companies are connected through reviewed board rosters, subsidiary structures,
-          disclosed audit firms, and promoter holdings. Every analytical view now separates the 2026 board snapshot
-          from older financial and corporate evidence instead of blending unlike dates or metrics.
+          Explore the pinned 9 August 2026 NIFTY 100 universe through reviewed board rosters and verified corporate relationships.
+          Unsupported ownership and audit claims are withheld. Financial observations show their own evidence dates,
+          separately from the board cutoff.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a
@@ -172,6 +138,8 @@ export function Home() {
         </div>
       </div>
 
+      <DataStatus loading={dbLoading || resource.loading} error={dbError ?? resource.error} retry={dbError ? retryDB : resource.retry} label="network summary" />
+
       {/* Stats */}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -179,14 +147,14 @@ export function Home() {
           <StatsCard label="NIFTY 100 Companies" value={stats.company_count} color="emerald" />
           <StatsCard label="Promoter Groups" value={stats.promoter_group_count} color="violet" />
           <StatsCard label="Relationships" value={stats.edge_count} color="amber" />
-          <StatsCard label="Communities" value={stats.community_count} sub="Louvain-detected" color="rose" />
+          <StatsCard label="Communities" value={stats.community_count} sub="Topology clusters" color="rose" />
         </div>
       )}
 
       {stats && stats.director_count > 0 && (
         <div className="rounded-lg border border-violet-200 bg-violet-50 p-4 text-sm text-violet-900">
           The directors database currently contains <strong>{stats.director_count.toLocaleString('en-IN')} directors</strong>{' '}
-          with <strong>{stats.covered_board_count}/{stats.nifty_company_count || 100} published primary-source NIFTY 100 boards</strong>. Current-quarter and fallback sources are labeled separately. Open Board Interlocks to
+          with <strong>{stats.covered_board_count}/{stats.nifty_company_count || 100} published primary-source NIFTY 100 board rosters</strong>. {stats.current_board_count} current-period and {stats.fallback_board_count} fallback rosters are labeled separately. Current in a cited roster does not establish membership at the cutoff. Open Board Interlocks to
           search by name or DIN and inspect the primary evidence behind each appointment.
         </div>
       )}
@@ -213,11 +181,11 @@ export function Home() {
 
       {/* Data note */}
       <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-xs text-emerald-900">
-        <strong>Real data:</strong> Company financials, employee counts, and promoter/insider holding % come from
-        Yahoo Finance. Bank advances and NPA ratios come from each bank's own FY2025 results. Subsidiary structure
-        and disclosed audit firm assignments come from public filings. Board membership is a reviewed snapshot built
-        from company disclosures and official governance filings; each published appointment carries a source link
-        and review status on the Board Interlocks page.
+        <strong>Evidence and scope:</strong> Board appointments carry source and review information. Corporate graph
+        edges are published only when supported by primary-source evidence; missing relationships do not imply that
+        none exist. Financial values retain their own period, retrieval date and source, and unavailable values stay
+        missing. Aggregate regulatory promoter holdings describe the company’s disclosed promoter category, without
+        attributing that entire category to a family or individual.
       </div>
     </div>
   )

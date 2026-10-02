@@ -1,0 +1,1319 @@
+{
+  "original_records": [
+    {
+      "edge_id": "EDGE_07e9f198f3afd4900520",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"GrantThornton\",\"fiscal_year\":2025}",
+      "source_id": "COALINDIA.NS",
+      "target_id": "AUDIT_GrantThornton",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_0875130f87fe5bc642b2",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"GrantThornton\",\"fiscal_year\":2025}",
+      "source_id": "NTPC.NS",
+      "target_id": "AUDIT_GrantThornton",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_0ea97f67addab8237c85",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"PwC\",\"fiscal_year\":2025}",
+      "source_id": "PIDILITIND.NS",
+      "target_id": "AUDIT_PwC",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_10f31338df15810f11b2",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"Deloitte\",\"fiscal_year\":2025}",
+      "source_id": "ITC.NS",
+      "target_id": "AUDIT_Deloitte",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_16c7c248644eb07b0292",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"GrantThornton\",\"fiscal_year\":2025}",
+      "source_id": "LT.NS",
+      "target_id": "AUDIT_GrantThornton",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_1886dff435da30312864",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"Deloitte\",\"fiscal_year\":2025}",
+      "source_id": "DRREDDY.NS",
+      "target_id": "AUDIT_Deloitte",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_276a42b41a7423e333f9",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"EY\",\"fiscal_year\":2025}",
+      "source_id": "INFY.NS",
+      "target_id": "AUDIT_EY",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_35cfcb521a2dee99f849",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"KPMG\",\"fiscal_year\":2025}",
+      "source_id": "WIPRO.NS",
+      "target_id": "AUDIT_KPMG",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_39434b6266be73aff3b6",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"EY\",\"fiscal_year\":2025}",
+      "source_id": "HDFCLIFE.NS",
+      "target_id": "AUDIT_EY",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_472a13d90cf77482dac3",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"Deloitte\",\"fiscal_year\":2025}",
+      "source_id": "HCLTECH.NS",
+      "target_id": "AUDIT_Deloitte",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_49c98a33e5e6c22dfe2d",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"PwC\",\"fiscal_year\":2025}",
+      "source_id": "BRITANNIA.NS",
+      "target_id": "AUDIT_PwC",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_5920a60da7b00da4941a",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"Deloitte\",\"fiscal_year\":2025}",
+      "source_id": "SUNPHARMA.NS",
+      "target_id": "AUDIT_Deloitte",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_59c018445978d605b3a4",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"EY\",\"fiscal_year\":2025}",
+      "source_id": "PAYTM.NS",
+      "target_id": "AUDIT_EY",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_5c51bd19426ce2612d17",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"BDO\",\"fiscal_year\":2025}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "AUDIT_BDO",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_6bef5aca907d42ff5a8a",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"PwC\",\"fiscal_year\":2025}",
+      "source_id": "MARICO.NS",
+      "target_id": "AUDIT_PwC",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_6cdb1d967d9b6f65079f",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"BDO\",\"fiscal_year\":2025}",
+      "source_id": "TATASTEEL.NS",
+      "target_id": "AUDIT_BDO",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_75e30a42f880927a9abd",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"Deloitte\",\"fiscal_year\":2025}",
+      "source_id": "HINDUNILVR.NS",
+      "target_id": "AUDIT_Deloitte",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_779726d7797339a1b614",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"Deloitte\",\"fiscal_year\":2025}",
+      "source_id": "DIVISLAB.NS",
+      "target_id": "AUDIT_Deloitte",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_895db03635ea3701b5e9",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"KPMG\",\"fiscal_year\":2025}",
+      "source_id": "TCS.NS",
+      "target_id": "AUDIT_KPMG",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_8a9bfeeb2c66585b57da",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"KPMG\",\"fiscal_year\":2025}",
+      "source_id": "BHARTIARTL.NS",
+      "target_id": "AUDIT_KPMG",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_8cec85757adfc2739fca",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"PwC\",\"fiscal_year\":2025}",
+      "source_id": "ASIANPAINT.NS",
+      "target_id": "AUDIT_PwC",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_98b9713dbda8a8b34865",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"Deloitte\",\"fiscal_year\":2025}",
+      "source_id": "MARUTI.NS",
+      "target_id": "AUDIT_Deloitte",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_a743bd8389f966fec2a4",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"GrantThornton\",\"fiscal_year\":2025}",
+      "source_id": "POWERGRID.NS",
+      "target_id": "AUDIT_GrantThornton",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_b1e646d92e502cdc4ca9",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"EY\",\"fiscal_year\":2025}",
+      "source_id": "TATACONSUM.NS",
+      "target_id": "AUDIT_EY",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_bb82e80305573f8afa44",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"BDO\",\"fiscal_year\":2025}",
+      "source_id": "ADANIPORTS.NS",
+      "target_id": "AUDIT_BDO",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_cfd34af82e56f5a99325",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"EY\",\"fiscal_year\":2025}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "AUDIT_EY",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_d001debf29fcce930d99",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"BDO\",\"fiscal_year\":2025}",
+      "source_id": "ADANIGREEN.NS",
+      "target_id": "AUDIT_BDO",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_d23d0a9c944867aa321f",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"PwC\",\"fiscal_year\":2025}",
+      "source_id": "TITAN.NS",
+      "target_id": "AUDIT_PwC",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_d3da51665335bb31b5a6",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"Deloitte\",\"fiscal_year\":2025}",
+      "source_id": "M&M.NS",
+      "target_id": "AUDIT_Deloitte",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_d6d6506fca78d5507b65",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"KPMG\",\"fiscal_year\":2025}",
+      "source_id": "BAJAJFINSV.NS",
+      "target_id": "AUDIT_KPMG",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_dafd9dfa974eedb8485d",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"KPMG\",\"fiscal_year\":2025}",
+      "source_id": "MUTHOOTFIN.NS",
+      "target_id": "AUDIT_KPMG",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_e1a3187e4620be77360c",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"GrantThornton\",\"fiscal_year\":2025}",
+      "source_id": "ONGC.NS",
+      "target_id": "AUDIT_GrantThornton",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_f4fddae86dd955d966ca",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"BDO\",\"fiscal_year\":2025}",
+      "source_id": "ADANIPOWER.NS",
+      "target_id": "AUDIT_BDO",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_f6beb99ada57d028e439",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"KPMG\",\"fiscal_year\":2025}",
+      "source_id": "BAJFINANCE.NS",
+      "target_id": "AUDIT_KPMG",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_fb02d078723124e2dfab",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"EY\",\"fiscal_year\":2025}",
+      "source_id": "NYKAA.NS",
+      "target_id": "AUDIT_EY",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "EDGE_ff1a34d9cd45caf39920",
+      "edge_type": "same_auditor",
+      "metadata_json": "{\"auditor_key\":\"PwC\",\"fiscal_year\":2025}",
+      "source_id": "NESTLEIND.NS",
+      "target_id": "AUDIT_PwC",
+      "weight": 1.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_ADANI_ADANIENSOL.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_ADANI",
+      "target_id": "ADANIENSOL.NS",
+      "weight": 74.67,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_ADANI_ADANIENT.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_ADANI",
+      "target_id": "ADANIENT.NS",
+      "weight": 75.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_ADANI_ADANIGREEN.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_ADANI",
+      "target_id": "ADANIGREEN.NS",
+      "weight": 82.27,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_ADANI_ADANIPORTS.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_ADANI",
+      "target_id": "ADANIPORTS.NS",
+      "weight": 66.06,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_ADANI_ADANIPOWER.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_ADANI",
+      "target_id": "ADANIPOWER.NS",
+      "weight": 71.74,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_ADANI_ATGL.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_ADANI",
+      "target_id": "ATGL.NS",
+      "weight": 79.77,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_ADANI_NDTV.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_ADANI",
+      "target_id": "NDTV.NS",
+      "weight": 72.81,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BAJAJ_BAJAJ-AUTO.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BAJAJ",
+      "target_id": "BAJAJ-AUTO.NS",
+      "weight": 60.96,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BAJAJ_BAJAJFINSV.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BAJAJ",
+      "target_id": "BAJAJFINSV.NS",
+      "weight": 63.87,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BAJAJ_BAJAJHLDNG.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BAJAJ",
+      "target_id": "BAJAJHLDNG.NS",
+      "weight": 61.58,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BAJAJ_BAJFINANCE.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BAJAJ",
+      "target_id": "BAJFINANCE.NS",
+      "weight": 56.53,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BIRLA_ABCAPITAL.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BIRLA",
+      "target_id": "ABCAPITAL.NS",
+      "weight": 68.75,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BIRLA_ABFRL.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BIRLA",
+      "target_id": "ABFRL.NS",
+      "weight": 59.07,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BIRLA_ABSLAMC.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BIRLA",
+      "target_id": "ABSLAMC.NS",
+      "weight": 44.82,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BIRLA_GRASIM.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BIRLA",
+      "target_id": "GRASIM.NS",
+      "weight": 48.71,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BIRLA_HINDALCO.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BIRLA",
+      "target_id": "HINDALCO.NS",
+      "weight": 37.36,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_BIRLA_ULTRACEMCO.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_BIRLA",
+      "target_id": "ULTRACEMCO.NS",
+      "weight": 61.94,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_RELIANCE_JIOFIN.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_RELIANCE",
+      "target_id": "JIOFIN.NS",
+      "weight": 50.2,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_RELIANCE_NETWORK18.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_RELIANCE",
+      "target_id": "NETWORK18.NS",
+      "weight": 61.52,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_RELIANCE_RELIANCE.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_RELIANCE",
+      "target_id": "RELIANCE.NS",
+      "weight": 51.8,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_INDHOTEL.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "INDHOTEL.NS",
+      "weight": 39.35,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_TATACOMM.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "TATACOMM.NS",
+      "weight": 60.48,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_TATACONSUM.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "TATACONSUM.NS",
+      "weight": 34.37,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_TATAPOWER.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "TATAPOWER.NS",
+      "weight": 47.24,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_TATASTEEL.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "TATASTEEL.NS",
+      "weight": 35.54,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_TCS.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "TCS.NS",
+      "weight": 71.8,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_TITAN.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "TITAN.NS",
+      "weight": 58.71,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_TMPV.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "TMPV.NS",
+      "weight": 44.15,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_TRENT.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "TRENT.NS",
+      "weight": 43.4,
+      "year": 2025
+    },
+    {
+      "edge_id": "promo_PROMO_TATA_VOLTAS.NS_2025",
+      "edge_type": "promoter_holding",
+      "metadata_json": "{\"instrument\": \"Promoter/Insider Holding % (Yahoo Finance)\"}",
+      "source_id": "PROMO_TATA",
+      "target_id": "VOLTAS.NS",
+      "weight": 36.66,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIENSOL.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIENSOL.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIENSOL.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIENSOL.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIENSOL.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIENSOL.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIENSOL.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIENSOL.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIENSOL.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIENSOL.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIGREEN.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIGREEN.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIGREEN.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIGREEN.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIGREEN.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIGREEN.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIGREEN.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIGREEN.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIGREEN.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIGREEN.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIPORTS.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIPORTS.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIPORTS.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIPORTS.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIPORTS.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIPORTS.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIPORTS.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIPORTS.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ADANIPORTS.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ADANIPORTS.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ATGL.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ATGL.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ATGL.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ATGL.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ATGL.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ATGL.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ATGL.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ATGL.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_ATGL.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "ATGL.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_NDTV.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "NDTV.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_NDTV.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "NDTV.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_NDTV.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "NDTV.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_NDTV.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "NDTV.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_ADANIENT.NS_NDTV.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "ADANIENT.NS",
+      "target_id": "NDTV.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_BAJAJFINSV.NS_BAJFINANCE.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJFINSV.NS",
+      "target_id": "BAJFINANCE.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_BAJAJFINSV.NS_BAJFINANCE.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJFINSV.NS",
+      "target_id": "BAJFINANCE.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_BAJAJFINSV.NS_BAJFINANCE.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJFINSV.NS",
+      "target_id": "BAJFINANCE.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_BAJAJFINSV.NS_BAJFINANCE.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJFINSV.NS",
+      "target_id": "BAJFINANCE.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_BAJAJFINSV.NS_BAJFINANCE.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJFINSV.NS",
+      "target_id": "BAJFINANCE.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_BAJAJHLDNG.NS_BAJAJ-AUTO.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJHLDNG.NS",
+      "target_id": "BAJAJ-AUTO.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_BAJAJHLDNG.NS_BAJAJ-AUTO.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJHLDNG.NS",
+      "target_id": "BAJAJ-AUTO.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_BAJAJHLDNG.NS_BAJAJ-AUTO.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJHLDNG.NS",
+      "target_id": "BAJAJ-AUTO.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_BAJAJHLDNG.NS_BAJAJ-AUTO.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJHLDNG.NS",
+      "target_id": "BAJAJ-AUTO.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_BAJAJHLDNG.NS_BAJAJ-AUTO.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "BAJAJHLDNG.NS",
+      "target_id": "BAJAJ-AUTO.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABCAPITAL.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABCAPITAL.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABCAPITAL.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABCAPITAL.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABCAPITAL.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABCAPITAL.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABCAPITAL.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABCAPITAL.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABCAPITAL.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABCAPITAL.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABFRL.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABFRL.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABFRL.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABFRL.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABFRL.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABFRL.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABFRL.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABFRL.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ABFRL.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ABFRL.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ULTRACEMCO.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ULTRACEMCO.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ULTRACEMCO.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ULTRACEMCO.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ULTRACEMCO.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ULTRACEMCO.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ULTRACEMCO.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ULTRACEMCO.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_GRASIM.NS_ULTRACEMCO.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "GRASIM.NS",
+      "target_id": "ULTRACEMCO.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCAMC.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCAMC.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCAMC.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCAMC.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCAMC.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCAMC.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCAMC.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCAMC.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCAMC.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCAMC.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCLIFE.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCLIFE.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCLIFE.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCLIFE.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCLIFE.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCLIFE.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCLIFE.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCLIFE.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_HDFCBANK.NS_HDFCLIFE.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "HDFCBANK.NS",
+      "target_id": "HDFCLIFE.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_M&M.NS_EICHERMOT.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "M&M.NS",
+      "target_id": "EICHERMOT.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_M&M.NS_EICHERMOT.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "M&M.NS",
+      "target_id": "EICHERMOT.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_M&M.NS_EICHERMOT.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "M&M.NS",
+      "target_id": "EICHERMOT.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_M&M.NS_EICHERMOT.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "M&M.NS",
+      "target_id": "EICHERMOT.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_M&M.NS_EICHERMOT.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "M&M.NS",
+      "target_id": "EICHERMOT.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_JIOFIN.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "JIOFIN.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_JIOFIN.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "JIOFIN.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_JIOFIN.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "JIOFIN.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_JIOFIN.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "JIOFIN.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_JIOFIN.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "JIOFIN.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_NETWORK18.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "NETWORK18.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_NETWORK18.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "NETWORK18.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_NETWORK18.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "NETWORK18.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_NETWORK18.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "NETWORK18.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_RELIANCE.NS_NETWORK18.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "RELIANCE.NS",
+      "target_id": "NETWORK18.NS",
+      "weight": 100.0,
+      "year": 2025
+    },
+    {
+      "edge_id": "sub_TCS.NS_TATACOMM.NS_2021",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "TCS.NS",
+      "target_id": "TATACOMM.NS",
+      "weight": 100.0,
+      "year": 2021
+    },
+    {
+      "edge_id": "sub_TCS.NS_TATACOMM.NS_2022",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "TCS.NS",
+      "target_id": "TATACOMM.NS",
+      "weight": 100.0,
+      "year": 2022
+    },
+    {
+      "edge_id": "sub_TCS.NS_TATACOMM.NS_2023",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "TCS.NS",
+      "target_id": "TATACOMM.NS",
+      "weight": 100.0,
+      "year": 2023
+    },
+    {
+      "edge_id": "sub_TCS.NS_TATACOMM.NS_2024",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "TCS.NS",
+      "target_id": "TATACOMM.NS",
+      "weight": 100.0,
+      "year": 2024
+    },
+    {
+      "edge_id": "sub_TCS.NS_TATACOMM.NS_2025",
+      "edge_type": "subsidiary",
+      "metadata_json": "{\"relation\": \"subsidiary\"}",
+      "source_id": "TCS.NS",
+      "target_id": "TATACOMM.NS",
+      "weight": 100.0,
+      "year": 2025
+    }
+  ],
+  "snapshot_date": "2026-08-09"
+}

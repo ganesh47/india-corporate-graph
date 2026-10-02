@@ -1,0 +1,64 @@
+{
+  "board_membership_not_inferred": true,
+  "capture_kind": "board_only_identity_evidence_extract",
+  "document_sha256": "ec2d162371db0a5b4af04fe1ed78b77bd50e097259e1b940b4155139b20b4848",
+  "evidence_locator": "PDF page 310, printed page315: SEBI non-disqualification certificate dated18June2026; directors and DIN table",
+  "identity_assertions": [
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "00008886",
+      "name": "Keki M. Mistry"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "07565125",
+      "name": "M. D. Ranganath"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "03268043",
+      "name": "Sandeep Parekh"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "01641411",
+      "name": "Sunita Maheshwari"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "09400410",
+      "name": "Lily Vadera"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "00008064",
+      "name": "Renu Sud Karnad"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "06417704",
+      "name": "Harsh Kumar Bhanwala"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "08466631",
+      "name": "Santhosh Iyengar Keshavan"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "08614396",
+      "name": "Sashidhar Jagdishan"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "02490648",
+      "name": "Kaizad M. Bharucha"
+    },
+    {
+      "company_key": "NSE:HDFCBANK",
+      "din": "00030248",
+      "name": "V. Srinivasa Rangan"
+    }
+  ],
+  "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2025-26/reports/HDFC_Bank_IR26.pdf"
+}

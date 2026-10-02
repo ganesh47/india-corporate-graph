@@ -1,5 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAsyncData } from '../db/useAsyncData'
+import { DataStatus } from '../components/DataStatus'
+import { Pagination } from '../components/Pagination'
 import { useDuckDB } from '../db/useDuckDB'
 
 interface RankRow {
@@ -22,18 +25,16 @@ type Scope = 'board' | 'combined'
 type SortKey = 'connections' | 'betweenness' | 'pagerank'
 
 export function CentralityRankings() {
-  const { query, ready, loading } = useDuckDB()
-  const [rows, setRows] = useState<RankRow[]>([])
+  const { query, ready, dbLoading, dbError, retryDB } = useDuckDB()
+  const [page, setPage] = useState(0)
   const [scope, setScope] = useState<Scope>('board')
   const [sortBy, setSortBy] = useState<SortKey>('connections')
   const [nodeTypeFilter, setNodeTypeFilter] = useState('all')
   const [search, setSearch] = useState('')
   const navigate = useNavigate()
 
-  useEffect(() => {
-    if (!ready) return
-    async function load() {
-      const data = await query<RankRow>(
+  const load = useCallback(async () => {
+    const data = await query<RankRow>(
         `SELECT n.node_id, n.name, n.node_type, n.group_name, n.sector, n.in_nifty100,
                 m.degree, m.betweenness_centrality, m.pagerank, m.clustering_coefficient, m.community_id,
                 COALESCE(b.board_degree, 0) AS board_degree,
@@ -43,21 +44,20 @@ export function CentralityRankings() {
          LEFT JOIN parquet_scan('board_metrics.parquet') b ON n.node_id = b.node_id`,
         ['nodes.parquet', 'graph_metrics.parquet', 'board_metrics.parquet'],
       )
-      setRows(data.map(row => ({
+    return data.map(row => ({
         ...row,
         degree: Number(row.degree), betweenness_centrality: Number(row.betweenness_centrality),
         pagerank: Number(row.pagerank), clustering_coefficient: Number(row.clustering_coefficient),
         community_id: Number(row.community_id), board_degree: Number(row.board_degree),
         board_betweenness_centrality: Number(row.board_betweenness_centrality),
-      })))
-    }
-    load()
-  }, [ready, query])
+      }))
+  }, [query])
+  const resource = useAsyncData(ready, load, [] as RankRow[])
+  const rows = resource.data
 
-  useEffect(() => {
-    if (scope === 'board' && sortBy === 'pagerank') setSortBy('connections')
-    setNodeTypeFilter('all')
-  }, [scope, sortBy])
+  useEffect(() => { setNodeTypeFilter('all') }, [scope])
+  useEffect(() => { if (scope === 'board' && sortBy === 'pagerank') setSortBy('connections') }, [scope, sortBy])
+  useEffect(() => setPage(0), [scope, sortBy, nodeTypeFilter, search])
 
   const visibleRows = useMemo(() => {
     const needle = search.trim().toLocaleLowerCase()
@@ -82,7 +82,7 @@ export function CentralityRankings() {
     <div className="space-y-4">
       <div>
         <h1 className="text-xl font-bold text-slate-800">Centrality</h1>
-        <p className="mt-1 text-sm text-slate-600">Rank entities in either the published 9 August 2026 board snapshot or the full mixed relationship graph. Metrics are never compared across scopes.</p>
+        <p className="mt-1 text-sm text-slate-600">Rank entities in either the published 9 August 2026 board snapshot or the full mixed relationship graph. Each scope uses unweighted verified topology; percentages describe holdings separately and do not act as path costs.</p>
       </div>
 
       <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 lg:flex-row lg:items-end">
@@ -90,7 +90,7 @@ export function CentralityRankings() {
           <p className="mb-1 text-xs font-semibold text-slate-500">Network scope</p>
           <div className="flex gap-1">
             {([['board', 'Board snapshot'], ['combined', 'Combined graph']] as [Scope, string][]).map(([key, label]) => (
-              <button key={key} onClick={() => setScope(key)} className={`rounded border px-3 py-1.5 text-xs ${scope === key ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 text-slate-600'}`}>{label}</button>
+              <button aria-pressed={scope === key} key={key} onClick={() => setScope(key)} className={`rounded border px-3 py-1.5 text-xs ${scope === key ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 text-slate-600'}`}>{label}</button>
             ))}
           </div>
         </div>
@@ -98,7 +98,7 @@ export function CentralityRankings() {
           <p className="mb-1 text-xs font-semibold text-slate-500">Rank by</p>
           <div className="flex flex-wrap gap-1">
             {([['connections', scope === 'board' ? 'Board connections' : 'Degree'], ['betweenness', 'Bridge score'], ...(scope === 'combined' ? [['pagerank', 'PageRank'] as [SortKey, string]] : [])] as [SortKey, string][]).map(([key, label]) => (
-              <button key={key} onClick={() => setSortBy(key)} className={`rounded border px-3 py-1.5 text-xs ${sortBy === key ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-200 text-slate-600'}`}>{label}</button>
+              <button aria-pressed={sortBy === key} key={key} onClick={() => setSortBy(key)} className={`rounded border px-3 py-1.5 text-xs ${sortBy === key ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-200 text-slate-600'}`}>{label}</button>
             ))}
           </div>
         </div>
@@ -108,12 +108,12 @@ export function CentralityRankings() {
       </div>
 
       <div className="flex flex-wrap gap-1">
-        {nodeTypes.map(type => <button key={type} onClick={() => setNodeTypeFilter(type)} className={`rounded-full border px-2.5 py-1 text-xs ${nodeTypeFilter === type ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-500'}`}>{type.replace('_', ' ')}</button>)}
+        {nodeTypes.map(type => <button aria-pressed={nodeTypeFilter === type} key={type} onClick={() => setNodeTypeFilter(type)} className={`rounded-full border px-2.5 py-1 text-xs ${nodeTypeFilter === type ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-500'}`}>{type.replace('_', ' ')}</button>)}
         <span className="ml-auto self-center text-xs text-slate-400">{visibleRows.length.toLocaleString('en-IN')} ranked entities</span>
       </div>
 
-      {scope === 'board' && <div className="rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-xs text-indigo-800">For a director, board connections means current boards held. For a company, it means current roster size. Bridge score is calculated on the director–company bipartite network.</div>}
-      {loading && <p className="py-6 text-center text-sm text-slate-400">Loading rankings…</p>}
+      {scope === 'board' && <div className="rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-xs text-indigo-800">For a director, board connections means boards held at the cited source period. For a company, it means published roster size. Fallback evidence does not establish current membership at the cutoff. Bridge score is calculated on the director–company bipartite network.</div>}
+      <DataStatus loading={dbLoading || resource.loading} error={dbError ?? resource.error} retry={dbError ? retryDB : resource.retry} label="rankings" />
 
       <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="min-w-[760px] w-full text-xs">
@@ -127,13 +127,13 @@ export function CentralityRankings() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {visibleRows.slice(0, 100).map((row, index) => {
+            {visibleRows.slice(page * 50, (page + 1) * 50).map((row, index) => {
               const connections = scope === 'board' ? row.board_degree : row.degree
               const betweenness = scope === 'board' ? row.board_betweenness_centrality : row.betweenness_centrality
               return (
-                <tr key={row.node_id} className="cursor-pointer hover:bg-indigo-50" onClick={() => navigate(scope === 'board' || row.node_type === 'director' ? '/board-interlocks' : '/network')}>
-                  <td className="px-3 py-2 text-slate-400">{index + 1}</td>
-                  <td className="px-3 py-2 font-medium text-slate-800">{row.name}<div className="font-mono text-[10px] font-normal text-slate-400">{row.node_id.replace(/^DIR_/, 'DIN ')}</div></td>
+                <tr key={row.node_id} className="cursor-pointer hover:bg-indigo-50" >
+                  <td className="px-3 py-2 text-slate-400">{page * 50 + index + 1}</td>
+                  <td className="px-3 py-2 font-medium text-slate-800"><button type="button" onClick={() => navigate(scope === 'board' || row.node_type === 'director' ? '/board-interlocks' : '/network')} className="text-left hover:underline">{row.name}</button><div className="font-mono text-[10px] font-normal text-slate-400">{row.node_id.startsWith('PROV_') ? 'Provisional identity' : row.node_id.replace(/^DIN_/, 'DIN ')}</div></td>
                   <td className="px-3 py-2"><span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600">{row.node_type.replace('_', ' ')}</span></td>
                   <td className="px-3 py-2 text-slate-500">{row.group_name || row.sector || '—'}</td>
                   <td className="px-3 py-2"><div className="flex items-center justify-end gap-2"><div className="h-1.5 rounded bg-indigo-300" style={{ width: `${connections / maxConnections * 64}px` }} /><span className="w-7 text-right">{connections}</span></div></td>
@@ -144,6 +144,7 @@ export function CentralityRankings() {
             })}
           </tbody>
         </table>
+        <Pagination page={page} count={visibleRows.length} pageSize={50} onChange={setPage} label="ranked entities" />
       </div>
     </div>
   )

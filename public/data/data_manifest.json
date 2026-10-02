@@ -1,0 +1,410 @@
+{
+  "active_financial_input_sha256": "e22070b3905ff290a9912e7a806326ba686df18f1151624bc0e9792262213db9",
+  "artifacts": {
+    "bank_aggregates.parquet": {
+      "row_count": 10,
+      "sha256": "24f8a4450d7e961f2d77dc4899f255380e7ecd0f3b78275aaf2af6151ffa9e83"
+    },
+    "board_appointments.parquet": {
+      "row_count": 961,
+      "sha256": "33af7598a47e26ca7e97b1c0111e4aa7dcda66c863a3499c585ccaf49a99c917"
+    },
+    "board_committees.parquet": {
+      "row_count": 0,
+      "sha256": "4db6739a054e5f689d726f0885557971587774d7b20a0a51c44a25b948ecaf06"
+    },
+    "board_identity_review.json": {
+      "row_count": null,
+      "sha256": "a29b76407cf870b3a194a09269013bdffc2774976df290d58b5655988dfc1b70"
+    },
+    "board_metrics.parquet": {
+      "row_count": 1051,
+      "sha256": "bab492eb4fa776ce3912652e74b922a96e79ac00dfee37c34d6a9c066e4e9c8f"
+    },
+    "communities.parquet": {
+      "row_count": 95,
+      "sha256": "f6ea3dfa811c9af70727b332fa6488b625f8dd94a4fa4a62c981695b8e7092ac"
+    },
+    "company_universe.parquet": {
+      "row_count": 100,
+      "sha256": "a5d91e21555a737da00210fd52886c4497674ed738a4c50a858cff7679ccade2"
+    },
+    "corporate_relationships.parquet": {
+      "row_count": 40,
+      "sha256": "a4e17bb5cc34de5bdf1df638cf6fb15641ec90bc2439d677c8267a6a07c41efd"
+    },
+    "corporate_review_report.json": {
+      "row_count": null,
+      "sha256": "3b1271ddc422cb82f021bc3b6b52d67173f653fdb2ab64b6a43f7e9f2a762414"
+    },
+    "data_coverage.json": {
+      "row_count": null,
+      "sha256": "f5675d86d21e70224e37510df1406131f66aae9221e155d8d21bc8b3fa014b01"
+    },
+    "director_review_report.json": {
+      "row_count": null,
+      "sha256": "6767445112461702a900bd76b2d3d9989050633ac04b9348edce2f41a54daa1c"
+    },
+    "director_sources.parquet": {
+      "row_count": 203,
+      "sha256": "193ef1a3ca6dc604c3e54e1806f94b4d3fb84ee1fff8ec82342cd85ad75c02ab"
+    },
+    "directors.parquet": {
+      "row_count": 907,
+      "sha256": "0fd32086fb7f4cf57086d1d9ea1474c116a45cccd0e6e2257e9728120de81cd8"
+    },
+    "edges.parquet": {
+      "row_count": 1001,
+      "sha256": "19971e4cc46a5a2c8b847f1adb3606a6d555e1652484784dca05a46b5e75e3bb"
+    },
+    "financial_observations.parquet": {
+      "row_count": 600,
+      "sha256": "8237ee12f1b3792636d3f1afd247e22575f330a7aacd430ba5b259e117c9426c"
+    },
+    "fundamentals.parquet": {
+      "row_count": 100,
+      "sha256": "e17debdad4397e59cc722d06e6bc3c791652d82b5bc0652f1c088f15f7fdafa0"
+    },
+    "graph_metrics.parquet": {
+      "row_count": 1051,
+      "sha256": "ad3397b6f100a71c8f5ecb10febab5dbe3f8298f505306c70ffc904d9644a2c6"
+    },
+    "identity_evidence.parquet": {
+      "row_count": 44,
+      "sha256": "44304d5e4ae19b51245029706049c0036925135c4b02d8ce30e5d8d58f6520c7"
+    },
+    "node_communities.parquet": {
+      "row_count": 1051,
+      "sha256": "7375d9dabb09ad17cf59dd819640e627a8a562b607660443f20f00d17e0bbd4c"
+    },
+    "nodes.parquet": {
+      "row_count": 1051,
+      "sha256": "4ab4e501d35484e8d7434c994667ae1ee126a676a9e5b614d728eb4c8c43fc69"
+    },
+    "ownership_summaries.parquet": {
+      "row_count": 17,
+      "sha256": "4299bc8dcee00c0dcc1d4b286553d942c7c148eb74526a97533e25be70f4b0fb"
+    },
+    "quarantined_relationships.parquet": {
+      "row_count": 146,
+      "sha256": "ca6a5b6f690fe5feb7bbafc658160a5c6e7b79f291a8eedf5de392d02534aee9"
+    },
+    "sources.parquet": {
+      "row_count": 368,
+      "sha256": "1b9b6ac582978b41567870cff8e67721abfcb7db409d6501f12b0426c58068ce"
+    }
+  },
+  "bank_coverage": {
+    "observation_dates": [
+      "2025-03-31"
+    ],
+    "row_count": 10,
+    "target_bank_count": 9
+  },
+  "board_identity_research": {
+    "company_source_attempt_count": 100,
+    "content_source_attempt_count": 100,
+    "fallback_roster_review_count": 60,
+    "original_fallback_roster_reviews_status_counts": {
+      "fallback_retained_source_period_reviewed": 51,
+      "fallback_retained_source_unavailable": 9
+    },
+    "original_provisional_identity_review_count": 579,
+    "original_provisional_identity_reviews_status_counts": {
+      "name_found_DIN_not_located": 387,
+      "name_not_found_in_extracted_company_source": 49,
+      "rejected_nearby_number_or_dummy_DIN": 6,
+      "source_unavailable_for_individual_review": 93,
+      "verified_company_primary_DIN": 44
+    }
+  },
+  "board_snapshot_date": "2026-08-09",
+  "classification_coverage": {
+    "group_affiliation_verified_count": 26,
+    "group_observation_dates": [
+      "2025-03-31",
+      "2026-03-31",
+      "2026-10-02"
+    ],
+    "group_semantics": "Documentary business group affiliation; no controlling share or direct ownership implied",
+    "sector_verified_count": 95
+  },
+  "community_algorithm": "networkx_louvain_unweighted_seed_42",
+  "corporate_research": {
+    "accepted_relationship_count": 40,
+    "original_record_count": 146,
+    "ownership_summary_count": 17,
+    "research_outcome_counts": {
+      "aggregate_reclassified": 17,
+      "contradicted_primary": 5,
+      "insufficient_primary_evidence": 31,
+      "replaced_verified": 24,
+      "verified_observation": 5
+    },
+    "underlying_claim_count": 82
+  },
+  "director_coverage": {
+    "nifty100_company_count": 100,
+    "provisional_identity_count": 535,
+    "research_pending_count": 0,
+    "reviewed_current_count": 40,
+    "reviewed_fallback_count": 60
+  },
+  "financial_acquisition_attempt_count": 100,
+  "financial_coverage": {
+    "metrics": {
+      "book_value_cr": {
+        "missing_value_count": 0,
+        "populated_value_count": 100,
+        "value_status_counts": {
+          "provider_derived": 100
+        }
+      },
+      "employees": {
+        "missing_value_count": 4,
+        "populated_value_count": 96,
+        "value_status_counts": {
+          "not_disclosed": 4,
+          "provider_reported": 96
+        }
+      },
+      "insider_holding_pct": {
+        "missing_value_count": 0,
+        "populated_value_count": 100,
+        "value_status_counts": {
+          "provider_reported": 100
+        }
+      },
+      "market_cap_cr": {
+        "missing_value_count": 0,
+        "populated_value_count": 100,
+        "value_status_counts": {
+          "provider_reported": 100
+        }
+      },
+      "revenue_cr": {
+        "missing_value_count": 0,
+        "populated_value_count": 100,
+        "value_status_counts": {
+          "provider_reported": 100
+        }
+      },
+      "total_debt_cr": {
+        "missing_value_count": 0,
+        "populated_value_count": 100,
+        "value_status_counts": {
+          "provider_reported": 100
+        }
+      }
+    },
+    "missing_value_count": 4,
+    "observation_count": 600,
+    "populated_value_count": 596,
+    "target_company_count": 100,
+    "undisclosed_measure_period_count": 496,
+    "value_status_counts": {
+      "not_disclosed": 4,
+      "provider_derived": 100,
+      "provider_reported": 496
+    }
+  },
+  "financial_periods": {
+    "as_of_date": [
+      "2026-10-01"
+    ],
+    "period_end_date": [],
+    "retrieved_at": [
+      "2026-10-02T11:11:29+00:00",
+      "2026-10-02T11:11:30+00:00",
+      "2026-10-02T11:11:31+00:00",
+      "2026-10-02T11:11:32+00:00",
+      "2026-10-02T11:11:33+00:00",
+      "2026-10-02T11:11:34+00:00",
+      "2026-10-02T11:11:35+00:00",
+      "2026-10-02T11:11:36+00:00",
+      "2026-10-02T11:11:37+00:00",
+      "2026-10-02T11:11:38+00:00"
+    ]
+  },
+  "graph_weight_semantics": "unweighted structural topology; financial percentages are fact values",
+  "identity_reconciliation_count": 44,
+  "input_hashes": {
+    "research/bank_inputs.json": "b674b7f22733be730868cd7c8dbed714a2e6ca35a90bbd244a7e83776e6cb57a",
+    "research/board_disclosures.json": "fe86d5f30e1730081773441a37eca9827288f8434b5018c85cd31e8d5535bdc3",
+    "research/board_identity_review.json": "b332e898ddcacdc095e6916c179e2f9b6476a67a94bc5d7e0fb1fd5b697bb790",
+    "research/company_enrichment.json": "289387d9656cf1f06659dc8ff754832de90761d0d16164314b86aed89a6de2be",
+    "research/corporate_reviewed.json": "6e797b5ebea31a76d3435985fc5a5203d1f3d4bde8e2f25c832dbd1fa167b31e",
+    "research/directors_reviewed.json": "d7a774557736bbfbc86a2670553cf667838542cdc81464672493196bf9972c05",
+    "research/evidence/CORPSRC_040c6cb47ca5e2acc900.json": "918194d401bf6d4a66171c1cfb800df4ce515271fa2298792afc5f50b8d099d9",
+    "research/evidence/CORPSRC_0c21c01fd017cedb11dc.json": "c6a0e8861adf30c210ef0d0a7d087f8fea38f27a6c96e207a0df426c3157d4da",
+    "research/evidence/CORPSRC_0d7b72c8e53cf704ae42.json": "2c95d3a20c46c17247e13a44153fa00f97ac7fb49217da6570cb3eda63561d5f",
+    "research/evidence/CORPSRC_110d82e34823c210fbfa.json": "19c73c0093f8c7a37b0028cae1074ca669b2f7783dce82c9eb954fa129cbf9f4",
+    "research/evidence/CORPSRC_1994a0644ab3dc3a27e7.json": "2bea5ad2cbe202926dd1a66168df2d9403918cf40fd18a8aa755bc891eb7c46e",
+    "research/evidence/CORPSRC_1b17596ccdfd9e8419c0.json": "ca52ac0bedebc4d836a1f59f898c112d5fa5e9a83e5ab461634e1dc0c1bcb091",
+    "research/evidence/CORPSRC_27206bf258359c57c4a8.json": "ce705779ed800d575e51888f34dc3edc9bbe31a911162055ff0631359743f288",
+    "research/evidence/CORPSRC_28802bcca041ef4b2c2b.json": "98df12401bf3cb5dfbf125f206a7a5106d81a9b54710ed892eb58df0b6d86d3b",
+    "research/evidence/CORPSRC_2f43a10cefb04343fd6a.json": "389ec4461619189b2e9e7b431c1fe4094c3e7f9acae13458d41f5e5f3c00a298",
+    "research/evidence/CORPSRC_323b702c6e226e9ba9a1.json": "8845b7cb059cee352ce84f354aa8e7fd66ce844069319a2abf7b05c3923fd451",
+    "research/evidence/CORPSRC_3aeccc1cddd6a8cc5796.json": "2e1dd3ac3dcbfc0403660ccaad9678303b0aebe017ac1ea7a9fc9d3f528fcca5",
+    "research/evidence/CORPSRC_42fcd16222b6179320a1.json": "7d7f5ea78255f6c6c0bfa3885fce06ab1e29f14f54e19e2f697822e10bd9799a",
+    "research/evidence/CORPSRC_4592a0d5dafc747d7dda.json": "1208419b38aba31b70afecd8b397034f15b0518591b05813f3be1889cee59da2",
+    "research/evidence/CORPSRC_48b9d544795546af000f.json": "a2d7ecdc8d4491126b13e12022ecccca1dea79f9c72eb2a20a85be829f553fea",
+    "research/evidence/CORPSRC_4bc20a9d7ec9314ccfcb.json": "470b9eb54fb5a75b18ce221aaab703b7718be8c57de885dcbef70a37bc94a3cb",
+    "research/evidence/CORPSRC_4d5aad2bb03e145e14e1.json": "cdf61d35a0446b9915126e0d3eac37da2ea96639a9c4d4977a6f3db64ac05b6f",
+    "research/evidence/CORPSRC_5145c01e301dcb2dcf0a.json": "d4ba3bf538ec42b72b2f5c0bf72ecead9b1db8f42ece82bbaf3025f4949a70a7",
+    "research/evidence/CORPSRC_56e31e9eabe69915888e.json": "83d6bf04ee27ed674d41b470d7ab0e7277c6887cb7ec408e8958d28cac7c3d20",
+    "research/evidence/CORPSRC_618ab5127a68c9fb44e6.json": "9aa502f49d6843193570acb4d196dce09ef9e07d1fea2f0c8d3889b62b7918b5",
+    "research/evidence/CORPSRC_629cdd5214a3482180da.json": "962ad40ae5438f905657c0db0a1f370205557e86b5b25bd756a6029aa11be405",
+    "research/evidence/CORPSRC_7aeb6aa0f6972dc6150c.json": "8aa35e46247b0b44555e9b741a61533f9c84e5113a4b4b925f0746a584830b23",
+    "research/evidence/CORPSRC_889fdd48509cf0cc29b3.json": "2fe9d4c60970fdf503df5241b1a76e5b6d2fb5dac6c0277e03115d3d9b97b5f6",
+    "research/evidence/CORPSRC_8f2ce1effcc324c5f449.json": "84779ab6713d4bfecfca96742e342035f1ea257f7f7a9e5f21ec9660a96a687a",
+    "research/evidence/CORPSRC_93aaa5b830b0994aad35.json": "9ea4239766ff02d3ac867a7c7142f9189cb9aaa11efdaaafd252efbdc88fc2e7",
+    "research/evidence/CORPSRC_a131cf2e8c06b2829486.json": "cb3c2d7c0231a53a034cb4030e25d662c10691e5b14a536e20e125a663e58655",
+    "research/evidence/CORPSRC_a1b32e6a7558ab6b6013.json": "64d455c333bb26dd48dc442f85632f11e93eec2f65094a354e7d8d945f31c14e",
+    "research/evidence/CORPSRC_a8c792a451012761157b.json": "06d68e3d2d76f5efb259bf26c67816c8aba7423ad25b76716d9bda279c29d729",
+    "research/evidence/CORPSRC_b023ce10da93cdd72c5c.json": "24c7e6d4a6a16b1f1fefad8818c03d930385d22ac78b0faf201bde65dc6f66dd",
+    "research/evidence/CORPSRC_b4d917d8e200be5c2a57.json": "33170a99f712a4b783a22a6b881532dd1fe278c9fd9d64e5d88a5533676a8ccb",
+    "research/evidence/CORPSRC_b6f695c6dc3c766892cb.json": "3207b7cb8a17ba2201096838ff96b02b74c75f9b28ebe70105ada83c2cef735e",
+    "research/evidence/CORPSRC_b76e507ed5a991f21dc4.json": "3d4d19864b88326f600397d4078c0e846f12f85621d9b2b2b98592e13414c82b",
+    "research/evidence/CORPSRC_c5698736f4f59bb63e1c.json": "5682a9a24f0e63dbfc485ff2ac07718a3805c0f9be2f8a909624682db98fd18c",
+    "research/evidence/CORPSRC_caca276e6a03991da389.json": "b9b936c671cf0f9e272b825bcfd8fbc1219db9a7f53fc9638f01f120fdea1a31",
+    "research/evidence/CORPSRC_d42551cbf8a900ddd413.json": "7e49161404949b8e874ca0a655fd139dc65db29035448b816258377d48fcd210",
+    "research/evidence/CORPSRC_d48099accc1c01ddb602.json": "4e1617e498656b72d4f867329107c6c42d9268fe13a7bf3d60bf033c67920fa0",
+    "research/evidence/CORPSRC_d9b0307016265d83a81a.json": "b908f60c94f21cab86154e5ed52c9aaca9ab777790f2dbcfdb614e1718cdae51",
+    "research/evidence/CORPSRC_df6ffe1a6f85ba6da460.json": "bcf76392e4c2cdb682e2b6d330e7a6349b130c385fbff6a8d76cb82dad351bc2",
+    "research/evidence/CORPSRC_e4156571dcbe969289f0.json": "cdef77327ac084a44da26dc553e62de9530d5c84adfab8317db4dd3a645509fb",
+    "research/evidence/CORPSRC_e8600d43937253cb43ec.json": "a7f6788a2fa3c0dc18aabb2cf4c713c19b901b299f1cbd0907cd22813e8591c8",
+    "research/evidence/CORPSRC_eb0f69ec95aa1f4bf8d3.json": "ae73f5dc150ce364dc9483f841d2d42af5810e7be99c71e177c2fd9ee729d6cd",
+    "research/evidence/CORPSRC_ff42b9b9db68d93d1466.json": "5b148fda9a77a230f09d81f103b5f8f33816b824d2c9ca9399bd7351c5e7fe61",
+    "research/evidence/GROUPSRC_13a223a56317d28d37db.json": "743e68de9e1af9ec51539d2a32fb834fa3a35900e7be14280759eb971438aaf3",
+    "research/evidence/GROUPSRC_29ddc129c423fc5b66d5.json": "33cb1864e14f07dfb359129516c04229a7f1aad177a933ff3d8a021598d60a0c",
+    "research/evidence/GROUPSRC_59d18be5f7ba3b06c1a1.json": "339412951fda9fbcff139cda4d7a751855363c01264bda543fbcc347574b550f",
+    "research/evidence/GROUPSRC_7a13e587de77b531130d.json": "e4df511cc5b87150a2739fb9cdb9d8c1f44478b7ef4fde5f8def1d5e16eaa3f7",
+    "research/evidence/GROUPSRC_80ea238a589cc2ce6537.json": "7c944a56fb7e50d666b8ce172696963fab635e153d4fe10262f8790381205dc4",
+    "research/evidence/GROUPSRC_b31bdc982888b01314c9.json": "a1b9129759b257daf43cd7def30e240219785130365d88765f158f58142b9c7d",
+    "research/evidence/GROUPSRC_d7dbd51e1b88e5116c93.json": "7f3c3352c08751b093a2db450a8246c1e15ea70609ed87dd64c3bd8d51ad2e0d",
+    "research/evidence/SRC_IDENTITY_HDFCBANK_FY2026.json": "1253a7567fa50bb608e16a6adbccd7ccd58877b149bc746c41d3fdf8a35782bd",
+    "research/evidence/SRC_IDENTITY_HDFCBANK_RAJIV_20260629.json": "9fd4fd86f98a8f17ca1b5dafb3bfc4a8c9e86fa6d75cc495104fa9364b9c4483",
+    "research/evidence/SRC_IDENTITY_INFY_DIANE_20260418.json": "4aa5a48fbca058c8f3c6831198b68b0315a8c7c94ea27cca8b6bb128bbd2693a",
+    "research/evidence/SRC_IDENTITY_INFY_FY2025.json": "8fce8980a63db0d464fa3991d544e83d5a3acdd08297edf0a79bdd811ab15d18",
+    "research/evidence/SRC_IDENTITY_POWERGRID_PRIMARY.json": "16b5f0cc93c80722b76da549a8d5adf7e0db22d86efcb7a2c29b11028ba6d4d4",
+    "research/evidence/SRC_IDENTITY_SOLARINDS_PRIMARY.json": "7fee77d77a4e2db3bf7cf3e9f717651cc82f558d411711cc088402566fe39c2d",
+    "research/evidence/SRC_IDENTITY_TATASTEEL_PRIMARY.json": "f6e67e66b742309c6cd55ea0afa1e18259c23c74c82326cbf2430858cabbc877",
+    "research/evidence/financial_ABB.json": "8ae7e6242ddb65cf2c4c3408b21c95ad76983d8522202ddb829ab92da8362fc5",
+    "research/evidence/financial_ADANIENSOL.json": "2367562ef2d22302d18293955b0c697aeea78b34f132e841d98960d82ea639ca",
+    "research/evidence/financial_ADANIENT.json": "1fdb0c217e9eb4afdf72bc9f221c951c3e266468570a24382111708802b24512",
+    "research/evidence/financial_ADANIGREEN.json": "99331288c6c1218b2d44a0c581d537c3d0eaf39ea1a29b1f5ea5a08231f27b31",
+    "research/evidence/financial_ADANIPORTS.json": "7970a9f88d8ff75104650bcc97ee25ff7a218163b385d08009cd728c9bbf1978",
+    "research/evidence/financial_ADANIPOWER.json": "4185006359241e68c12e4cae11403833b9b06974a7f992d0ade8d231678e8509",
+    "research/evidence/financial_AMBUJACEM.json": "20e1bb077bc463c57fe51bf42699a31e0694169e3410d7b39f240744eaac86d6",
+    "research/evidence/financial_APOLLOHOSP.json": "e3054b064db8575f364a2dd392d2ee29ede9bebc6ae09749910a47002770a70e",
+    "research/evidence/financial_ASIANPAINT.json": "5681e8f47c60379614728d89b4801866c01c290f499d0b6e4012ac10aff60c44",
+    "research/evidence/financial_AXISBANK.json": "aeb5e06a1d65b1d6ec0ef6985c30403898df41e8ac59a856e515c9bb6c7cd060",
+    "research/evidence/financial_BAJAJ-AUTO.json": "a9a0418a63f59ecdfd711defde0030623d3c9584811def2bf85e2f2828e12400",
+    "research/evidence/financial_BAJAJFINSV.json": "29ac0d3d6e13be419336defcfbd332229ebbf7d73397325e0513779d9493a2e1",
+    "research/evidence/financial_BAJAJHLDNG.json": "1baaf354213bbb64491cb932564300726cbe6e9ceb8b2b050c7ad6e12efc6e39",
+    "research/evidence/financial_BAJFINANCE.json": "d2f4cfc95079a81070de5c4012af73b9a1c488185994fcb725983b1781086ec0",
+    "research/evidence/financial_BANKBARODA.json": "6d407d8f0f1c0636445fb224cc8e4027f30685f7fffae9e3059dc7b455c70407",
+    "research/evidence/financial_BEL.json": "8ebb7110337687c52697a6c9dcca3be9610f9ec007028557726ef1605c0f509c",
+    "research/evidence/financial_BHARTIARTL.json": "8ec5738ed973dfd8919e6dbd46075b45f340cbfd10255d39f68b4073a7d43e79",
+    "research/evidence/financial_BOSCHLTD.json": "d1204835f1a578e040b4ba157c08d78877f28482d66bca95cdd83c1ab42a8668",
+    "research/evidence/financial_BPCL.json": "9ebd837ad2e08c9f3202436dd915a6bfded113c1de83e1e90286ead7e375f8b0",
+    "research/evidence/financial_BRITANNIA.json": "c7b57a92341498e4c94ed354b09a82ad1b167f73aef60bafe5afb447b6e37e94",
+    "research/evidence/financial_CANBK.json": "af04c128a51cf634eca125ae44bbed39748eaf8fc1c1e32d243d2a8eed745dfc",
+    "research/evidence/financial_CGPOWER.json": "2ecd9164354b4b99460465abfe0cdf75426ab883cd6d88200d1f357b15c9431f",
+    "research/evidence/financial_CHOLAFIN.json": "037780a5bade44a12d538daea76c9b3b14d17febeacde6dd555c585c8f635c38",
+    "research/evidence/financial_CIPLA.json": "a60181c9169dac7e7596439271703ddc2cff13440ba895dc474051bbc59a9dd3",
+    "research/evidence/financial_COALINDIA.json": "2e0cf07ae82c4e9f8253dca2125d454a35ee6b5af3a451fe696ae13b6b059a1c",
+    "research/evidence/financial_CUMMINSIND.json": "c5d6968148d5f54c1883f0262df14d5bd75d38ac3042393c859277f710baf8ba",
+    "research/evidence/financial_DIVISLAB.json": "0f3cd9b229dc93b8c5e525d24eeac913241620557985910d3903bc254633520d",
+    "research/evidence/financial_DLF.json": "221651bf39c0053f502577aed9d5ce21a7d29e5980d6d9d59f4270acb523ed76",
+    "research/evidence/financial_DMART.json": "b2ea1991be904ebc3344cc8f4aa8497d18f55cb485bc20d7685c4cb74cd2f43f",
+    "research/evidence/financial_DRREDDY.json": "672e835e785dd9f2ab665e7d26608394417c1855cccb08aa8dcf620283853201",
+    "research/evidence/financial_EICHERMOT.json": "e78522e4d780886b6c9e3487689efb3ef6bcf8a892c62826a72ce8280b560021",
+    "research/evidence/financial_ENRIN.json": "ffad6d3dfdc5c7ea266b922527d8cb504aa5591f8b1db0ee987ea620fb03a2bc",
+    "research/evidence/financial_ETERNAL.json": "9de0ace68d35877cb5fe3e46b06a1c14a4db5336ae20446b5a0fbf1994103681",
+    "research/evidence/financial_GAIL.json": "8de69aa009d60609e3fc0e75c7c21ab80760fd510ff08617f96d1a9c73d2e5a8",
+    "research/evidence/financial_GODREJCP.json": "dd3c7d6518d6776cfce7d603be6f080a72a101107211d3c35695dcc0127ed323",
+    "research/evidence/financial_GRASIM.json": "118f13314320a5b808dfc55c0f6014d8c709e5abba75265f6d42191b1d378fba",
+    "research/evidence/financial_HAL.json": "881abe9d1a774da72631816d33054579a2444ec78f6b412f4dfa00c99788f0a7",
+    "research/evidence/financial_HCLTECH.json": "2bd70829b7b96080225802dd90f9ead85ec1e9a0b4665ef4bc04d500d162d5e9",
+    "research/evidence/financial_HDFCAMC.json": "855566b014b624a0c4b0a1e5283e5bba2cc8e69d0bdb90ad271e763f95608b77",
+    "research/evidence/financial_HDFCBANK.json": "02785e99d7d1f74d395d6f623d27c3168f274cf4acb8c90295ab6ee0d7e43830",
+    "research/evidence/financial_HDFCLIFE.json": "7b64b45aa929c0a00712ab14e4ab22ca1070446b2de10ba949e8cf661820c420",
+    "research/evidence/financial_HINDALCO.json": "575fd53e731827772a28604b47afe06c3d8792bd709ce495fbc4b0e1249a7622",
+    "research/evidence/financial_HINDUNILVR.json": "9cf4a3f25422aefdc5cf03d8c1d83f591f90f6cdb8ad1e40da165e4c3a2b650d",
+    "research/evidence/financial_HINDZINC.json": "e46ee41b90a0e8ca7de938df9590e4a287237ab1b430610ccccf388838e90f45",
+    "research/evidence/financial_HYUNDAI.json": "4626a74f86e7a21b9541187588ac4892428cb3746acedc7641ad326e2a04163f",
+    "research/evidence/financial_ICICIBANK.json": "b450628c3ad3f7deec00637603d0db8b1b4f8f37d6c2117e4e15649c84588457",
+    "research/evidence/financial_INDHOTEL.json": "3dab63c5d814bba5c904d862c082af6588f5f7df40bad7066092e9de1610b9b5",
+    "research/evidence/financial_INDIGO.json": "4e5b6150f43a1a793e6ba2860df8018ae4b2e48213ec5dd402af1937dda67bc4",
+    "research/evidence/financial_INFY.json": "cae831a489d2269d0a01116164e12cad0c2587ab71147fbb467c46a60f775671",
+    "research/evidence/financial_IOC.json": "6739ddd1d71f118061db63fb959cd14522027e6ada519b83eccfb5f004384672",
+    "research/evidence/financial_IRFC.json": "befde16f17f575bbfdce8da0250d3b558b0a572b60a029c2b0bdfd304c71292c",
+    "research/evidence/financial_ITC.json": "22ed07ab8f7bf487bf764ef4718eaa7a2c4b1fc9194eb143063af47384fa409f",
+    "research/evidence/financial_JINDALSTEL.json": "cd2cf97c27ab02685583fdfc674511da1adc50f62faaddd4b080f952545d1777",
+    "research/evidence/financial_JIOFIN.json": "78007086a70c19e7f336e6a4dbe74123c40cce5e2e68a7e64f9797b747c52d86",
+    "research/evidence/financial_JSWSTEEL.json": "047a515c21705d68a8c102bd47132b48a69fc25b28c1db8b5d84ba47573d25e1",
+    "research/evidence/financial_KOTAKBANK.json": "da69cba3dae18d9bebc33d23a1f5d82005f637db780f7b1aedb0ea59cca4cbbf",
+    "research/evidence/financial_LODHA.json": "ee873df259ac135d037ab0ffdb9c146851bef026fc2f70fdf1bc7972adb81a05",
+    "research/evidence/financial_LT.json": "6c2b0076056ed416712a859332cea292ec77d49d0575e1d5dd4c81144232478e",
+    "research/evidence/financial_LTM.json": "7a41d5317d667e2e7bec99c96a76d488e8cc6ca4d63050b5abfa40455053c697",
+    "research/evidence/financial_M&M.json": "b3f3788df47f930c483e1b8e4df192185684a0c02676fb182714ec1db5dd5def",
+    "research/evidence/financial_MARUTI.json": "5f4fb758604b8f992db07a194f6cc7bfef82a13cbe9cb10819137d1b021991ad",
+    "research/evidence/financial_MAXHEALTH.json": "4b76267f4e42f12eabb9da1a6bd8769f0f7befe26f6c5f3fb48b7bdb04016c2e",
+    "research/evidence/financial_MAZDOCK.json": "d17755e5ee62319b767466fbbc6d5fcbe9380e6df1486d8228653f4f2893e384",
+    "research/evidence/financial_MOTHERSON.json": "2d110980b619d6a94ae75b1223bb37d5bc6d13c679ec26e2ea5591665c661e89",
+    "research/evidence/financial_MUTHOOTFIN.json": "07f3a4d6d70df7934e466a0509e83c0e0e2a676784f7e42da34d29f77f9cb971",
+    "research/evidence/financial_NESTLEIND.json": "a0c25ed83936d6c966f20994036d4647b3a0421f2d567a29944ffec7a35ae325",
+    "research/evidence/financial_NTPC.json": "f577bd260b3ac2d75ff7f4bfb3a3a0c719ff503da1e0302068f563cea3330530",
+    "research/evidence/financial_ONGC.json": "852b85bc2e8f77901650ffd31bcdbadd757732d17411c498ce36d0390a7dee65",
+    "research/evidence/financial_PFC.json": "e9a6a28181015127b307ce6f2a57d1cd33e660b75a53496a8411802bfe9af551",
+    "research/evidence/financial_PIDILITIND.json": "e665fac9accc410897c0e53d59ea244251c77a28818abb6d13802f57a5c063c5",
+    "research/evidence/financial_PNB.json": "b64915603c657cc076b1141583a6d72bdf87d842df08da72248f2a69c0ce64e7",
+    "research/evidence/financial_POWERGRID.json": "55362bdd230d8d72e21b9dc42b622bf8e10988fd6f2902f86253820eeb3bddac",
+    "research/evidence/financial_RECLTD.json": "e43fd023e4639326bb9294a4295267a3080410c49bb65eddd2a39d59aa201284",
+    "research/evidence/financial_RELIANCE.json": "b0b923c4f018ba00c9511b98e1749d6f644cbb98f51ecb0884e2a799c313b83f",
+    "research/evidence/financial_SBILIFE.json": "d5a0e702f68eafe01f3d90eb8a8bf9fd49747d3c9a332dd59559b4cad2e3ada5",
+    "research/evidence/financial_SBIN.json": "066089080d80beb7f50291a19ed3b55ad22db7c199c62ed2ae9f670b26e54ceb",
+    "research/evidence/financial_SHREECEM.json": "07515339a7c4d55c9143b91d6e8763a8404fdfe44a1ce81bda0d821eb80b37d3",
+    "research/evidence/financial_SHRIRAMFIN.json": "9af8a2ecf19d5c44d92a8e22924e196c1c5e66bdfb56104398b70f2b615998b5",
+    "research/evidence/financial_SIEMENS.json": "8cad298273bb263eb909c6e5a698a826e544673719ec99b358fa3f3836434b65",
+    "research/evidence/financial_SOLARINDS.json": "dbe64b5e18ffd7ab744942f14be3e95ef1a45535dedf702612574263ffee9b8d",
+    "research/evidence/financial_SUNPHARMA.json": "ae7af9f00fa2e4c02a17b09030e458737792a1d5acccd60a344f932bf72eb34d",
+    "research/evidence/financial_TATACAP.json": "254398abc9f1173201570117258fafb0ac06fc78dacf6d6a7afffdc2245e761d",
+    "research/evidence/financial_TATACONSUM.json": "ddf74c0059dd76e6fe4d3ccfb55be6f2b837ded0232683dbe11fdce5fefe0fa7",
+    "research/evidence/financial_TATAPOWER.json": "5c7dd31e05eeb9112ae3173b09c52b1013e2a66f419ee9ffdd9f5dee3b65e136",
+    "research/evidence/financial_TATASTEEL.json": "26c4ca7aa34ae5135a936352240517871ce5088c7a510c285ffc98c316b1af51",
+    "research/evidence/financial_TCS.json": "2203d09cb6c50d41ea1ac6c773497b18686f320c4805ce65352297e4c2342843",
+    "research/evidence/financial_TECHM.json": "f381e18356cf10e9b8eabbdca793be658490a28c77be2c86f9d54a956fc272b8",
+    "research/evidence/financial_TITAN.json": "f813572c21e59934d3fa577250b5798276a8de2836cb0f21aa54e16159d1db43",
+    "research/evidence/financial_TMCV.json": "d0adb2f549019013ea3bdf0af117c0464621d41aefc999d4d45af4c27e9882c9",
+    "research/evidence/financial_TMPV.json": "7feef6d6a36b7c0f4ad83f775321b97b0c76ceec1b8a9220206755a81863683d",
+    "research/evidence/financial_TORNTPHARM.json": "95dc2a8a1beff8ef6a29832709c5d990eb2407c1493df4caf1f94a96c8a377fe",
+    "research/evidence/financial_TRENT.json": "9ee7845eba672334d060c817c0d4ed56368a9fd1dfaef0227a221e9094449f21",
+    "research/evidence/financial_TVSMOTOR.json": "f0408ea716f7a1b539b05a73382d9976c89d7ebec01d455d759dad6e311d7979",
+    "research/evidence/financial_ULTRACEMCO.json": "99b163fe062c959e5b2e0df48d5a4d0a2d5d2eca2899df810dd45a76cbd2f9df",
+    "research/evidence/financial_UNIONBANK.json": "dd6d5f841182d3e6620e038642ed949fc2306f2ea70ede7eba193f493f727ae2",
+    "research/evidence/financial_UNITDSPR.json": "e636a4ccb9e4d5c7e296e31f76c4e016f297f136f5640a9d50ccc87b433d2e1e",
+    "research/evidence/financial_VBL.json": "e3feafb70f942ffdff24b7bb3917883f0b502de57447efd2920ebc93e57b677f",
+    "research/evidence/financial_VEDL.json": "afd511b8d245d36c7b1f5d931907ccab560573823c2ab2cf1efade112ec838d2",
+    "research/evidence/financial_WIPRO.json": "dbd8b5c9f062110cc443de547bb2d198b9b16f362a29c46515c1f30d009ad482",
+    "research/evidence/financial_ZYDUSLIFE.json": "50f710ebaba5757a1d8ee64a62b1cde2493be10eda50aba623e5750d265bbd66",
+    "research/financial_inputs.json": "e22070b3905ff290a9912e7a806326ba686df18f1151624bc0e9792262213db9",
+    "research/fragments/rosters_a.json": "d07c017d9da20902b02d89853213dacbeb11d00ac7b47149b29b733309fb3c0c",
+    "research/fragments/rosters_b.json": "9791c36b0da16f7b1d6610600a517fe31f0f01c7c3ea84c0bcaf97be99df7f28",
+    "research/fragments/rosters_c.json": "2d6f4a11845ea219e9f98700e76f14efe53456c26bc2a185e09574fd7589c3a9",
+    "research/fragments/rosters_completion.json": "d1344cac2bb0e6b7929bc76776706df62f47456ada8e4366cc3ca2e443bd346e",
+    "research/group_affiliations.json": "42f0cb50a9eddb7e38b2f0a4ca065d919e5edc42c57ca3fca17ade2cc111aec2",
+    "research/identity_resolutions.json": "25e38b2853846d4dcb9f94821125988bd4e80e90625dc5ab1f1e1904391a9a2e",
+    "research/legacy_corporate_claims.json": "958e2a7f1d6ecdc73273b8e07f46a25fe4e97a01fab93da8a46f9d437e5fa5e4"
+  },
+  "publication_mode": "reviewed_offline",
+  "runtime_versions": {
+    "networkx": "3.6.1",
+    "pandas": "3.0.5",
+    "pyarrow": "25.0.0"
+  },
+  "schema_version": 2,
+  "universe_snapshot_date": "2026-08-09"
+}

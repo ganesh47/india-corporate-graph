@@ -1,0 +1,14 @@
+{
+  "board_membership_not_inferred": true,
+  "capture_kind": "board_only_identity_evidence_extract",
+  "document_sha256": null,
+  "evidence_locator": "Issuer exchange filing18April2026: DianeEnbergJurgens DIN11585200; appointment effective22April2026",
+  "identity_assertions": [
+    {
+      "company_key": "NSE:INFY",
+      "din": "11585200",
+      "name": "Diane Enberg Jurgens"
+    }
+  ],
+  "source_url": "https://www.infosys.com/investors/documents/exchange-filings/2026/appointment-reappointment-independent-directors-18apr2026.pdf"
+}
