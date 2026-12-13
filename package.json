@@ -16,7 +16,7 @@
     "echarts-for-react": "^3.0.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-force-graph-3d": "^1.29.1",
+    "react-force-graph-3d": "^1.29.3",
     "react-router-dom": "^7.18.4",
     "three": "^0.185.1"
   },
